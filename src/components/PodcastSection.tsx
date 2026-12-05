@@ -29,6 +29,7 @@ export default function PodcastSection({ featured, episodes }: { featured: Podca
     <section className="card-y p-5">
       <SectionHeading
         num="10"
+        secKey="sec.home.s10"
         title={t("s10t")}
         subtitle={t("s10s")}
         right={
@@ -57,7 +58,7 @@ export default function PodcastSection({ featured, episodes }: { featured: Podca
             )}
           </button>
           <div className="min-w-0 flex-1">
-            <p className="text-[13px] font-extrabold text-ink">{lbl(featured.title, featured.episode_no)}</p>
+            <p className="text-[13px] font-extrabold text-ink break-words">{lbl(featured.title, featured.episode_no)}</p>
             <p className="mt-0.5 truncate text-[10px] text-muted">
               Host: {featured.host ?? "IPO SURE Team"} • {featured.duration_min} min • {d(featured.published_on)}
               {featured.description ? ` • ${featured.description}` : ""}
@@ -90,7 +91,7 @@ export default function PodcastSection({ featured, episodes }: { featured: Podca
           .slice(0, 3)
           .map((e) => (
             <div key={e.id} className="card-y p-3">
-              <p className="text-[11px] font-extrabold text-ink">{lbl(e.title, e.episode_no)}</p>
+              <p className="text-[11px] font-extrabold text-ink break-words">{lbl(e.title, e.episode_no)}</p>
               <p className="mt-1 text-[10px] text-muted">
                 {e.duration_min} min • {d(e.published_on)}
               </p>

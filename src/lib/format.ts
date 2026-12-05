@@ -1,12 +1,16 @@
-export function fmtPrice(v: number | null | undefined): string {
-  if (v === null || v === undefined) return "—";
-  return `₹${v.toLocaleString("en-IN", { maximumFractionDigits: 2 })}`;
+export function fmtPrice(v: number | string | null | undefined): string {
+  if (v === null || v === undefined || v === "") return "—";
+  const n = Number(v);
+  if (!Number.isFinite(n)) return String(v);
+  return `₹${n.toLocaleString("en-IN", { maximumFractionDigits: 2 })}`;
 }
 
-export function fmtPct(v: number | null | undefined): string {
-  if (v === null || v === undefined) return "—";
-  const s = v > 0 ? "+" : "";
-  return `${s}${v.toFixed(2)}%`;
+export function fmtPct(v: number | string | null | undefined): string {
+  if (v === null || v === undefined || v === "") return "—";
+  const n = Number(v);
+  if (!Number.isFinite(n)) return String(v);
+  const s = n > 0 ? "+" : "";
+  return `${s}${n.toFixed(2)}%`;
 }
 
 /** mysql2 returns DATETIME as Date objects, so accept both string and Date. */

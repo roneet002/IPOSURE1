@@ -34,6 +34,8 @@ export default async function PodcastPage({
         eyebrow={t("sections.podcast.eyebrow")}
         title={t("pages.podcast.title")}
         subtitle={t("pages.podcast.subtitle")}
+        secKey="sec.page.podcast"
+        locale={locale}
       />
       <section className="bg-white py-10 sm:py-14 border-b border-line overflow-x-clip">
         <div className="container-site">

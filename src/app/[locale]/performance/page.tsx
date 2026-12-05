@@ -36,6 +36,8 @@ export default async function PerformancePage({
         eyebrow={t("sections.performance.eyebrow")}
         title={t("pages.performance.title")}
         subtitle={t("pages.performance.subtitle")}
+        secKey="sec.page.performance"
+        locale={locale}
       />
       <section className="bg-white py-10 sm:py-14 border-b border-line">
         <div className="container-site">

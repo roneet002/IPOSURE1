@@ -25,7 +25,7 @@ const STATIC_PATHS = [
 const LOCALES = ["en", "hi"];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const base = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const base = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3001";
 
   // dynamic routes — DB down par bhi sitemap nahi tootni chahiye
   let ipos: { slug: string }[] = [];

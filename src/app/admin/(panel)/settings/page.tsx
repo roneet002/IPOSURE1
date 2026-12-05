@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { apiFetch } from "@/lib/admin-client";
+import { CONTENT_MANIFEST } from "@/lib/content-manifest";
 
 type SettingsMap = Record<string, string>;
 
@@ -95,6 +96,18 @@ export default function SettingsAdminPage() {
           {pair("seo_title", "SEO title", "IPO SURE — Mainboard IPO List, GMP, Allotment & Listing Performance", "IPO SURE — मेनबोर्ड IPO लिस्ट, GMP, अलॉटमेंट और लिस्टिंग")}
           {pair("seo_description", "SEO description", "Every Mainboard IPO on one clean page — open issues, GMP, allotment status, calendar and listing performance.", "हर मेनबोर्ड IPO एक साफ़ पेज पर — ओपन इश्यू, GMP, अलॉटमेंट, कैलेंडर और लिस्टिंग।")}
         </Group>
+
+        <h2 className="font-black text-lg text-ink pt-3">Page Sections — section wise content</h2>
+        <p className="text-sm text-muted">
+          Har page ke har section ka title / subtitle / eyebrow yahan se badlein. Khaali chhodne par default text dikhta he.
+        </p>
+        {CONTENT_MANIFEST.map((g) => (
+          <Group key={`${g.page}-${g.section}`} title={`${g.page} — ${g.section}`}>
+            {g.fields.map((f) =>
+              pair(f.key, f.label, "Default text (empty = default)", "Default text (empty = default)")
+            )}
+          </Group>
+        ))}
 
         <div className="flex gap-2 items-center">
           <button type="submit" disabled={saving} className="admin-btn">{saving ? "Saving..." : "Save settings"}</button>

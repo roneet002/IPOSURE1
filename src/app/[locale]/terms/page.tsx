@@ -28,6 +28,8 @@ export default async function TermsPage({
         eyebrow="LEGAL"
         title={t("pages.terms.title")}
         subtitle={t("pages.terms.subtitle")}
+        secKey="sec.page.terms"
+        locale={locale}
       />
       <section className="bg-white py-10 sm:py-14 border-b border-line">
         <div className="container-site max-w-3xl space-y-6 text-[15px] leading-relaxed text-ink/90">

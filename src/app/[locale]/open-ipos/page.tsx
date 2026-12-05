@@ -40,6 +40,8 @@ export default async function OpenIposPage({
         eyebrow={t("sections.openIpos.eyebrow")}
         title={t("pages.openIpos.title")}
         subtitle={t("pages.openIpos.subtitle")}
+        secKey="sec.page.openIpos"
+        locale={locale}
       />
       <section className="bg-soft py-10 sm:py-14 border-b border-line">
         <div className="container-site">

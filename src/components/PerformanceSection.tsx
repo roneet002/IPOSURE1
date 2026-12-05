@@ -25,6 +25,7 @@ export default function PerformanceSection({
     <section className="card-y p-5">
       <SectionHeading
         num="8"
+        secKey="sec.home.s8"
         title={t("s8t")}
         subtitle={t("s8s")}
         right={
@@ -33,7 +34,7 @@ export default function PerformanceSection({
           </Link>
         }
       />
-      <div className="mt-4 card-y overflow-hidden">
+      <div className="mt-4 card-y overflow-x-auto">
         <table className="tbl-y">
           <thead>
             <tr>
@@ -50,7 +51,7 @@ export default function PerformanceSection({
             {ipos.map((ipo) => (
               <tr key={ipo.id} className="bg-white hover:bg-cream/60">
                 <td>
-                  <Link href={`/ipo/${ipo.slug}`} className="text-[12px] font-extrabold text-ink hover:text-brand">
+                  <Link href={`/ipo/${ipo.slug}`} className="text-[12px] font-extrabold text-ink hover:text-brand break-words">
                     {ipo.name}
                   </Link>
                 </td>

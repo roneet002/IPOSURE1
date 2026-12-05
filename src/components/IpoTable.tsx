@@ -50,7 +50,7 @@ export default function IpoTable({ rows }: { rows: Ipo[] }) {
   const d = (iso: string | null) => fmtDateShort(iso, locale);
 
   return (
-    <div className="card-y overflow-hidden">
+    <div className="card-y overflow-x-auto">
       <table className="tbl-y">
         <thead>
           <tr>
@@ -68,7 +68,7 @@ export default function IpoTable({ rows }: { rows: Ipo[] }) {
           {rows.map((ipo) => (
             <tr key={ipo.id} className="bg-white hover:bg-cream/60">
               <td>
-                <Link href={`/ipo/${ipo.slug}`} className="text-[12px] font-extrabold text-ink hover:text-brand">
+                <Link href={`/ipo/${ipo.slug}`} className="text-[12px] font-extrabold text-ink hover:text-brand break-words">
                   {ipo.name}
                 </Link>
                 <p className="text-[10px] text-muted">

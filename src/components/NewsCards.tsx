@@ -20,6 +20,7 @@ export default function NewsCards({ items, limit = 3 }: { items: NewsItem[]; lim
     <section className="card-y p-5">
       <SectionHeading
         num="9"
+        secKey="sec.home.s9"
         title={t("s9t")}
         subtitle={t("s9s")}
         right={
@@ -36,12 +37,12 @@ export default function NewsCards({ items, limit = 3 }: { items: NewsItem[]; lim
               <span className={`inline-block rounded-full border bg-white px-2.5 py-0.5 text-[9px] font-extrabold tracking-wide ${CAT[n.category].cls}`}>
                 {CAT[n.category].label}
               </span>
-              <h3 className="mt-2 text-[13px] font-extrabold leading-snug text-ink">
+              <h3 className="mt-2 text-[13px] font-extrabold leading-snug text-ink break-words">
                 <Link href={`/news/${n.slug}`} className="hover:text-brand">
                   {n.title}
                 </Link>
               </h3>
-              {n.excerpt && <p className="mt-1 text-[10px] leading-relaxed text-muted">{n.excerpt}</p>}
+              {n.excerpt && <p className="mt-1 text-[10px] leading-relaxed text-muted line-clamp-3">{n.excerpt}</p>}
               <p className="mt-2 text-[10px] font-semibold text-muted">
                 {fmtDateShort(n.published_at, locale)} • {t("readMin", { n: mins })}
               </p>

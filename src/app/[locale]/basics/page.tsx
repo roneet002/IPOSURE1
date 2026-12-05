@@ -34,6 +34,8 @@ export default async function BasicsPage({
         eyebrow="LEARN • BASICS"
         title={t("pages.basics.title")}
         subtitle={t("pages.basics.subtitle")}
+        secKey="sec.page.basics"
+        locale={locale}
       />
       <section className="bg-soft py-10 sm:py-14 border-b border-line">
         <div className="container-site">

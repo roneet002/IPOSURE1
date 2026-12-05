@@ -156,7 +156,16 @@
     "nextMonth": "अगला महीना",
     "weekNote": "सोम – रवि • डमी तारीखें",
     "goFeatured": "{date} — फीचर्ड दिन पर जाएं",
-    "examplePrefix": "उदाहरण:"
+    "examplePrefix": "उदाहरण:",
+    "dayDetail": "इस दिन के IPO — पूरी डिटेल",
+    "priceBand": "प्राइस बैंड",
+    "lotSize": "लॉट साइज़",
+    "issueSize": "इश्यू साइज़",
+    "openClose": "ओपन – क्लोज़",
+    "gmp": "GMP",
+    "details": "डिटेल",
+    "mainboard": "मेनबोर्ड",
+    "sme": "SME"
   },
   "performance": {
     "subtitle": "इश्यू प्राइस से लेकर आज तक — कौन आगे, कौन पीछे?",

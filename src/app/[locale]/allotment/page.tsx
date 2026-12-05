@@ -39,6 +39,8 @@ export default async function AllotmentPage({
         eyebrow={t("sections.allotment.eyebrow")}
         title={t("pages.allotment.title")}
         subtitle={t("pages.allotment.subtitle")}
+        secKey="sec.page.allotment"
+        locale={locale}
       />
       <section className="bg-soft py-10 sm:py-14 border-b border-line">
         <div className="container-site">

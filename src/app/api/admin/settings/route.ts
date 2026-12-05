@@ -1,6 +1,7 @@
 import { NextRequest } from "next/server";
 import { fail, ok, readBody, requireAuth } from "@/lib/api-helpers";
 import { query } from "@/lib/db";
+import { SECTION_KEY_RE } from "@/lib/content-manifest";
 
 export const dynamic = "force-dynamic";
 
@@ -36,8 +37,9 @@ export async function PUT(req: NextRequest) {
     "contact_email", "contact_phone", "contact_address", "socials",
     "seo_title.en", "seo_title.hi", "seo_description.en", "seo_description.hi",
   ];
-  for (const key of allowed) {
-    if (body[key] !== undefined) {
+  for (const key of Object.keys(body)) {
+    const allowedKey = allowed.includes(key) || SECTION_KEY_RE.test(key);
+    if (allowedKey && body[key] !== undefined) {
       await query(
         `INSERT INTO settings (skey, sval) VALUES (:k,:v)
          ON DUPLICATE KEY UPDATE sval=:v`,

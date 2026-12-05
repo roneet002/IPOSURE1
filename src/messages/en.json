@@ -156,7 +156,16 @@
     "nextMonth": "Next month",
     "weekNote": "Mon – Sun • Dummy dates",
     "goFeatured": "Go to {date} — featured day",
-    "examplePrefix": "Example:"
+    "examplePrefix": "Example:",
+    "dayDetail": "Is din ke IPO — full detail",
+    "priceBand": "Price Band",
+    "lotSize": "Lot Size",
+    "issueSize": "Issue Size",
+    "openClose": "Open – Close",
+    "gmp": "GMP",
+    "details": "Details",
+    "mainboard": "Mainboard",
+    "sme": "SME"
   },
   "performance": {
     "subtitle": "Issue price se lekar aaj tak — kaun aage, kaun peeche?",

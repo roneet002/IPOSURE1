@@ -45,6 +45,8 @@ export default async function FaqPage({
         eyebrow={t("sections.faq.eyebrow")}
         title={t("pages.faq.title")}
         subtitle={t("pages.faq.subtitle")}
+        secKey="sec.page.faq"
+        locale={locale}
       />
       <section className="bg-soft py-10 sm:py-14 border-b border-line">
         <div className="container-site max-w-3xl">

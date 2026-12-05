@@ -39,6 +39,8 @@ export default async function GmpPage({
         eyebrow={t("sections.gmp.eyebrow")}
         title={t("pages.gmp.title")}
         subtitle={t("pages.gmp.subtitle")}
+        secKey="sec.page.gmp"
+        locale={locale}
       />
       <section className="bg-soft py-10 sm:py-14 border-b border-line">
         <div className="container-site">

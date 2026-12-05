@@ -42,6 +42,8 @@ export default async function CalendarPage({
         eyebrow={t("sections.calendar.eyebrow")}
         title={t("pages.calendar.title")}
         subtitle={t("pages.calendar.subtitle")}
+        secKey="sec.page.calendar"
+        locale={locale}
       />
       <section className="bg-soft py-10 sm:py-14 border-b border-line">
         <div className="container-site">

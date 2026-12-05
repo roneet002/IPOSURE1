@@ -244,16 +244,11 @@ export default async function IpoDetailPage({
                       </div>
                     </li>
                   ))
-                : [1, 2, 3, 4].map((n) => (
-                    <li key={n} className="flex gap-4">
-                      <span className="w-7 h-7 rounded-full bg-soft border border-line text-muted flex items-center justify-center text-xs font-black shrink-0">
-                        {n}
-                      </span>
-                      <div className="h-10 flex items-center">
-                        <span className="w-28 h-2.5 rounded-full bg-soft animate-pulse" />
-                      </div>
+                : (
+                    <li>
+                      <p className="text-sm font-semibold text-muted">{t("common.noData")}</p>
                     </li>
-                  ))}
+                  )}
             </ol>
           </div>
         </div>

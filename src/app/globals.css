@@ -11,13 +11,13 @@
   --color-ink: #1a1a1a;
   --color-body: #141414;
   --color-muted: #555555;
-  --color-soft: #f8f9fa;
-  --color-line: #eef0f2;
-  --color-line-dark: #e9ecef;
+  --color-soft: #fffbef;
+  --color-line: #f3e2b8;
+  --color-line-dark: #ecd9a8;
   --color-gain: #16a34a;
   --color-loss: #dc2626;
-  --color-canvas: #f7f8f9;
-  --color-panel: #f1f2f4;
+  --color-canvas: #ffffff;
+  --color-panel: #fff6dd;
   --color-peach: #fdecd9;
   --color-peach-ink: #d9541e;
   --color-mint: #ddefdd;
@@ -136,6 +136,32 @@ body {
 /* ============ IPOSURE1 red-yellow-white system ============ */
 body {
   background: #ffffff;
+}
+
+/* IPOSURE-base utilities ko red-yellow-cream theme me override */
+.card {
+  @apply bg-white rounded-lg border border-cline shadow-none;
+}
+
+.table-shell {
+  @apply bg-white rounded-lg border border-cline overflow-hidden;
+}
+
+.table-head {
+  background: var(--color-thead);
+  color: var(--color-goldink);
+}
+
+.btn-ghost {
+  @apply inline-flex items-center justify-center gap-1.5 rounded-full bg-white text-[#3d2f00] font-bold px-5 py-2.5 text-sm border border-cline transition hover:bg-cream cursor-pointer;
+}
+
+.btn-brand {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand text-white font-bold px-5 py-2.5 text-sm transition hover:bg-brand-dark cursor-pointer;
+}
+
+.search-pill {
+  @apply flex items-center gap-2 w-full sm:w-72 rounded-full bg-white border border-cline px-4 py-2.5 text-[#9aa0a6];
 }
 
 .btn-red {

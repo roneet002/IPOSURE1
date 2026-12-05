@@ -71,6 +71,25 @@ User ne dobara mock bheja; desktop 1920px render ko mock se line-by-line match k
 
 - `DOCS/` folder dono projects me (yehi files)
 
+## 2026-12-05 — Calendar day-detail + inner-page theme + section-wise admin + SEO (IPOSURE1)
+
+- Calendar (section 7): kisi bhi date par click karne par SELECTED DAY panel me us din ke
+  IPO ki full detail (status pill, industry/board/exchange, event chips, price band / lot
+  size / issue size / GMP, Details link); month nav par pehla event-wala din auto-select
+  (screenshot se Verified)
+- getCalendarMonth ab gmp table LEFT JOIN karta hai; CalendarEvent type + fmtPrice/fmtPct
+  string-DECIMAL coerce
+- Inner pages theme home se match: @theme token retune (soft/line/panel/canvas) +
+  .card/.table-shell/.table-head/.btn-ghost/.btn-brand/.search-pill overrides; Badges warm
+  pills; FaqList toggle colors (open-ipos + ipo detail screenshot se Verified)
+- Configurability: SettingsContext (useSectionText), settings-server.getCachedSettings,
+  content-manifest.ts (home s1-s11 + 17 pages), admin Settings me "Page Sections" editor,
+  API allowlist SECTION_KEY_RE; home components + PageHero (async) par secKey/locale
+- Overflow robustness: tables overflow-x-auto, hero/heading/card titles break-words,
+  news excerpt line-clamp-3
+- SEO: fallback base URL 3001; static OG + twitter image (1200x630 brand) file-convention se;
+  og:image / twitter:image meta + PNG 200 verified
+
 ## Known deviations / notes
 
 - IPOSURE1 home GMP section me explainer box right column me hai (mock ke mutabiq), row order

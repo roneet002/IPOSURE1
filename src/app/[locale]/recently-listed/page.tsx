@@ -35,6 +35,8 @@ export default async function RecentlyListedPage({
         eyebrow={t("sections.recentlyListed.eyebrow")}
         title={t("pages.recentlyListed.title")}
         subtitle={t("pages.recentlyListed.subtitle")}
+        secKey="sec.page.recentlyListed"
+        locale={locale}
       />
       <section className="bg-soft py-10 sm:py-14 border-b border-line">
         <div className="container-site">

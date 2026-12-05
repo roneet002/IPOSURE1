@@ -35,6 +35,8 @@ export default async function UpcomingIposPage({
         eyebrow={t("sections.upcoming.eyebrow")}
         title={t("pages.upcoming.title")}
         subtitle={t("pages.upcoming.subtitle")}
+        secKey="sec.page.upcomingIpos"
+        locale={locale}
       />
       <section className="bg-white py-10 sm:py-14 border-b border-line">
         <div className="container-site">

@@ -235,15 +235,24 @@ export async function getCalendarMonth(year: number, month: number): Promise<{
   const start = `${year}-${String(month).padStart(2, "0")}-01`;
   const end = `${year}-${String(month).padStart(2, "0")}-31`;
   const rows = await query(
-    `SELECT e.id, e.ipo_id, i.name AS ipo_name, i.slug AS ipo_slug, e.event_date, e.event_type
-     FROM events e JOIN ipos i ON i.id=e.ipo_id
+    `SELECT e.id, e.ipo_id, i.name AS ipo_name, i.slug AS ipo_slug, e.event_date, e.event_type,
+            i.status, i.industry, i.category, i.price_min, i.price_max, i.lot_size, i.issue_size_cr,
+            i.open_date, i.close_date, i.allotment_date, i.listing_date, g.gmp
+     FROM events e
+     JOIN ipos i ON i.id=e.ipo_id
+     LEFT JOIN gmp g ON g.ipo_id=i.id
      WHERE e.event_date BETWEEN :start AND :end
      ORDER BY e.event_date, FIELD(e.event_type,'open','close','allotment','listing')`,
     { start, end }
   );
+  const dstr = (v: unknown) => (v == null ? null : String(v).slice(0, 10));
   const events = (rows as unknown as CalendarEvent[]).map((e) => ({
     ...e,
     event_date: String(e.event_date).slice(0, 10),
+    open_date: dstr(e.open_date),
+    close_date: dstr(e.close_date),
+    allotment_date: dstr(e.allotment_date),
+    listing_date: dstr(e.listing_date),
   }));
   const days: Record<string, CalendarEvent[]> = {};
   for (const e of events) {

@@ -12,6 +12,7 @@ import TopBar from "@/components/TopBar";
 import ScrollTopButton from "@/components/ScrollTopButton";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
+import { SettingsProvider } from "@/components/SettingsContext";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -29,7 +30,7 @@ export async function generateMetadata({
   } catch {
     /* DB down — use defaults */
   }
-  const base = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const base = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3001";
   const title = pickLocale(settings, "seo_title", locale) || "IPO SURE — Mainboard IPO List, GMP, Allotment & Listing Performance";
   const description =
     pickLocale(settings, "seo_description", locale) ||
@@ -80,7 +81,7 @@ export default async function LocaleLayout({
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: siteName,
-    url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+    url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3001",
     inLanguage: locale === "hi" ? "hi" : "en-IN",
   };
 
@@ -88,21 +89,23 @@ export default async function LocaleLayout({
     <html lang={locale} className={`${archivo.variable} ${fraunces.variable}`}>
       <body>
         <NextIntlClientProvider>
-          {!dbUp && (
-            <div className="bg-navy text-white text-center text-xs font-bold py-2 px-4">
-              Database connect nahi hua — pehle MariaDB start karke{" "}
-              <code className="bg-white/15 rounded px-1.5 py-0.5">node scripts/setup.mjs</code> chalayein.
-            </div>
-          )}
-          <TopBar />
-          <Header announcement={settings["announcement_bar"] || undefined} />
-          {children}
-          <Footer
-            disclaimer={pickLocale(settings, "disclaimer", locale)}
-            contactEmail={settings["contact_email"] || undefined}
-            socials={JSON.parse(settings["socials"] ?? "{}")}
-          />
-          <ScrollTopButton />
+          <SettingsProvider value={settings}>
+            {!dbUp && (
+              <div className="bg-navy text-white text-center text-xs font-bold py-2 px-4">
+                Database connect nahi hua — pehle MariaDB start karke{" "}
+                <code className="bg-white/15 rounded px-1.5 py-0.5">node scripts/setup.mjs</code> chalayein.
+              </div>
+            )}
+            <TopBar />
+            <Header announcement={settings["announcement_bar"] || undefined} />
+            {children}
+            <Footer
+              disclaimer={pickLocale(settings, "disclaimer", locale)}
+              contactEmail={settings["contact_email"] || undefined}
+              socials={JSON.parse(settings["socials"] ?? "{}")}
+            />
+            <ScrollTopButton />
+          </SettingsProvider>
         </NextIntlClientProvider>
         <JsonLd data={orgJsonLd} />
       </body>

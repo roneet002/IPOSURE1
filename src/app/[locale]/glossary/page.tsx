@@ -37,6 +37,8 @@ export default async function GlossaryPage({
         eyebrow="IPO • TERMS"
         title={t("pages.glossary.title")}
         subtitle={t("pages.glossary.subtitle")}
+        secKey="sec.page.glossary"
+        locale={locale}
       />
       <section className="bg-soft py-10 sm:py-14 border-b border-line">
         <div className="container-site max-w-3xl">

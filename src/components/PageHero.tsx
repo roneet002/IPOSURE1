@@ -1,27 +1,47 @@
 import { Link } from "@/i18n/navigation";
+import { pickLocale } from "@/lib/queries";
+import { getCachedSettings } from "@/lib/settings-server";
 
-export default function PageHero({
+/**
+ * Inner-page hero: cream band + breadcrumb + eyebrow/title/subtitle.
+ * `secKey` + `locale` diya ho to title/subtitle/eyebrow DB settings
+ * (`sec.page.*` keys) se override hote hain — admin → Settings → Page Sections.
+ */
+export default async function PageHero({
   eyebrow,
   title,
   subtitle,
+  secKey,
+  locale,
 }: {
   eyebrow?: string;
   title: string;
   subtitle?: string;
+  secKey?: string;
+  locale?: string;
 }) {
+  let finalEyebrow = eyebrow;
+  let finalTitle = title;
+  let finalSubtitle = subtitle;
+  if (secKey && locale) {
+    const s = await getCachedSettings();
+    finalEyebrow = pickLocale(s, `${secKey}.eyebrow`, locale) || eyebrow;
+    finalTitle = pickLocale(s, `${secKey}.title`, locale) || title;
+    finalSubtitle = pickLocale(s, `${secKey}.sub`, locale) || subtitle;
+  }
   return (
-    <section className="bg-white border-b border-line">
+    <section className="bg-cream border-b border-cline">
       <div className="container-site py-8 sm:py-10">
-        <nav className="text-[11px] font-bold text-muted mb-3" aria-label="Breadcrumb">
+        <nav className="text-[11px] font-bold text-goldink mb-3" aria-label="Breadcrumb">
           <Link href="/" className="hover:text-brand">IPO SURE</Link>
           <span className="mx-1.5">/</span>
-          <span className="text-ink">{title}</span>
+          <span className="text-ink">{finalTitle}</span>
         </nav>
-        {eyebrow && <p className="eyebrow text-brand">{eyebrow}</p>}
-        <h1 className="font-black tracking-tight text-[clamp(1.8rem,4vw,2.8rem)] text-[#111] mt-1">
-          {title}
+        {finalEyebrow && <p className="eyebrow text-brand">{finalEyebrow}</p>}
+        <h1 className="font-black tracking-tight text-[clamp(1.8rem,4vw,2.8rem)] text-[#111] mt-1 break-words">
+          {finalTitle}
         </h1>
-        {subtitle && <p className="text-sm sm:text-base text-muted mt-2 max-w-2xl">{subtitle}</p>}
+        {finalSubtitle && <p className="text-sm sm:text-base text-muted mt-2 max-w-2xl break-words">{finalSubtitle}</p>}
       </div>
     </section>
   );

@@ -27,6 +27,7 @@ export default function GmpTable({ ipos, updatedLabel }: { ipos: Ipo[]; updatedL
     <section className="card-y p-5">
       <SectionHeading
         num="4"
+        secKey="sec.home.s4"
         title={t("s4t")}
         subtitle={t("s4s")}
         right={
@@ -35,7 +36,7 @@ export default function GmpTable({ ipos, updatedLabel }: { ipos: Ipo[]; updatedL
           </Link>
         }
       />
-      <div className="mt-4 card-y overflow-hidden">
+      <div className="mt-4 card-y overflow-x-auto">
         <table className="tbl-y">
           <thead>
             <tr>
@@ -52,7 +53,7 @@ export default function GmpTable({ ipos, updatedLabel }: { ipos: Ipo[]; updatedL
             {ipos.map((ipo) => (
               <tr key={ipo.id} className="bg-white hover:bg-cream/60">
                 <td>
-                  <Link href={`/ipo/${ipo.slug}`} className="text-[12px] font-extrabold text-ink hover:text-brand">
+                  <Link href={`/ipo/${ipo.slug}`} className="text-[12px] font-extrabold text-ink hover:text-brand break-words">
                     {ipo.name}
                   </Link>
                 </td>

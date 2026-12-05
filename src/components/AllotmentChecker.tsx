@@ -79,6 +79,7 @@ export default function AllotmentChecker({ ipos, initialSlug }: { ipos: Ipo[]; i
     <section className="card-y p-5">
       <SectionHeading
         num="6"
+        secKey="sec.home.s6"
         title={t("s6t")}
         subtitle={t("s6s")}
         right={

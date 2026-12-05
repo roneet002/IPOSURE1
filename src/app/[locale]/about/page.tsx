@@ -34,6 +34,8 @@ export default async function AboutPage({
         eyebrow="ABOUT US"
         title={t("pages.about.title")}
         subtitle={t("pages.about.subtitle")}
+        secKey="sec.page.about"
+        locale={locale}
       />
       <section className="bg-white py-10 sm:py-14 border-b border-line">
         <div className="container-site max-w-3xl space-y-5 text-[15px] leading-relaxed text-ink/90">

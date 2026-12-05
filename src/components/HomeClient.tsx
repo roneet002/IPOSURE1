@@ -51,7 +51,7 @@ export default function HomeClient({ heroTitle, heroSubtitle, stats, mainboard, 
               <span className="inline-block h-1.5 w-1.5 rounded-full bg-cta" aria-hidden />
               {t("badge")}
             </span>
-            <h1 className="mt-4 text-[clamp(1.9rem,3.4vw,2.9rem)] font-extrabold leading-[1.15] tracking-tight text-ink">
+            <h1 className="mt-4 text-[clamp(1.9rem,3.4vw,2.9rem)] font-extrabold leading-[1.15] tracking-tight text-ink break-words">
               {heroTitle}
               <br />
               {t("h1l2")} <span className="text-brand">{t("h1l2b")}</span>
@@ -128,6 +128,7 @@ export default function HomeClient({ heroTitle, heroSubtitle, stats, mainboard, 
         <section id="sec-1" className="card-y p-5">
           <SectionHeading
             num="1"
+            secKey="sec.home.s1"
             title={t("s1t")}
             subtitle={t("s1s")}
             right={
@@ -144,6 +145,7 @@ export default function HomeClient({ heroTitle, heroSubtitle, stats, mainboard, 
         <section className="card-y p-5">
           <SectionHeading
             num="2"
+            secKey="sec.home.s2"
             title={t("s2t")}
             subtitle={t("s2s")}
             right={
@@ -160,6 +162,7 @@ export default function HomeClient({ heroTitle, heroSubtitle, stats, mainboard, 
         <section className="card-y p-5">
           <SectionHeading
             num="3"
+            secKey="sec.home.s3"
             title={t("s3t")}
             subtitle={t("s3s")}
             right={

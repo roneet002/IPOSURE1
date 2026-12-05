@@ -101,6 +101,19 @@ export interface CalendarEvent {
   ipo_slug: string;
   event_date: string;
   event_type: "open" | "close" | "allotment" | "listing";
+  /* extra ipo details — calendar day-detail panel ke liye */
+  status?: IpoStatus;
+  industry?: string | null;
+  category?: IpoCategory;
+  price_min?: number | null;
+  price_max?: number | null;
+  lot_size?: number | null;
+  issue_size_cr?: number | null;
+  open_date?: string | null;
+  close_date?: string | null;
+  allotment_date?: string | null;
+  listing_date?: string | null;
+  gmp?: number | null;
 }
 
 export interface TimelineStep {

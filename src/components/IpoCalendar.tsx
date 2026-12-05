@@ -3,9 +3,10 @@
 import { useEffect, useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import type { CalendarEvent } from "@/lib/types";
-import { monthName } from "@/lib/format";
+import type { CalendarEvent, IpoStatus } from "@/lib/types";
+import { monthName, fmtDateShort, fmtPrice } from "@/lib/format";
 import SectionHeading from "./SectionHeading";
+import { useSectionText } from "./SettingsContext";
 
 type Days = Record<string, CalendarEvent[]>;
 
@@ -16,9 +17,17 @@ const EVENT_COLORS: Record<CalendarEvent["event_type"], string> = {
   listing: "bg-[#1e8e3e]",
 };
 
+const STATUS_PILL: Record<IpoStatus, string> = {
+  open: "pill-open",
+  upcoming: "pill-upcoming",
+  listed: "pill-listed",
+  closed: "inline-flex items-center rounded-full bg-[#efe7d2] px-2.5 py-0.5 text-[9px] font-extrabold tracking-wide text-[#6b5b33]",
+};
+
 /**
  * Section 7 — IPO Calendar: cream event-cells wala month grid + legend + note line.
  * Month switch /api/public/calendar se fetch hota he.
+ * Kisi bhi date par click karne se neeche us din ke IPOs ki full detail panel khulti he.
  */
 export default function IpoCalendar({
   initialYear,
@@ -31,6 +40,8 @@ export default function IpoCalendar({
 }) {
   const t = useTranslations();
   const to = useTranslations("one");
+  const s7t = useSectionText("sec.home.s7.title", to("s7t"));
+  const s7s = useSectionText("sec.home.s7.sub", to("s7s"));
   const locale = useLocale();
   const [year, setYear] = useState(initialYear);
   const [month, setMonth] = useState(initialMonth);
@@ -63,7 +74,8 @@ export default function IpoCalendar({
       .then((data) => {
         if (!cancelled) {
           setDays(data.days ?? {});
-          setSelected(null);
+          const firstDay = Object.keys(data.days ?? {}).sort()[0];
+          setSelected(firstDay ? Number(firstDay.slice(8, 10)) : null);
         }
       })
       .catch(() => {})
@@ -106,12 +118,30 @@ export default function IpoCalendar({
     })
     .join(" | ");
 
+  /* ---- selected day detail ---- */
+  const selEvents = selected !== null ? days[isoFor(selected)] ?? [] : [];
+  const byIpo: Array<{ ipo: CalendarEvent; events: CalendarEvent[] }> = [];
+  for (const ev of selEvents) {
+    const g = byIpo.find((x) => x.ipo.ipo_id === ev.ipo_id);
+    if (g) g.events.push(ev);
+    else byIpo.push({ ipo: ev, events: [ev] });
+  }
+  const selectedLabel =
+    selected !== null
+      ? new Date(year, month - 1, selected).toLocaleDateString(locale === "hi" ? "hi-IN" : "en-IN", {
+          weekday: "long",
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+        })
+      : "";
+
   return (
     <section className="card-y p-5">
       <SectionHeading
         num="7"
-        title={`${to("s7t")} — ${monthLabel}`}
-        subtitle={to("s7s")}
+        title={`${s7t} — ${monthLabel}`}
+        subtitle={s7s}
         right={
           <div className="flex items-center gap-2">
             <button type="button" onClick={() => navMonth(-1)} aria-label={t("calendar.prevMonth")} className="btn-white !px-2.5 !py-1 !text-[12px] cursor-pointer">
@@ -150,6 +180,7 @@ export default function IpoCalendar({
               type="button"
               onClick={() => setSelected(day)}
               aria-pressed={isSel}
+              aria-label={`${day} ${monthLabel}`}
               className={`min-h-[62px] rounded-md border p-2 text-left transition cursor-pointer ${
                 evs.length ? "border-cline bg-[#fdf3d0]" : "border-cline bg-white hover:bg-cream"
               } ${isSel ? "ring-2 ring-brand" : ""}`}
@@ -169,6 +200,90 @@ export default function IpoCalendar({
           );
         })}
       </div>
+
+      {/* selected date → us din ke IPOs ki full detail */}
+      {selected !== null && (
+        <div className="mt-4 rounded-md border border-cline bg-cream p-4">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <p className="text-[10px] font-extrabold uppercase tracking-wide text-goldink">{t("calendar.selectedDay")}</p>
+            <p className="text-[13px] font-extrabold text-ink">{selectedLabel}</p>
+          </div>
+          <p className="mt-0.5 text-[10px] font-semibold text-muted">{t("calendar.dayDetail")}</p>
+          {byIpo.length === 0 ? (
+            <p className="mt-3 text-[11px] font-semibold text-muted">{t("calendar.noEvents")}</p>
+          ) : (
+            <div className="mt-3 grid gap-3 lg:grid-cols-2">
+              {byIpo.map(({ ipo, events }) => (
+                <article key={ipo.ipo_id} className="min-w-0 rounded-md border border-cline bg-white p-3">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="truncate text-[13px] font-extrabold text-ink">{ipo.ipo_name}</p>
+                      <p className="mt-0.5 truncate text-[10px] font-semibold text-muted">
+                        {ipo.industry ?? "—"} • {ipo.category === "sme" ? t("calendar.sme") : t("calendar.mainboard")} • BSE/NSE
+                      </p>
+                    </div>
+                    <span className={STATUS_PILL[ipo.status ?? "upcoming"]}>{(ipo.status ?? "upcoming").toUpperCase()}</span>
+                  </div>
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {events.map((ev) => (
+                      <span key={ev.id} className="chip-yellow">
+                        <span className={`h-1.5 w-1.5 rounded-full ${EVENT_COLORS[ev.event_type]}`} aria-hidden />
+                        {t(`calendar.${ev.event_type}`)}
+                      </span>
+                    ))}
+                  </div>
+                  <dl className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1.5 text-[10px]">
+                    <div className="min-w-0">
+                      <dt className="font-extrabold uppercase tracking-wide text-goldink">{t("calendar.openClose")}</dt>
+                      <dd className="font-bold text-ink">
+                        {fmtDateShort(ipo.open_date, locale)} – {fmtDateShort(ipo.close_date, locale)}
+                      </dd>
+                    </div>
+                    <div className="min-w-0">
+                      <dt className="font-extrabold uppercase tracking-wide text-goldink">{t("calendar.priceBand")}</dt>
+                      <dd className="font-bold text-ink">
+                        {ipo.price_min != null && ipo.price_max != null
+                          ? `${fmtPrice(ipo.price_min)} – ${fmtPrice(ipo.price_max)}`
+                          : "—"}
+                      </dd>
+                    </div>
+                    <div className="min-w-0">
+                      <dt className="font-extrabold uppercase tracking-wide text-goldink">{t("calendar.lotSize")}</dt>
+                      <dd className="font-bold text-ink">
+                        {ipo.lot_size != null ? (
+                          <>
+                            {ipo.lot_size}
+                            {ipo.price_max != null && (
+                              <span className="ml-1 font-semibold text-muted">
+                                ₹{(ipo.lot_size * ipo.price_max).toLocaleString("en-IN")}
+                              </span>
+                            )}
+                          </>
+                        ) : (
+                          "—"
+                        )}
+                      </dd>
+                    </div>
+                    <div className="min-w-0">
+                      <dt className="font-extrabold uppercase tracking-wide text-goldink">{t("calendar.issueSize")}</dt>
+                      <dd className="font-bold text-ink">{ipo.issue_size_cr != null ? `₹${ipo.issue_size_cr} Cr` : "—"}</dd>
+                    </div>
+                    {ipo.gmp != null && (
+                      <div className="min-w-0">
+                        <dt className="font-extrabold uppercase tracking-wide text-goldink">{t("calendar.gmp")}</dt>
+                        <dd className="font-bold text-ink">{fmtPrice(ipo.gmp)}</dd>
+                      </div>
+                    )}
+                  </dl>
+                  <Link href={`/ipo/${ipo.ipo_slug}`} className="btn-red mt-2.5 !px-3.5 !py-1.5 !text-[10px]">
+                    {t("calendar.details")} →
+                  </Link>
+                </article>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
 
       {noteDays && <p className="mt-3 text-[10px] font-semibold text-muted">{noteDays}</p>}
     </section>

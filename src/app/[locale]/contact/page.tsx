@@ -41,6 +41,8 @@ export default async function ContactPage({
         eyebrow="CONTACT"
         title={t("pages.contact.title")}
         subtitle={t("pages.contact.subtitle")}
+        secKey="sec.page.contact"
+        locale={locale}
       />
       <section className="bg-soft py-10 sm:py-14 border-b border-line">
         <div className="container-site max-w-3xl">

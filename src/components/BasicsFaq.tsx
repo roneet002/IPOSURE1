@@ -21,7 +21,7 @@ export default function BasicsFaq({ basics, faqs }: { basics: LearnArticle[]; fa
   const t = useTranslations("one");
   return (
     <section className="card-y p-5">
-      <SectionHeading num="11" title={t("s11t")} subtitle={t("s11s")} />
+      <SectionHeading num="11" secKey="sec.home.s11" title={t("s11t")} subtitle={t("s11s")} />
       <div className="mt-4 grid gap-4 md:grid-cols-2">
         <div className="card-y p-4">
           <h3 className="text-[13px] font-extrabold text-ink">{t("basicsH")}</h3>

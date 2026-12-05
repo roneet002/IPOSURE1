@@ -23,6 +23,8 @@ export default function proxy(req: NextRequest) {
     pathname.startsWith("/admin") ||
     pathname.startsWith("/api") ||
     pathname.startsWith("/_next") ||
+    pathname === "/opengraph-image" ||
+    pathname === "/twitter-image" ||
     pathname.includes(".")
   ) {
     return NextResponse.next();
