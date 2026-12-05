@@ -25,23 +25,23 @@ export default function Header(_props: { announcement?: string }) {
   const isActive = (href: string) => pathname === href || (href !== "/" && pathname.startsWith(href));
 
   return (
-    <header className="sticky top-0 z-40 border-b border-cline bg-white">
-      <div className="container-site flex h-[64px] items-center justify-between gap-4">
+    <header className="sticky top-0 z-40 border-b-2 border-brand bg-white">
+      <div className="container-site flex h-[72px] items-center justify-between gap-4">
         <Link href="/" className="leading-none">
-          <span className="text-[20px] font-extrabold tracking-tight text-ink">
+          <span className="text-[24px] font-extrabold tracking-tight text-ink">
             IPO <span className="text-brand">SURE.</span>
           </span>
-          <span className="mt-1 block text-[8px] font-bold tracking-[0.22em] text-[#9a9a9a]">
+          <span className="mt-1 block text-[9px] font-bold tracking-[0.22em] text-[#9a9a9a]">
             MAINBOARD IPO • INDIA • GMP • ALLOTMENT
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-5 lg:flex" aria-label="main">
+        <nav className="hidden items-center gap-6 lg:flex" aria-label="main">
           {NAV.map((n) => (
             <Link
               key={n.href}
               href={n.href}
-              className={`text-[12px] font-bold transition hover:text-brand ${isActive(n.href) ? "text-brand" : "text-[#333]"}`}
+              className={`text-[13px] font-bold transition hover:text-brand ${isActive(n.href) ? "text-brand" : "text-[#333]"}`}
             >
               {t(n.key)}
             </Link>

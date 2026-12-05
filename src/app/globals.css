@@ -2,10 +2,10 @@
 
 @theme {
   /* IPO SURE design tokens (from the reference homepage) */
-  --color-brand: #d32f2f;
-  --color-brand-dark: #b71c1c;
-  --color-cta: #ffc107;
-  --color-cta-dark: #f0b400;
+  --color-brand: #dc2626;
+  --color-brand-dark: #b91c1c;
+  --color-cta: #facc15;
+  --color-cta-dark: #eab308;
   --color-accent: #ff6d00;
   --color-navy: #0f1b2d;
   --color-ink: #1a1a1a;
@@ -14,9 +14,9 @@
   --color-soft: #fffbef;
   --color-line: #f3e2b8;
   --color-line-dark: #ecd9a8;
-  --color-gain: #16a34a;
+  --color-gain: #15803d;
   --color-loss: #dc2626;
-  --color-canvas: #ffffff;
+  --color-canvas: #fffef8;
   --color-panel: #fff6dd;
   --color-peach: #fdecd9;
   --color-peach-ink: #d9541e;
@@ -24,10 +24,10 @@
   --color-mint-ink: #1f7a3d;
   --color-blush: #fde3e3;
   /* IPOSURE1 red-yellow-white theme */
-  --color-deep: #7a1010;
-  --color-cream: #fff9e8;
-  --color-cline: #f3e2b8;
-  --color-thead: #fff6dd;
+  --color-deep: #7f1d1d;
+  --color-cream: #fef5f5;
+  --color-cline: #fde68a;
+  --color-thead: #fffbeb;
   --color-goldink: #8a6d3b;
 
   --font-sans: var(--font-archivo), system-ui, sans-serif;
@@ -135,7 +135,7 @@ body {
 
 /* ============ IPOSURE1 red-yellow-white system ============ */
 body {
-  background: #ffffff;
+  background: #fffef8;
 }
 
 /* IPOSURE-base utilities ko red-yellow-cream theme me override */
@@ -165,39 +165,43 @@ body {
 }
 
 .btn-red {
-  @apply inline-flex items-center justify-center gap-1.5 rounded-full bg-brand text-white text-[12px] font-extrabold px-4 py-2 transition hover:bg-brand-dark cursor-pointer;
+  @apply inline-flex items-center justify-center gap-1.5 rounded-full bg-brand text-white text-[13px] font-extrabold px-5 py-2.5 transition hover:bg-brand-dark cursor-pointer;
 }
 
 .btn-yellow {
-  @apply inline-flex items-center justify-center gap-1.5 rounded-full bg-cta text-[#3d2f00] text-[12px] font-extrabold px-4 py-2 transition hover:bg-cta-dark cursor-pointer;
+  @apply inline-flex items-center justify-center gap-1.5 rounded-full bg-cta text-[#111] text-[13px] font-extrabold px-5 py-2.5 transition hover:bg-cta-dark cursor-pointer;
 }
 
 .btn-white {
-  @apply inline-flex items-center justify-center gap-1.5 rounded-full bg-white border border-cline text-[#3d2f00] text-[12px] font-extrabold px-4 py-2 transition hover:bg-cream cursor-pointer;
+  @apply inline-flex items-center justify-center gap-1.5 rounded-full bg-white border border-[#e4e4e7] text-[#111] text-[13px] font-extrabold px-5 py-2.5 transition hover:bg-[#fafafa] cursor-pointer;
 }
 
 .card-y {
-  @apply bg-white border border-cline rounded-lg;
+  @apply bg-white border border-cline rounded-[10px];
 }
 
 .pill-open {
-  @apply inline-flex items-center rounded-full bg-blush px-2.5 py-0.5 text-[9px] font-extrabold tracking-wide text-brand;
+  @apply inline-flex items-center rounded-full bg-[#fee2e2] px-3 py-1 text-[10px] font-extrabold tracking-wide text-[#991b1b];
 }
 
 .pill-upcoming {
-  @apply inline-flex items-center rounded-full bg-[#fff3cd] px-2.5 py-0.5 text-[9px] font-extrabold tracking-wide text-goldink;
+  @apply inline-flex items-center rounded-full bg-[#fef3c7] px-3 py-1 text-[10px] font-extrabold tracking-wide text-[#854d0e];
 }
 
 .pill-listed {
-  @apply inline-flex items-center rounded-full bg-mint px-2.5 py-0.5 text-[9px] font-extrabold tracking-wide text-mint-ink;
+  @apply inline-flex items-center rounded-full bg-[#dcfce7] px-3 py-1 text-[10px] font-extrabold tracking-wide text-[#166534];
 }
 
 .chip-yellow {
-  @apply inline-flex items-center gap-1 rounded-full bg-[#fff3cd] px-2.5 py-1 text-[10px] font-bold text-goldink;
+  @apply inline-flex items-center gap-1.5 rounded-full bg-[#fef9c3] px-3.5 py-1.5 text-[12px] font-bold text-[#854d0e];
 }
 
 .chip-green {
-  @apply inline-flex items-center gap-1 rounded-full bg-mint px-2.5 py-1 text-[10px] font-bold text-mint-ink;
+  @apply inline-flex items-center gap-1.5 rounded-full bg-[#dcfce7] px-3.5 py-1.5 text-[12px] font-bold text-[#15803d];
+}
+
+.chip-trend {
+  @apply inline-flex items-center gap-1 rounded-full bg-[#fef9c3] border border-[#fde68a] px-3 py-1.5 text-[11px] font-bold text-[#333];
 }
 
 .tbl-y {
@@ -213,7 +217,7 @@ body {
 }
 
 .bar-track {
-  @apply block h-1.5 w-full rounded-full bg-[#f6e7c3] overflow-hidden;
+  @apply block h-1.5 w-full rounded-full bg-[#f8e7b6] overflow-hidden;
 }
 
 .bar-fill {

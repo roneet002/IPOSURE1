@@ -15,14 +15,14 @@ export default function SubscriptionSection({ ipos }: { ipos: Ipo[] }) {
   const notOpen = ipos.find((i) => i.status === "upcoming" && i.sub_total === null);
 
   return (
-    <section className="card-y p-5">
+    <section>
       <SectionHeading
         num="5"
         secKey="sec.home.s5"
         title={t("s5t")}
         subtitle={t("s5s")}
         right={
-          <Link href="/open-ipos" className="text-[11px] font-extrabold text-brand hover:underline">
+          <Link href="/open-ipos" className="text-[12px] font-extrabold text-brand hover:underline">
             {t("liveSub")} →
           </Link>
         }
@@ -30,10 +30,10 @@ export default function SubscriptionSection({ ipos }: { ipos: Ipo[] }) {
       <div className="mt-4 grid gap-4 md:grid-cols-3">
         {withSub.map((ipo) => (
           <div key={ipo.id} className="card-y p-4">
-            <p className="text-[12px] font-extrabold text-ink break-words">
+            <p className="text-[14px] font-extrabold text-ink break-words">
               {ipo.name} — {t("total")} {ipo.sub_total?.toFixed(2)}x
             </p>
-            <p className="mt-1 text-[10px] font-semibold text-muted">
+            <p className="mt-1.5 text-[11px] font-bold text-gain">
               QIB {ipo.sub_qib?.toFixed(2) ?? "—"}x • NII {ipo.sub_nii?.toFixed(2) ?? "—"}x • RII {ipo.sub_rii?.toFixed(2) ?? "—"}x
             </p>
             <span className="bar-track mt-3">
@@ -43,10 +43,10 @@ export default function SubscriptionSection({ ipos }: { ipos: Ipo[] }) {
         ))}
         {notOpen && (
           <div key={notOpen.id} className="card-y p-4">
-            <p className="text-[12px] font-extrabold text-ink break-words">
+            <p className="text-[14px] font-extrabold text-ink break-words">
               {notOpen.name} — {t("notOpen")}
             </p>
-            <p className="mt-1 text-[10px] font-semibold text-muted">
+            <p className="mt-1.5 text-[11px] font-semibold text-muted">
               {t("subStartsPre")} {d(notOpen.open_date)} {t("subStartsPost")}
             </p>
             <span className="bar-track mt-3">

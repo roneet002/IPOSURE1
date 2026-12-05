@@ -76,23 +76,23 @@ export default function AllotmentChecker({ ipos, initialSlug }: { ipos: Ipo[]; i
   const d = (iso: string | null) => fmtDateShort(iso, locale);
 
   return (
-    <section className="card-y p-5">
+    <section>
       <SectionHeading
         num="6"
         secKey="sec.home.s6"
         title={t("s6t")}
         subtitle={t("s6s")}
         right={
-          <Link href="/allotment" className="text-[11px] font-extrabold text-brand hover:underline">
+          <Link href="/allotment" className="text-[12px] font-extrabold text-brand hover:underline">
             {t("allAllotment")} →
           </Link>
         }
       />
-      <div className="mt-4 card-y p-4">
+      <div className="mt-4 rounded-[10px] border border-cline bg-[#fafafa] p-4">
         <form onSubmit={check} className="flex flex-wrap items-center gap-3">
           <select
             aria-label={ta("selectIpo")}
-            className="min-w-[220px] flex-1 cursor-pointer rounded-md border border-cline bg-white px-3 py-2 text-[12px] font-semibold text-ink outline-none focus:border-cta"
+            className="min-w-[220px] flex-1 cursor-pointer rounded-md border border-[#e4e4e7] bg-white px-3 py-2.5 text-[13px] font-semibold text-ink outline-none focus:border-cta"
             value={ipoSlug}
             onChange={(e) => {
               setIpoSlug(e.target.value);
@@ -107,7 +107,7 @@ export default function AllotmentChecker({ ipos, initialSlug }: { ipos: Ipo[]; i
           </select>
           <input
             aria-label={ta("pan")}
-            className="min-w-[180px] flex-1 rounded-md border border-cline bg-white px-3 py-2 text-[12px] font-semibold uppercase text-ink outline-none placeholder:normal-case placeholder:text-[#9a9a9a] focus:border-cta"
+            className="min-w-[180px] flex-1 rounded-md border border-[#e4e4e7] bg-white px-3 py-2.5 text-[13px] font-semibold uppercase text-ink outline-none placeholder:normal-case placeholder:text-[#9a9a9a] focus:border-cta"
             placeholder={t("panPh")}
             value={pan}
             onChange={(e) => setPan(e.target.value)}
@@ -143,7 +143,7 @@ export default function AllotmentChecker({ ipos, initialSlug }: { ipos: Ipo[]; i
           )}
         </div>
 
-        <p className="mt-3 text-[10px] font-semibold text-muted">
+        <p className="mt-3 text-[11px] font-semibold text-[#525252]">
           {t("recentlyClosed")}:{" "}
           {ipos
             .slice(0, 3)

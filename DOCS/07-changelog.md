@@ -90,6 +90,27 @@ User ne dobara mock bheja; desktop 1920px render ko mock se line-by-line match k
 - SEO: fallback base URL 3001; static OG + twitter image (1200x630 brand) file-convention se;
   og:image / twitter:image meta + PNG 200 verified
 
+## 2026-12-05 — Home UI pixel-perfect round vs naya reference screenshot
+
+- Tokens retune: brand #dc2626, cta #facc15, deep #7f1d1d, hero #fef5f5, canvas #fffef8,
+  thead #fffbeb, cline #fde68a, gain #15803d; body bg #fffef8
+- Header par 2px red bottom border; wordmark 24px; nav 13px; TopBar 11px
+- Hero: h1 ~34px, "Ek Jagah." red + "Live GMP," gold (#ca8a04), line 3 black; ★ badge;
+  stats cards inline value+label + yellow border; trending chips bordered #fef9c3 wrap
+  ("Trending:" first chip ke andar); highlight box ⚡ gold + black title + gray body +
+  white pill "View Full Details →"; search card column narrow (1.8fr/1fr)
+- Sections 1–11 se outer white card wrapper hataya — headings page bg par, sirf inner
+  tables/cards bordered (reference jaisa); section gap 40px; heading title 20px / sub 11px
+- Tables: subscription total black + green QIB/RII sub-line; cell fonts +1px; pills
+  OPEN #fee2e2/#991b1b, UPCOMING #fef3c7/#854d0e, LISTED #dcfce7/#166534
+- GMP cards: pink tags, red progress bars, white explainer card + yellow button
+- Calendar: legend dots orange/rose/blue/emerald 10px, event cells #fef9c3 + #facc15
+  border, empty cells #fafaf9, note line bold dates; SELECTED DAY panel ab default
+  hidden — sirf date click par khulta he; home se month-nav buttons hate (/calendar par he)
+- Podcast: single outer card (featured row + episode cards), 56px play circle, ▶ Play icon
+- Footer #1a1a1a, yellow wordmark 20px, links/disclaimer #a3a3a3
+- Headless Chrome screenshot bands vs reference compare — sab sections match (Verified)
+
 ## Known deviations / notes
 
 - IPOSURE1 home GMP section me explainer box right column me hai (mock ke mutabiq), row order

@@ -19,7 +19,7 @@ export default function TopBar() {
 
   return (
     <div className="bg-deep text-white">
-      <div className="container-site flex flex-wrap items-center justify-between gap-2 py-1.5 text-[10px] font-semibold">
+      <div className="container-site flex flex-wrap items-center justify-between gap-2 py-2 text-[11px] font-semibold">
         <p className="flex items-center gap-1.5">
           <span className="inline-block h-1.5 w-1.5 rounded-full bg-cta" aria-hidden />
           {t("one.liveLine")} • {today} • {t("one.liveUpdated")}

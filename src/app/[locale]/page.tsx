@@ -70,7 +70,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         highlight={highlight}
       />
 
-      <div className="container-site space-y-6 pb-10">
+      <div className="container-site space-y-10 pb-12">
         <GmpTable ipos={gmpR.data} updatedLabel={pickLocale(settings, "gmp_updated_label", locale)} />
         <SubscriptionSection ipos={mainboard} />
         <AllotmentChecker ipos={closedR.data} />

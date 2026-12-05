@@ -68,36 +68,36 @@ export default function IpoTable({ rows }: { rows: Ipo[] }) {
           {rows.map((ipo) => (
             <tr key={ipo.id} className="bg-white hover:bg-cream/60">
               <td>
-                <Link href={`/ipo/${ipo.slug}`} className="text-[12px] font-extrabold text-ink hover:text-brand break-words">
+                <Link href={`/ipo/${ipo.slug}`} className="text-[13px] font-extrabold text-ink hover:text-brand break-words">
                   {ipo.name}
                 </Link>
                 <p className="text-[10px] text-muted">
                   {ipo.industry ?? "—"} • {ipo.category === "sme" ? "SME" : "Mainboard"} • BSE/NSE
                 </p>
               </td>
-              <td className="text-[11px] font-semibold text-[#333]">
+              <td className="text-[12px] font-semibold text-[#333]">
                 {ipo.open_date ? `${d(ipo.open_date)} – ${d(ipo.close_date)}` : t("tba")}
               </td>
-              <td className="text-[11px] font-extrabold text-ink">
+              <td className="text-[12px] font-extrabold text-ink">
                 {ipo.price_min !== null ? `${fmtPrice(ipo.price_min)} – ${fmtPrice(ipo.price_max)}` : t("tbaFull")}
               </td>
-              <td className="text-[11px] font-semibold text-[#333]">
+              <td className="text-[12px] font-semibold text-[#333]">
                 {ipo.lot_size ?? "—"}
                 {ipo.lot_size !== null && ipo.price_max !== null && (
                   <span className="block text-[10px] font-normal text-muted">₹{(ipo.lot_size * ipo.price_max).toLocaleString("en-IN")}</span>
                 )}
               </td>
-              <td className="text-[11px] font-semibold text-[#333]">{ipo.issue_size_cr !== null ? `₹${ipo.issue_size_cr} Cr` : "—"}</td>
+              <td className="text-[12px] font-semibold text-[#333]">{ipo.issue_size_cr !== null ? `₹${ipo.issue_size_cr} Cr` : "—"}</td>
               <td>
                 {ipo.sub_total !== null ? (
                   <>
-                    <span className="text-[11px] font-extrabold text-gain">{ipo.sub_total.toFixed(2)}x</span>
-                    <span className="block text-[10px] font-bold text-gain">
-                      QIB {ipo.sub_qib?.toFixed(1) ?? "—"}x • NII {ipo.sub_nii?.toFixed(1) ?? "—"}x
+                    <span className="text-[12px] font-extrabold text-ink">{ipo.sub_total.toFixed(2)}x</span>
+                    <span className="block text-[11px] font-bold text-gain">
+                      QIB {ipo.sub_qib?.toFixed(1) ?? "—"}x • RII {ipo.sub_rii?.toFixed(1) ?? "—"}x
                     </span>
                   </>
                 ) : (
-                  <span className="text-[11px] text-muted">—</span>
+                  <span className="text-[12px] text-muted">—</span>
                 )}
               </td>
               <td>
@@ -107,7 +107,7 @@ export default function IpoTable({ rows }: { rows: Ipo[] }) {
                 {ipo.status === "upcoming" ? (
                   <NotifyButton slug={ipo.slug} />
                 ) : (
-                  <Link href={`/ipo/${ipo.slug}`} className="btn-red !px-3.5 !py-1.5 !text-[11px]">
+                  <Link href={`/ipo/${ipo.slug}`} className="btn-red !px-5 !py-2 !text-[12px]">
                     {t("details")} →
                   </Link>
                 )}

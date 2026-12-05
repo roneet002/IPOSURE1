@@ -9,9 +9,9 @@ import { StatusPill } from "./IpoTable";
 
 function Trend({ trend }: { trend: Ipo["trend"] }) {
   const t = useTranslations("one");
-  if (trend === "up") return <span className="text-[11px] font-extrabold text-gain">▲ {t("up")}</span>;
-  if (trend === "down") return <span className="text-[11px] font-extrabold text-loss">▼ {t("fall")}</span>;
-  return <span className="text-[11px] font-bold text-muted">— {t("stable")}</span>;
+  if (trend === "up") return <span className="text-[12px] font-extrabold text-gain">▲ {t("up")}</span>;
+  if (trend === "down") return <span className="text-[12px] font-extrabold text-loss">▼ {t("fall")}</span>;
+  return <span className="text-[12px] font-bold text-muted">— {t("stable")}</span>;
 }
 
 /**
@@ -24,14 +24,14 @@ export default function GmpTable({ ipos, updatedLabel }: { ipos: Ipo[]; updatedL
   const top = [...ipos].filter((i) => i.gmp !== null).sort((a, b) => (b.gmp ?? 0) - (a.gmp ?? 0)).slice(0, 2);
 
   return (
-    <section className="card-y p-5">
+    <section>
       <SectionHeading
         num="4"
         secKey="sec.home.s4"
         title={t("s4t")}
         subtitle={t("s4s")}
         right={
-          <Link href="/gmp" className="text-[11px] font-extrabold text-brand hover:underline">
+          <Link href="/gmp" className="text-[12px] font-extrabold text-brand hover:underline">
             {t("allGmp")} →
           </Link>
         }
@@ -53,21 +53,21 @@ export default function GmpTable({ ipos, updatedLabel }: { ipos: Ipo[]; updatedL
             {ipos.map((ipo) => (
               <tr key={ipo.id} className="bg-white hover:bg-cream/60">
                 <td>
-                  <Link href={`/ipo/${ipo.slug}`} className="text-[12px] font-extrabold text-ink hover:text-brand break-words">
+                  <Link href={`/ipo/${ipo.slug}`} className="text-[13px] font-extrabold text-ink hover:text-brand break-words">
                     {ipo.name}
                   </Link>
                 </td>
-                <td className="text-[12px] font-extrabold text-ink">₹{ipo.gmp ?? "—"}</td>
+                <td className="text-[13px] font-extrabold text-ink">₹{ipo.gmp ?? "—"}</td>
                 <td>
                   <Trend trend={ipo.trend} />
                 </td>
-                <td className="text-[11px] font-semibold text-[#333]">
+                <td className="text-[12px] font-semibold text-[#333]">
                   {ipo.price_min !== null ? `${fmtPrice(ipo.price_min)} – ${fmtPrice(ipo.price_max)}` : "TBA"}
                 </td>
-                <td className={`text-[11px] font-extrabold ${(ipo.est_listing_gain_pct ?? 0) >= 0 ? "text-gain" : "text-loss"}`}>
+                <td className={`text-[12px] font-extrabold ${(ipo.est_listing_gain_pct ?? 0) >= 0 ? "text-gain" : "text-loss"}`}>
                   {ipo.est_listing_gain_pct !== null ? fmtPct(ipo.est_listing_gain_pct) : "—"}
                 </td>
-                <td className="text-[11px] font-semibold text-[#333]">{ipo.open_date ? `${d(ipo.open_date)} – ${d(ipo.close_date)}` : "—"}</td>
+                <td className="text-[12px] font-semibold text-[#333]">{ipo.open_date ? `${d(ipo.open_date)} – ${d(ipo.close_date)}` : "—"}</td>
                 <td>
                   <StatusPill status={ipo.status} />
                 </td>
@@ -81,28 +81,21 @@ export default function GmpTable({ ipos, updatedLabel }: { ipos: Ipo[]; updatedL
       <div className="mt-4 grid gap-4 md:grid-cols-3">
         {top.map((ipo, i) => (
           <div key={ipo.id} className="card-y p-4">
-            <span
-              className={`inline-block rounded-full px-2.5 py-0.5 text-[9px] font-extrabold tracking-wide ${
-                i === 0 ? "bg-brand text-white" : "bg-cta text-[#3d2f00]"
-              }`}
-            >
+            <span className="inline-block rounded-full bg-[#fee2e2] px-3 py-1 text-[10px] font-extrabold tracking-wide text-[#991b1b]">
               {i === 0 ? t("topGmp") : "GMP"}
             </span>
-            <p className="mt-2 text-[13px] font-extrabold text-ink">
+            <p className="mt-2.5 text-[15px] font-extrabold text-ink break-words">
               {ipo.name} — ₹{ipo.gmp}
             </p>
-            <p className="mt-0.5 text-[12px] font-extrabold text-gain">{fmtPct(ipo.est_listing_gain_pct)} {t("expected")}</p>
-            <span className="bar-track mt-2">
-              <span
-                className={`bar-fill ${i === 0 ? "bg-brand" : "bg-gain"}`}
-                style={{ width: `${Math.min((ipo.est_listing_gain_pct ?? 0) / 30, 1) * 100}%` }}
-              />
+            <p className="mt-1 text-[13px] font-extrabold text-gain">{fmtPct(ipo.est_listing_gain_pct)} {t("expected")}</p>
+            <span className="bar-track mt-3">
+              <span className="bar-fill bg-brand" style={{ width: `${Math.min((ipo.est_listing_gain_pct ?? 0) / 30, 1) * 100}%` }} />
             </span>
           </div>
         ))}
-        <div className="rounded-md border border-cline bg-cream p-3">
-          <p className="text-[10px] leading-relaxed text-[#6b5b2a]">{t("gmpWhat")}</p>
-          <Link href="/gmp-guide" className="btn-yellow mt-2 !px-3 !py-1.5 !text-[10px]">
+        <div className="card-y p-4">
+          <p className="text-[12px] leading-relaxed text-[#525252]">{t("gmpWhat")}</p>
+          <Link href="/gmp-guide" className="btn-yellow mt-3 !px-4 !py-2 !text-[12px]">
             {t("gmpSamjho")} →
           </Link>
         </div>

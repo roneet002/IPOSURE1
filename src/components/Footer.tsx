@@ -26,12 +26,12 @@ export default function Footer({
   ];
 
   return (
-    <footer className="bg-[#111111] py-8 text-center">
+    <footer className="bg-[#1a1a1a] py-10 text-center">
       <div className="container-site">
-        <p className="text-[15px] font-extrabold tracking-tight text-cta">
-          IPO SURE<span className="text-brand">.</span>
+        <p className="text-[20px] font-extrabold tracking-tight text-cta">
+          IPO SURE<span className="text-cta">.</span>
         </p>
-        <p className="mt-3 flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 text-[11px] font-semibold text-[#cfcfcf]">
+        <p className="mt-3 flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 text-[13px] font-semibold text-[#a3a3a3]">
           {links.map((l, i) => (
             <span key={l.href} className="flex items-center gap-1.5">
               {i > 0 && <span aria-hidden>•</span>}
@@ -41,7 +41,7 @@ export default function Footer({
             </span>
           ))}
         </p>
-        <p className="mx-auto mt-3 max-w-3xl text-[10px] leading-relaxed text-[#8a8a8a]">
+        <p className="mx-auto mt-3 max-w-3xl text-[12px] leading-relaxed text-[#a3a3a3]">
           {disclaimer || t("disclaimer")}
         </p>
       </div>

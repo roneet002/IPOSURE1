@@ -20,29 +20,29 @@ function excerpt(raw: string | null | undefined): string {
 export default function BasicsFaq({ basics, faqs }: { basics: LearnArticle[]; faqs: Faq[] }) {
   const t = useTranslations("one");
   return (
-    <section className="card-y p-5">
+    <section>
       <SectionHeading num="11" secKey="sec.home.s11" title={t("s11t")} subtitle={t("s11s")} />
       <div className="mt-4 grid gap-4 md:grid-cols-2">
-        <div className="card-y p-4">
-          <h3 className="text-[13px] font-extrabold text-ink">{t("basicsH")}</h3>
-          <div className="mt-3 space-y-3">
+        <div className="card-y p-6">
+          <h3 className="text-[18px] font-extrabold text-ink">{t("basicsH")}</h3>
+          <div className="mt-4 space-y-4">
             {basics.slice(0, 3).map((b) => (
               <div key={b.id}>
-                <p className="text-[11px] font-extrabold text-ink">{b.title}</p>
-                <p className="mt-0.5 text-[10px] leading-relaxed text-muted">
+                <p className="text-[14px] font-extrabold text-ink break-words">{b.title}</p>
+                <p className="mt-1 text-[13px] leading-relaxed text-[#525252]">
                   {excerpt(b.content)}
                 </p>
               </div>
             ))}
           </div>
         </div>
-        <div className="card-y p-4">
-          <h3 className="text-[13px] font-extrabold text-ink">{t("faqH")}</h3>
-          <div className="mt-3 space-y-3">
+        <div className="card-y p-6">
+          <h3 className="text-[18px] font-extrabold text-ink">{t("faqH")}</h3>
+          <div className="mt-4 space-y-4">
             {faqs.slice(0, 3).map((f) => (
               <div key={f.id}>
-                <p className="text-[11px] font-extrabold text-ink">{f.question}</p>
-                <p className="mt-0.5 text-[10px] leading-relaxed text-muted">{f.answer}</p>
+                <p className="text-[14px] font-extrabold text-ink break-words">{f.question}</p>
+                <p className="mt-1 text-[13px] leading-relaxed text-[#525252]">{f.answer}</p>
               </div>
             ))}
           </div>

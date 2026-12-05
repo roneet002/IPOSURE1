@@ -8,7 +8,7 @@ import SectionHeading from "./SectionHeading";
 import { StatusPill } from "./IpoTable";
 
 const Gain = ({ v }: { v: number | null }) => (
-  <span className={`text-[11px] font-extrabold ${(v ?? 0) >= 0 ? "text-gain" : "text-loss"}`}>{fmtPct(v)}</span>
+  <span className={`text-[12px] font-extrabold ${(v ?? 0) >= 0 ? "text-gain" : "text-loss"}`}>{fmtPct(v)}</span>
 );
 
 /**
@@ -22,14 +22,14 @@ export default function PerformanceSection({
 }) {
   const t = useTranslations("one");
   return (
-    <section className="card-y p-5">
+    <section>
       <SectionHeading
         num="8"
         secKey="sec.home.s8"
         title={t("s8t")}
         subtitle={t("s8s")}
         right={
-          <Link href="/recently-listed" className="text-[11px] font-extrabold text-brand hover:underline">
+          <Link href="/recently-listed" className="text-[12px] font-extrabold text-brand hover:underline">
             {t("allListed")} →
           </Link>
         }
@@ -51,16 +51,16 @@ export default function PerformanceSection({
             {ipos.map((ipo) => (
               <tr key={ipo.id} className="bg-white hover:bg-cream/60">
                 <td>
-                  <Link href={`/ipo/${ipo.slug}`} className="text-[12px] font-extrabold text-ink hover:text-brand break-words">
+                  <Link href={`/ipo/${ipo.slug}`} className="text-[13px] font-extrabold text-ink hover:text-brand break-words">
                     {ipo.name}
                   </Link>
                 </td>
-                <td className="text-[11px] font-semibold text-[#333]">{fmtPrice(ipo.perf_issue_price)}</td>
-                <td className="text-[11px] font-semibold text-[#333]">{fmtPrice(ipo.perf_listing_price)}</td>
+                <td className="text-[12px] font-semibold text-[#333]">{fmtPrice(ipo.perf_issue_price)}</td>
+                <td className="text-[12px] font-semibold text-[#333]">{fmtPrice(ipo.perf_listing_price)}</td>
                 <td>
                   <Gain v={ipo.perf_listing_gain_pct} />
                 </td>
-                <td className="text-[11px] font-semibold text-[#333]">{fmtPrice(ipo.perf_current_price)}</td>
+                <td className="text-[12px] font-semibold text-[#333]">{fmtPrice(ipo.perf_current_price)}</td>
                 <td>
                   <Gain v={ipo.perf_gain_from_issue_pct} />
                 </td>

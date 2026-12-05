@@ -11,10 +11,10 @@ import { useSectionText } from "./SettingsContext";
 type Days = Record<string, CalendarEvent[]>;
 
 const EVENT_COLORS: Record<CalendarEvent["event_type"], string> = {
-  open: "bg-[#e02424]",
-  close: "bg-[#7a1010]",
-  allotment: "bg-[#2f6fed]",
-  listing: "bg-[#1e8e3e]",
+  open: "bg-[#fb923c]",
+  close: "bg-[#e11d48]",
+  allotment: "bg-[#3b82f6]",
+  listing: "bg-[#34d399]",
 };
 
 const STATUS_PILL: Record<IpoStatus, string> = {
@@ -46,21 +46,8 @@ export default function IpoCalendar({
   const [year, setYear] = useState(initialYear);
   const [month, setMonth] = useState(initialMonth);
   const [days, setDays] = useState<Days>(initialDays);
-  const [selected, setSelected] = useState<number | null>(null);
+  const [picked, setPicked] = useState<number | null>(null);
   const [loading, setLoading] = useState(false);
-
-  useEffect(() => {
-    const today = new Date();
-    if (today.getFullYear() === initialYear && today.getMonth() + 1 === initialMonth) {
-      const iso = `${initialYear}-${String(initialMonth).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
-      if (initialDays[iso]?.length) {
-        setSelected(today.getDate());
-        return;
-      }
-    }
-    const firstWithEvents = Object.keys(initialDays).sort()[0];
-    if (firstWithEvents) setSelected(Number(firstWithEvents.slice(8, 10)));
-  }, [initialDays, initialYear, initialMonth]);
 
   useEffect(() => {
     if (year === initialYear && month === initialMonth) {
@@ -74,8 +61,7 @@ export default function IpoCalendar({
       .then((data) => {
         if (!cancelled) {
           setDays(data.days ?? {});
-          const firstDay = Object.keys(data.days ?? {}).sort()[0];
-          setSelected(firstDay ? Number(firstDay.slice(8, 10)) : null);
+          setPicked(null);
         }
       })
       .catch(() => {})
@@ -95,12 +81,6 @@ export default function IpoCalendar({
 
   const isoFor = (day: number) => `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
 
-  function navMonth(delta: number) {
-    const d = new Date(year, month - 1 + delta, 1);
-    setYear(d.getFullYear());
-    setMonth(d.getMonth() + 1);
-  }
-
   const legend: Array<[CalendarEvent["event_type"], string]> = [
     ["open", t("calendar.open")],
     ["close", t("calendar.close")],
@@ -108,18 +88,17 @@ export default function IpoCalendar({
     ["listing", t("calendar.listing")],
   ];
 
-  const noteDays = Object.keys(days)
+  const noteItems = Object.keys(days)
     .sort()
     .slice(0, 5)
     .map((iso) => {
       const evs = days[iso];
       const day = Number(iso.slice(8, 10));
-      return `${day} ${monthShort}: ${evs.map((e) => `${t(`calendar.${e.event_type}`)} — ${e.ipo_name}`).join(", ")}`;
-    })
-    .join(" | ");
+      return { day, rest: evs.map((e) => `${t(`calendar.${e.event_type}`)} — ${e.ipo_name}`).join(", ") };
+    });
 
-  /* ---- selected day detail ---- */
-  const selEvents = selected !== null ? days[isoFor(selected)] ?? [] : [];
+  /* ---- clicked day → us din ke IPOs ki full detail ---- */
+  const selEvents = picked !== null ? days[isoFor(picked)] ?? [] : [];
   const byIpo: Array<{ ipo: CalendarEvent; events: CalendarEvent[] }> = [];
   for (const ev of selEvents) {
     const g = byIpo.find((x) => x.ipo.ipo_id === ev.ipo_id);
@@ -127,8 +106,8 @@ export default function IpoCalendar({
     else byIpo.push({ ipo: ev, events: [ev] });
   }
   const selectedLabel =
-    selected !== null
-      ? new Date(year, month - 1, selected).toLocaleDateString(locale === "hi" ? "hi-IN" : "en-IN", {
+    picked !== null
+      ? new Date(year, month - 1, picked).toLocaleDateString(locale === "hi" ? "hi-IN" : "en-IN", {
           weekday: "long",
           day: "numeric",
           month: "long",
@@ -137,73 +116,66 @@ export default function IpoCalendar({
       : "";
 
   return (
-    <section className="card-y p-5">
+    <section>
       <SectionHeading
         num="7"
         title={`${s7t} — ${monthLabel}`}
         subtitle={s7s}
         right={
-          <div className="flex items-center gap-2">
-            <button type="button" onClick={() => navMonth(-1)} aria-label={t("calendar.prevMonth")} className="btn-white !px-2.5 !py-1 !text-[12px] cursor-pointer">
-              ‹
-            </button>
-            <button type="button" onClick={() => navMonth(1)} aria-label={t("calendar.nextMonth")} className="btn-white !px-2.5 !py-1 !text-[12px] cursor-pointer">
-              ›
-            </button>
-            <Link href="/calendar" className="ml-1 text-[11px] font-extrabold text-brand hover:underline">
-              {to("fullCal")} →
-            </Link>
-          </div>
+          <Link href="/calendar" className="text-[12px] font-extrabold text-brand hover:underline">
+            {to("fullCal")} →
+          </Link>
         }
       />
 
-      <div className="mt-3 flex flex-wrap gap-4 text-[10px] font-bold text-[#555]">
-        {legend.map(([type, label]) => (
-          <span key={type} className="flex items-center gap-1.5">
-            <span className={`h-2 w-2 rounded-full ${EVENT_COLORS[type]}`} aria-hidden />
-            {label}
-          </span>
-        ))}
-      </div>
+      <div className="mt-4 card-y p-4">
+        <div className="flex flex-wrap gap-5 text-[12px] font-bold text-[#111]">
+          {legend.map(([type, label]) => (
+            <span key={type} className="flex items-center gap-1.5">
+              <span className={`h-2.5 w-2.5 rounded-full ${EVENT_COLORS[type]}`} aria-hidden />
+              {label}
+            </span>
+          ))}
+        </div>
 
-      <div className={`mt-3 grid grid-cols-7 gap-2 ${loading ? "opacity-50 pointer-events-none" : ""}`}>
-        {Array.from({ length: startOffset }).map((_, i) => (
-          <span key={`e${i}`} />
-        ))}
-        {Array.from({ length: daysInMonth }).map((_, i) => {
-          const day = i + 1;
-          const evs = days[isoFor(day)] ?? [];
-          const isSel = selected === day;
-          return (
-            <button
-              key={day}
-              type="button"
-              onClick={() => setSelected(day)}
-              aria-pressed={isSel}
-              aria-label={`${day} ${monthLabel}`}
-              className={`min-h-[62px] rounded-md border p-2 text-left transition cursor-pointer ${
-                evs.length ? "border-cline bg-[#fdf3d0]" : "border-cline bg-white hover:bg-cream"
-              } ${isSel ? "ring-2 ring-brand" : ""}`}
-            >
-              <span className="text-[11px] font-extrabold text-ink">
-                {day} {monthShort}
-              </span>
-              {evs.slice(0, 2).map((ev, i2) => (
-                <span key={i2} className="mt-1 flex items-start gap-1">
-                  <span className={`mt-[3px] h-1.5 w-1.5 shrink-0 rounded-full ${EVENT_COLORS[ev.event_type]}`} aria-hidden />
-                  <span className="text-[9px] font-semibold leading-tight text-[#444]">
-                    {t(`calendar.${ev.event_type}`)}: {ev.ipo_name.split(" ")[0]}
-                  </span>
+        <div className={`mt-4 grid grid-cols-7 gap-2.5 ${loading ? "opacity-50 pointer-events-none" : ""}`}>
+          {Array.from({ length: startOffset }).map((_, i) => (
+            <span key={`e${i}`} />
+          ))}
+          {Array.from({ length: daysInMonth }).map((_, i) => {
+            const day = i + 1;
+            const evs = days[isoFor(day)] ?? [];
+            const isSel = picked === day;
+            return (
+              <button
+                key={day}
+                type="button"
+                onClick={() => setPicked(day)}
+                aria-pressed={isSel}
+                aria-label={`${day} ${monthLabel}`}
+                className={`min-h-[92px] rounded-lg border p-2.5 text-left transition cursor-pointer ${
+                  evs.length ? "border-cta bg-[#fef9c3]" : "border-[#fde68a] bg-[#fafaf9] hover:bg-[#fefce8]"
+                } ${isSel ? "ring-2 ring-brand" : ""}`}
+              >
+                <span className="text-[13px] font-extrabold text-ink">
+                  {day} {monthShort}
                 </span>
-              ))}
-            </button>
-          );
-        })}
-      </div>
+                {evs.slice(0, 2).map((ev, i2) => (
+                  <span key={i2} className="mt-1.5 flex items-start gap-1.5">
+                    <span className={`mt-[3px] h-2.5 w-2.5 shrink-0 rounded-full ${EVENT_COLORS[ev.event_type]}`} aria-hidden />
+                    <span className="text-[11px] font-semibold leading-tight text-[#444]">
+                      {t(`calendar.${ev.event_type}`)}: {ev.ipo_name.split(" ")[0]}
+                    </span>
+                  </span>
+                ))}
+              </button>
+            );
+          })}
+        </div>
 
-      {/* selected date → us din ke IPOs ki full detail */}
-      {selected !== null && (
-        <div className="mt-4 rounded-md border border-cline bg-cream p-4">
+        {/* clicked date → us din ke IPOs ki full detail */}
+        {picked !== null && (
+          <div className="mt-4 rounded-[10px] border border-cline bg-[#fefce8] p-4">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <p className="text-[10px] font-extrabold uppercase tracking-wide text-goldink">{t("calendar.selectedDay")}</p>
             <p className="text-[13px] font-extrabold text-ink">{selectedLabel}</p>
@@ -282,10 +254,23 @@ export default function IpoCalendar({
               ))}
             </div>
           )}
-        </div>
-      )}
+          </div>
+        )}
 
-      {noteDays && <p className="mt-3 text-[10px] font-semibold text-muted">{noteDays}</p>}
+        {noteItems.length > 0 && (
+          <p className="mt-4 text-[11px] leading-relaxed text-[#525252]">
+            {noteItems.map((n, i) => (
+              <span key={n.day}>
+                {i > 0 && " | "}
+                <span className="font-extrabold text-[#111]">
+                  {n.day} {monthShort}:
+                </span>{" "}
+                {n.rest}
+              </span>
+            ))}
+          </p>
+        )}
+      </div>
     </section>
   );
 }
