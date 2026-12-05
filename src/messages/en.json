@@ -1,0 +1,445 @@
+{
+  "brand": "IPO SURE",
+  "nav": {
+    "openIpos": "Open IPOs",
+    "upcoming": "Upcoming",
+    "recentlyListed": "Recently Listed",
+    "gmp": "GMP",
+    "news": "News",
+    "checkAllotment": "Check Allotment",
+    "menu": "Menu",
+    "faq": "FAQ",
+    "home": "Home",
+    "ipoList": "IPO List",
+    "upcomingIpo": "Upcoming IPO",
+    "gmpToday": "GMP Today",
+    "allotment": "Allotment",
+    "calendar": "Calendar",
+    "liveIpo": "Live IPO"
+  },
+  "hero": {
+    "ctaPrimary": "Explore Open IPOs",
+    "ctaSecondary": "Today's GMP",
+    "statOpen": "Open Now",
+    "statTopSub": "Top Subscription",
+    "statBestListing": "Best Listing",
+    "topGmp": "TOP GMP TODAY",
+    "estListingGain": "EST. LISTING GAIN",
+    "subscription": "SUBSCRIPTION",
+    "activeIpos": "Active IPOs",
+    "thisWeek": "This week",
+    "topSubscription": "Top Subscription",
+    "bestListingGain": "Best Listing Gain",
+    "highestGmp": "Highest GMP",
+    "priceLot": "Price {min} – {max} • Lot {lot}",
+    "activeListTitle": "MOST ACTIVE IPOS",
+    "gainListTitle": "MOST LISTING GAINS",
+    "pillOpen": "{n} Open Now",
+    "pillSub": "{v} Top Subscription",
+    "pillGain": "{v} Best Listing"
+  },
+  "sections": {
+    "openIpos": {
+      "eyebrow": "01 — OPEN NOW",
+      "title": "Open IPOs"
+    },
+    "allotment": {
+      "eyebrow": "02 — ALLOTMENT TRACKER",
+      "title": "IPO Allotment Status"
+    },
+    "calendar": {
+      "eyebrow": "03 — MONTH VIEW",
+      "title": "IPO Calendar"
+    },
+    "performance": {
+      "eyebrow": "04 — AFTER LISTING",
+      "title": "Listed IPO Performance"
+    },
+    "news": {
+      "eyebrow": "05 — STORIES",
+      "title": "IPO News"
+    },
+    "podcast": {
+      "eyebrow": "06 — LISTEN & LEARN",
+      "title": "IPO Podcast"
+    },
+    "upcoming": {
+      "eyebrow": "07 — COMING SOON",
+      "title": "Upcoming IPOs"
+    },
+    "recentlyListed": {
+      "eyebrow": "08 — LISTING RESULTS",
+      "title": "Recently Listed"
+    },
+    "gmp": {
+      "eyebrow": "09 — GREY MARKET",
+      "title": "GMP Table"
+    },
+    "faq": {
+      "eyebrow": "10 — FAQ",
+      "title": "Sawaal, seedhe jawaab"
+    }
+  },
+  "table": {
+    "company": "Company",
+    "price": "Price",
+    "lot": "Lot",
+    "dates": "Dates",
+    "gmp": "GMP",
+    "subscription": "Subscription",
+    "action": "Action",
+    "viewDetails": "View Details",
+    "search": "Search IPOs...",
+    "ipoName": "IPO Name",
+    "issuePrice": "Issue Price",
+    "listingPrice": "Listing Price",
+    "listingGain": "Listing Gain %",
+    "currentPrice": "Current Price",
+    "gainFromIssue": "Gain from Issue %",
+    "gainLoss": "Gain / Loss",
+    "listedOn": "Listed On",
+    "trend": "Trend",
+    "estListingGain": "Est. Listing Gain",
+    "rising": "Rising",
+    "falling": "Falling",
+    "stable": "Stable",
+    "topGainers": "Top Gainers",
+    "topLosers": "Top Losers",
+    "all": "All",
+    "searchOpen": "Search open IPO…",
+    "searchListed": "Search listed company…",
+    "searchGmp": "Search GMP…"
+  },
+  "badges": {
+    "mainboard": "Mainboard",
+    "sme": "SME",
+    "hot": "Hot",
+    "new": "New",
+    "trending": "Trending",
+    "value": "Value",
+    "tech": "Tech",
+    "drhpFiled": "DRHP Filed",
+    "comingSoon": "Coming Soon",
+    "watchlist": "Watchlist",
+    "open": "OPEN",
+    "upcoming": "UPCOMING",
+    "listed": "LISTED",
+    "closed": "CLOSED"
+  },
+  "allotment": {
+    "subtitle": "IPO chunein, PAN / Application No daalein — status turant dekhein.",
+    "demoBadge": "Demo checker • No real data",
+    "title": "Check your allotment",
+    "privacyNote": "Dummy preview — yahan dala gaya detail kahin save nahi hota.",
+    "selectIpo": "Select IPO",
+    "pan": "PAN / Application No",
+    "panPlaceholder": "PAN or Application No",
+    "checkStatus": "Check Status",
+    "tip": "Tip: Registrar ki site par bhi PAN se status verify kiya ja sakta hai.",
+    "journey": "Allotment journey —",
+    "recentlyClosed": "Recently closed IPOs",
+    "allotmentLabel": "Allotment:",
+    "listingLabel": "Listing:",
+    "resultAllotted": "Allotted — {shares} shares (demo result)",
+    "resultNotAllotted": "Not allotted (demo result)",
+    "resultDemoNote": "Demo result — no real registrar data is connected."
+  },
+  "calendar": {
+    "subtitle": "kisi date par tap karein, us din ke events dekhein.",
+    "selectedDay": "SELECTED DAY",
+    "open": "Open",
+    "close": "Close",
+    "allotment": "Allotment",
+    "listing": "Listing",
+    "noEvents": "Is din koi event nahi hai.",
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month",
+    "weekNote": "Mon – Sun • Dummy dates",
+    "goFeatured": "Go to {date} — featured day",
+    "examplePrefix": "Example:"
+  },
+  "performance": {
+    "subtitle": "Issue price se lekar aaj tak — kaun aage, kaun peeche?",
+    "bestFromIssue": "BEST FROM ISSUE",
+    "weakestFromIssue": "WEAKEST FROM ISSUE",
+    "mostStableListing": "MOST STABLE LISTING",
+    "note": "Dummy data • Green = gain, Red = loss • Current price indicative only."
+  },
+  "news": {
+    "subtitle": "Rules, market aur listing — short, simple updates.",
+    "allStories": "All Stories",
+    "readMore": "Read More",
+    "backToNews": "All stories",
+    "publishedOn": "Published"
+  },
+  "podcast": {
+    "subtitle": "Sun ke samjho — har episode short, simple aur preview ke saath.",
+    "subscribeSpotify": "Subscribe • Spotify",
+    "subscribeYoutube": "Subscribe • YouTube",
+    "featured": "FEATURED • EP {no}",
+    "min": "min",
+    "play": "Play",
+    "moreEpisodes": "More episodes",
+    "visualNote": "Visual only • No real audio in this preview.",
+    "bellNote": "Naya episode har hafte. Subscribe dabane se button ka state badlega — yeh preview me hi rehta hai."
+  },
+  "upcoming": {
+    "fullCalendar": "Full Calendar",
+    "setReminder": "Set Reminder",
+    "shares": "shares",
+    "reminderSet": "Reminder set — aapko date yaad rahegi!"
+  },
+  "gmp": {
+    "howToRead": "GMP kaise padhein?",
+    "tip1": "GMP + Issue Price = expected listing price ka rough idea.",
+    "tip2": "Sirf GMP par decision mat lein — subscription aur business bhi dekhein.",
+    "tip3": "GMP din me kai baar badal sakta hai.",
+    "nextUpdate": "Next update: Today, 12:30 PM"
+  },
+  "faq": {
+    "subtitle": "IPO ke common sawaal — UPI mandate se lekar allotment tak. Kisi bhi sawaal par tap karke jawaab dekhein.",
+    "stillDoubt": "Abhi bhi doubt hai?",
+    "doubtHint": "IPO glossary aur allotment guide me step-by-step samjhaya gaya hai.",
+    "noFaqs": "Abhi koi FAQ nahi hai."
+  },
+  "footer": {
+    "about": "IPO, GMP aur listing ki simple, honest jaankari.",
+    "openIpos": "Open IPOs",
+    "gmp": "GMP",
+    "allotment": "Allotment",
+    "explore": "EXPLORE",
+    "upcomingIpos": "Upcoming IPOs",
+    "recentlyListed": "Recently Listed",
+    "gmpToday": "GMP Today",
+    "learn": "LEARN",
+    "ipoBasics": "IPO Basics",
+    "gmpGuide": "GMP Guide",
+    "allotmentCheck": "Allotment Check",
+    "glossary": "Glossary",
+    "newsletterTitle": "Daily IPO alert chahiye?",
+    "newsletterSubtitle": "Har subah open IPOs ka short summary — bina spam ke.",
+    "newsletterCta": "Get Daily Summary",
+    "newsletterDone": "Subscribed! Ab har subah summary aayegi.",
+    "emailPlaceholder": "aap@email.com",
+    "copyright": "© {year} IPO SURE",
+    "aboutLink": "About",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "contact": "Contact",
+    "disclaimer": "Disclaimer: Yeh investment advice nahi hai.",
+    "ipoList": "IPO List",
+    "calendar": "Calendar"
+  },
+  "common": {
+    "dummyNote": "Dummy data • GMP indicative only • Invest karne se pehle prospectus padhein.",
+    "noData": "Abhi koi data nahi hai.",
+    "loading": "Loading...",
+    "language": "भाषा",
+    "viewSite": "View site",
+    "viewGmp": "View Today's GMP",
+    "fullCalendar": "Full IPO Calendar"
+  },
+  "pages": {
+    "openIpos": {
+      "title": "Open IPOs — Live Mainboard & SME Issues",
+      "subtitle": "Abhi khule sab IPOs — price band, lot size, GMP aur subscription ke saath."
+    },
+    "upcoming": {
+      "title": "Upcoming IPOs — DRHP Filed & Coming Soon",
+      "subtitle": "Aane wale IPOs ki puri list — dates, price band aur issue size ke saath."
+    },
+    "recentlyListed": {
+      "title": "Recently Listed IPOs — Listing Gains & Losses",
+      "subtitle": "Recent listings ka performance — issue price se listing price tak."
+    },
+    "gmp": {
+      "title": "IPO GMP Today — Grey Market Premium",
+      "subtitle": "Aaj ka grey market premium — indicative only, din me kai baar update hota hai."
+    },
+    "allotment": {
+      "title": "IPO Allotment Status — Check Online",
+      "subtitle": "Allotment status check karein — PAN ya application number se."
+    },
+    "calendar": {
+      "title": "IPO Calendar — Open, Close, Allotment & Listing Dates",
+      "subtitle": "Mahine bhar ke IPO events ek jagah — kisi bhi date ke events dekhein."
+    },
+    "performance": {
+      "title": "IPO Performance — Listed IPO Gains & Losses",
+      "subtitle": "Issue price se aaj tak — har listed IPO ka poora performance."
+    },
+    "news": {
+      "title": "IPO News — Latest Stories & Updates",
+      "subtitle": "IPO market ki latest updates — short aur simple."
+    },
+    "podcast": {
+      "title": "IPO Podcast — Sun ke Samjho",
+      "subtitle": "Har episode short, simple aur useful — IPO ki duniya samjhein."
+    },
+    "faq": {
+      "title": "IPO FAQ — Sawaal, Seedhe Jawaab",
+      "subtitle": "IPO ke common sawaal ke seedhe jawaab."
+    },
+    "glossary": {
+      "title": "IPO Glossary — Har Term ki Aasaan Definition",
+      "subtitle": "IPO ki duniya ke important terms — aasaan bhasha me.",
+      "searchPlaceholder": "Search terms..."
+    },
+    "basics": {
+      "title": "IPO Basics — Step by Step Guide",
+      "subtitle": "IPO ki duniya me naye ho? Yahan se shuru karein.",
+      "readArticle": "Read article"
+    },
+    "gmpGuide": {
+      "title": "GMP Guide — Grey Market Premium Samjhein",
+      "subtitle": "GMP kya hai, kaise padhein aur kya avoid karein."
+    },
+    "about": {
+      "title": "About IPO SURE",
+      "subtitle": "Har IPO ka ek saaf-saaf page — yahi hamara mission hai."
+    },
+    "contact": {
+      "title": "Contact IPO SURE",
+      "subtitle": "Sawaal, feedback ya suggestion — humein likhein."
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "subtitle": "Aapka data aapka — hamari privacy policy padhein."
+    },
+    "terms": {
+      "title": "Terms of Use",
+      "subtitle": "IPO SURE use karne ke niyam."
+    },
+    "notFound": {
+      "title": "Page nahi mila",
+      "subtitle": "Jo page dhundh rahe ho woh exist nahi karta.",
+      "back": "Home par wapas jayein"
+    }
+  },
+  "ipoDetail": {
+    "priceBand": "Price Band",
+    "lotSize": "Lot Size",
+    "issueSize": "Issue Size",
+    "openDate": "Open Date",
+    "closeDate": "Close Date",
+    "allotmentDate": "Allotment Date",
+    "listingDate": "Listing Date",
+    "category": "Category",
+    "industry": "Industry",
+    "registrar": "Registrar",
+    "website": "Website",
+    "about": "About the company",
+    "subscription": "Subscription",
+    "qib": "QIB",
+    "nii": "NII",
+    "rii": "RII",
+    "total": "Total",
+    "timeline": "Allotment Journey",
+    "status": "Status",
+    "gmpToday": "GMP Today",
+    "notFound": "IPO nahi mila",
+    "back": "Wapas jayein"
+  },
+  "header": {
+    "marketOpen": "Market Open"
+  },
+  "one": {
+    "liveLine": "LIVE — Mainboard IPO Only",
+    "liveUpdated": "Updated Today",
+    "badge": "INDIA'S MAINBOARD IPO TRACKER",
+    "h1l2": "Ek Jagah.",
+    "h1l2b": "Live GMP,",
+    "h1l3": "Subscription & Allotment.",
+    "searchTitle": "IPO Search Karo",
+    "searchPh": "IPO ka naam likho — jaise Sharma Energy.",
+    "searchBtn": "Search IPO",
+    "gmpToday": "GMP Today",
+    "trending": "Trending:",
+    "highlight": "Aaj Ka Highlight",
+    "viewFull": "View Full Details",
+    "allotWord": "Allotment",
+    "listWord": "Listing",
+    "statOpen": "Open",
+    "statOpenSub": "Abhi apply kar sakte ho",
+    "statUpcoming": "Upcoming",
+    "statUpSub": "Is mahine closing",
+    "statListed": "Listed",
+    "statListedSub": "Performance dekhein",
+    "statCr": "Issue Size",
+    "statCrSub": "Is mahine ka total issue size",
+    "s1t": "Mainboard IPO List",
+    "s1s": "Open + Upcoming + Closed — Chittorgarh-style full list",
+    "viewAll": "View All IPO",
+    "s2t": "Open IPO",
+    "s2s": "Abhi apply kar sakte ho, last date miss mat karo",
+    "allOpen": "All Open IPO",
+    "s3t": "Upcoming IPO",
+    "s3s": "Date tay gayi hai, price abhi announce hona hai",
+    "allUpcoming": "All Upcoming",
+    "notify": "Notify Me",
+    "notified": "Notified ✓",
+    "details": "Details",
+    "tba": "—",
+    "tbaFull": "To Be Announced",
+    "noRows": "Koi IPO nahi mila.",
+    "colName": "IPO Name",
+    "colDates": "DATE",
+    "colPrice": "Price Band",
+    "colLot": "Lot Size",
+    "colIssue": "Issue Size",
+    "colSub": "Subscription",
+    "colStatus": "Status",
+    "colTrend": "Trend",
+    "colEst": "Est. Gain",
+    "colIssuePrice": "Issue Price",
+    "colListingPrice": "Listing Price",
+    "colListingGain": "Listing Gain",
+    "colCurrent": "Current Price",
+    "colGainIssue": "Gain From Issue",
+    "s4t": "IPO GMP Today — Live Grey Market Premium",
+    "s4s": "IPOWatch style GMP table — GMP sirf anuman hai, official data nahi hai",
+    "allGmp": "All GMP",
+    "up": "Up",
+    "fall": "Fall",
+    "stable": "Stable",
+    "topGmp": "TOP GMP",
+    "expected": "Expected",
+    "gmpWhat": "GMP kya hota hai? Grey market me IPO ke shares ka unofficial premium. Ispe invest na decision mat lo.",
+    "gmpSamjho": "GMP Samjho",
+    "s5t": "IPO Subscription Status",
+    "s5s": "QIB / NII / RII alag-alag",
+    "liveSub": "Live Subscription",
+    "total": "Total",
+    "notOpen": "Abhi Khula Nahi",
+    "subStarts": "Subscription jald shuru hoga",
+    "s6t": "IPO Allotment Status — Allotment Check Karo",
+    "s6s": "PAN / Application No. se check karo",
+    "allAllotment": "All Allotment",
+    "selectIpo": "Select IPO",
+    "panPh": "PAN / Application No / ID",
+    "checkBtn": "Check Allotment",
+    "recentlyClosed": "Recently Closed",
+    "s7t": "IPO Calendar",
+    "s7s": "Open • Close • Allotment • Listing — sab ek calendar me",
+    "fullCal": "Full Calendar",
+    "s8t": "Listed IPO Performance — Listing Ke Baad Kya Hua?",
+    "s8s": "Issue Price vs Listing Price vs Current Price",
+    "allListed": "All Listed IPO",
+    "s9t": "IPO News & Updates",
+    "s9s": "Opening, Closing, Allotment, Listing — sab update",
+    "allNews": "All News",
+    "readMin": "{n} min read",
+    "s10t": "IPO Podcast — IPO SURE",
+    "s10s": "Sun ke samjho, padhne ka time na ho to",
+    "allEps": "All Episodes",
+    "play": "Play",
+    "pause": "Pause",
+    "s11t": "IPO Basics + FAQ",
+    "s11s": "Naye logo ke liye — IPO kya hota hai?",
+    "basicsH": "IPO Basics",
+    "faqH": "FAQ",
+    "subStartsPre": "Subscription",
+    "subStartsPost": "se shuru hoga",
+    "colOpenClose": "Open – Close"
+  }
+}

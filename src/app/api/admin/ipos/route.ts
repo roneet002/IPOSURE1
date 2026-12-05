@@ -1,0 +1,89 @@
+import { NextRequest } from "next/server";
+import { fail, ok, readBody, requireAuth } from "@/lib/api-helpers";
+import { query, queryOne, execute } from "@/lib/db";
+import { slugify, syncIpoEvents, ensureTimeline } from "@/lib/admin";
+
+export const dynamic = "force-dynamic";
+
+export async function GET() {
+  const auth = await requireAuth({});
+  if (auth.error) return fail(auth.error, auth.status);
+  const rows = await query(
+    `SELECT i.*, g.gmp, g.est_listing_gain_pct, g.trend,
+            s.total AS sub_total, s.qib AS sub_qib, s.nii AS sub_nii, s.rii AS sub_rii,
+            p.issue_price AS perf_issue_price, p.listing_price AS perf_listing_price,
+            p.listing_gain_pct AS perf_listing_gain_pct, p.current_price AS perf_current_price,
+            p.gain_from_issue_pct AS perf_gain_from_issue_pct
+     FROM ipos i
+     LEFT JOIN gmp g ON g.ipo_id=i.id
+     LEFT JOIN subscriptions s ON s.ipo_id=i.id
+     LEFT JOIN performances p ON p.ipo_id=i.id
+     ORDER BY i.created_at DESC, i.id DESC`
+  );
+  return ok(rows);
+}
+
+export async function POST(req: NextRequest) {
+  const auth = await requireAuth({});
+  if (auth.error) return fail(auth.error, auth.status);
+
+  let body: Record<string, unknown>;
+  try {
+    body = await readBody(req);
+  } catch {
+    return fail("Invalid JSON body");
+  }
+  const name = String(body.name ?? "").trim();
+  if (!name) return fail("Company name is required");
+  const status = ["upcoming", "open", "closed", "listed"].includes(String(body.status))
+    ? String(body.status)
+    : "upcoming";
+  const category = String(body.category) === "sme" ? "sme" : "mainboard";
+
+  let slug = slugify(String(body.slug ?? name));
+  if (!slug) slug = `ipo-${Date.now()}`;
+  const exists = await queryOne(`SELECT id FROM ipos WHERE slug=:s`, { s: slug });
+  if (exists) slug = `${slug}-${Date.now().toString(36)}`;
+
+  const res = await execute(
+    `INSERT INTO ipos (name, slug, logo_url, category, industry, about, website, registrar, tag,
+       price_min, price_max, lot_size, issue_size_cr, open_date, close_date, allotment_date, listing_date,
+       status, drhp_filed, watchlist, seo_title, seo_description)
+     VALUES (:name,:slug,:logo_url,:category,:industry,:about,:website,:registrar,:tag,
+       :price_min,:price_max,:lot_size,:issue_size_cr,:open_date,:close_date,:allotment_date,:listing_date,
+       :status,:drhp_filed,:watchlist,:seo_title,:seo_description)`,
+    {
+      name,
+      slug,
+      logo_url: String(body.logo_url ?? "").trim() || null,
+      category,
+      industry: String(body.industry ?? "").trim() || null,
+      about: String(body.about ?? "").trim() || null,
+      website: String(body.website ?? "").trim() || null,
+      registrar: String(body.registrar ?? "").trim() || null,
+      tag: String(body.tag ?? "").trim() || null,
+      price_min: body.price_min ? Number(body.price_min) : null,
+      price_max: body.price_max ? Number(body.price_max) : null,
+      lot_size: body.lot_size ? Number(body.lot_size) : null,
+      issue_size_cr: body.issue_size_cr ? Number(body.issue_size_cr) : null,
+      open_date: String(body.open_date ?? "").trim() || null,
+      close_date: String(body.close_date ?? "").trim() || null,
+      allotment_date: String(body.allotment_date ?? "").trim() || null,
+      listing_date: String(body.listing_date ?? "").trim() || null,
+      status,
+      drhp_filed: body.drhp_filed ? 1 : 0,
+      watchlist: body.watchlist ? 1 : 0,
+      seo_title: String(body.seo_title ?? "").trim() || null,
+      seo_description: String(body.seo_description ?? "").trim() || null,
+    }
+  );
+  const id = Number(res.insertId);
+  await syncIpoEvents(id, {
+    open_date: String(body.open_date ?? "").trim() || null,
+    close_date: String(body.close_date ?? "").trim() || null,
+    allotment_date: String(body.allotment_date ?? "").trim() || null,
+    listing_date: String(body.listing_date ?? "").trim() || null,
+  });
+  await ensureTimeline(id);
+  return ok({ id, slug }, { status: 201 });
+}

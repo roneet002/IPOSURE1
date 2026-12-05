@@ -1,0 +1,43 @@
+import { NextRequest } from "next/server";
+import { fail, ok, readBody, requireAuth } from "@/lib/api-helpers";
+import { query, queryOne, execute } from "@/lib/db";
+import { slugify } from "@/lib/admin";
+
+export const dynamic = "force-dynamic";
+
+export async function GET() {
+  const auth = await requireAuth({});
+  if (auth.error) return fail(auth.error, auth.status);
+  const rows = await query(
+    `SELECT id, term, slug, definition, sort_order, status FROM glossary ORDER BY sort_order, term`
+  );
+  return ok(rows);
+}
+
+export async function POST(req: NextRequest) {
+  const auth = await requireAuth({});
+  if (auth.error) return fail(auth.error, auth.status);
+  let body: Record<string, unknown>;
+  try {
+    body = await readBody(req);
+  } catch {
+    return fail("Invalid JSON body");
+  }
+  const term = String(body.term ?? "").trim();
+  if (!term) return fail("Term is required");
+  let slug = slugify(String(body.slug ?? term));
+  if (!slug) slug = `term-${Date.now()}`;
+  const exists = await queryOne(`SELECT id FROM glossary WHERE slug=:s`, { s: slug });
+  if (exists) slug = `${slug}-${Date.now().toString(36)}`;
+  const res = await execute(
+    `INSERT INTO glossary (term, slug, definition, sort_order, status) VALUES (:t,:s,:d,:o,:st)`,
+    {
+      t: term,
+      s: slug,
+      d: String(body.definition ?? "").trim(),
+      o: Number(body.sort_order ?? 0),
+      st: body.status === 0 ? 0 : 1,
+    }
+  );
+  return ok({ id: Number(res.insertId) }, { status: 201 });
+}

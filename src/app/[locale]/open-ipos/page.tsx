@@ -1,0 +1,72 @@
+import type { Metadata } from "next";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
+import { buildMetadata } from "@/lib/seo";
+import { getOpenIpos, getHomeStats } from "@/lib/queries";
+import { safe } from "@/lib/safe";
+import PageHero from "@/components/PageHero";
+import OpenIposTable from "@/components/OpenIposTable";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale });
+  return buildMetadata(locale, t("pages.openIpos.title"), t("pages.openIpos.subtitle"), "/open-ipos");
+}
+
+export default async function OpenIposPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations();
+
+  const [iposR, statsR] = await Promise.all([
+    safe(getOpenIpos, []),
+    safe(getHomeStats, { openCount: 0, topSubscription: { value: null, ipo: null }, bestListingGain: { value: null, ipo: null }, highestGmp: { value: null, ipo: null } }),
+  ]);
+
+  const ipos = iposR.data;
+  const stats = statsR.data;
+
+  return (
+    <main>
+      <PageHero
+        eyebrow={t("sections.openIpos.eyebrow")}
+        title={t("pages.openIpos.title")}
+        subtitle={t("pages.openIpos.subtitle")}
+      />
+      <section className="bg-soft py-10 sm:py-14 border-b border-line">
+        <div className="container-site">
+          <div className="grid grid-cols-3 gap-3 max-w-md mb-6">
+            <div>
+              <p className="font-black text-2xl text-ink">{stats.openCount}</p>
+              <p className="text-[11px] font-bold text-muted uppercase tracking-wide">{t("hero.activeIpos")}</p>
+            </div>
+            <div>
+              <p className="font-black text-2xl text-ink">
+                {stats.topSubscription.value !== null ? `${stats.topSubscription.value.toFixed(2)}×` : "—"}
+              </p>
+              <p className="text-[11px] font-bold text-muted uppercase tracking-wide">{t("hero.topSubscription")}</p>
+            </div>
+            <div>
+              <p className="font-black text-2xl text-ink">
+                {stats.highestGmp.value !== null ? `₹${Math.round(stats.highestGmp.value)}` : "—"}
+              </p>
+              <p className="text-[11px] font-bold text-muted uppercase tracking-wide">{t("hero.highestGmp")}</p>
+            </div>
+          </div>
+          <OpenIposTable ipos={ipos} />
+          <div className="mt-6 text-center">
+            <Link href="/gmp" className="btn-ghost">{t("common.viewGmp")} →</Link>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}

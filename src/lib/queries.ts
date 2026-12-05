@@ -1,0 +1,273 @@
+import { query, queryOne, toNum } from "./db";
+import type { Ipo, NewsItem, Podcast, Faq, GlossaryTerm, LearnArticle, CalendarEvent, TimelineStep } from "./types";
+
+const IPO_SELECT = `
+  SELECT i.*,
+         g.gmp, g.est_listing_gain_pct, g.trend,
+         s.total AS sub_total, s.qib AS sub_qib, s.nii AS sub_nii, s.rii AS sub_rii,
+         p.issue_price AS perf_issue_price, p.listing_price AS perf_listing_price,
+         p.listing_gain_pct AS perf_listing_gain_pct, p.current_price AS perf_current_price,
+         p.gain_from_issue_pct AS perf_gain_from_issue_pct
+  FROM ipos i
+  LEFT JOIN gmp g ON g.ipo_id = i.id
+  LEFT JOIN subscriptions s ON s.ipo_id = i.id
+  LEFT JOIN performances p ON p.ipo_id = i.id
+`;
+
+export function mapIpo(r: Record<string, unknown>): Ipo {
+  return {
+    id: Number(r.id),
+    name: String(r.name),
+    slug: String(r.slug),
+    logo_url: (r.logo_url as string) ?? null,
+    category: r.category as Ipo["category"],
+    industry: (r.industry as string) ?? null,
+    about: (r.about as string) ?? null,
+    website: (r.website as string) ?? null,
+    registrar: (r.registrar as string) ?? null,
+    tag: (r.tag as string) ?? null,
+    price_min: toNum(r.price_min),
+    price_max: toNum(r.price_max),
+    lot_size: toNum(r.lot_size),
+    issue_size_cr: toNum(r.issue_size_cr),
+    open_date: (r.open_date as string) ?? null,
+    close_date: (r.close_date as string) ?? null,
+    allotment_date: (r.allotment_date as string) ?? null,
+    listing_date: (r.listing_date as string) ?? null,
+    status: r.status as Ipo["status"],
+    drhp_filed: Number(r.drhp_filed ?? 0),
+    watchlist: Number(r.watchlist ?? 0),
+    gmp: toNum(r.gmp),
+    est_listing_gain_pct: toNum(r.est_listing_gain_pct),
+    trend: (r.trend as Ipo["trend"]) ?? null,
+    sub_total: toNum(r.sub_total),
+    sub_qib: toNum(r.sub_qib),
+    sub_nii: toNum(r.sub_nii),
+    sub_rii: toNum(r.sub_rii),
+    perf_issue_price: toNum(r.perf_issue_price),
+    perf_listing_price: toNum(r.perf_listing_price),
+    perf_listing_gain_pct: toNum(r.perf_listing_gain_pct),
+    perf_current_price: toNum(r.perf_current_price),
+    perf_gain_from_issue_pct: toNum(r.perf_gain_from_issue_pct),
+  };
+}
+
+export async function getOpenIpos(): Promise<Ipo[]> {
+  const rows = await query(`${IPO_SELECT} WHERE i.status='open' ORDER BY i.open_date, i.name`);
+  return rows.map(mapIpo);
+}
+
+export async function getUpcomingIpos(): Promise<Ipo[]> {
+  const rows = await query(`${IPO_SELECT} WHERE i.status='upcoming' ORDER BY i.open_date, i.name`);
+  return rows.map(mapIpo);
+}
+
+export async function getRecentlyClosed(limit = 3): Promise<Ipo[]> {
+  const rows = await query(
+    `${IPO_SELECT} WHERE i.status IN ('closed','listed') AND i.allotment_date IS NOT NULL
+     ORDER BY i.allotment_date DESC, i.id DESC LIMIT ${Math.max(1, Math.min(limit, 20))}`
+  );
+  return rows.map(mapIpo);
+}
+
+export async function getRecentlyListed(limit = 10): Promise<Ipo[]> {
+  const rows = await query(
+    `${IPO_SELECT} WHERE i.status='listed' AND p.ipo_id IS NOT NULL
+     ORDER BY p.listed_on DESC, i.id DESC LIMIT ${Math.max(1, Math.min(limit, 50))}`
+  );
+  return rows.map(mapIpo);
+}
+
+export async function getPerformances(): Promise<Ipo[]> {
+  const rows = await query(
+    `${IPO_SELECT} WHERE i.status='listed' AND p.ipo_id IS NOT NULL ORDER BY p.listed_on DESC`
+  );
+  return rows.map(mapIpo);
+}
+
+export async function getPerformanceHighlights(): Promise<{
+  best: Ipo | null; weakest: Ipo | null; mostStable: Ipo | null;
+}> {
+  const rows = await query(
+    `${IPO_SELECT} WHERE i.status='listed' AND p.ipo_id IS NOT NULL`
+  );
+  const list = rows.map(mapIpo).filter((x) => x.perf_gain_from_issue_pct !== null);
+  if (list.length === 0) return { best: null, weakest: null, mostStable: null };
+  const best = list.reduce((a, b) => ((b.perf_gain_from_issue_pct ?? -999) > (a.perf_gain_from_issue_pct ?? -999) ? b : a));
+  const weakest = list.reduce((a, b) => ((b.perf_gain_from_issue_pct ?? 999) < (a.perf_gain_from_issue_pct ?? 999) ? b : a));
+  const mostStable = list
+    .filter((x) => x.perf_listing_gain_pct !== null)
+    .reduce((a, b) => {
+      const da = Math.abs((a.perf_gain_from_issue_pct ?? 0) - (a.perf_listing_gain_pct ?? 0));
+      const db = Math.abs((b.perf_gain_from_issue_pct ?? 0) - (b.perf_listing_gain_pct ?? 0));
+      return db < da ? b : a;
+    });
+  return { best, weakest, mostStable };
+}
+
+export async function getHomeStats(): Promise<{
+  openCount: number;
+  topSubscription: { value: number | null; ipo: string | null };
+  bestListingGain: { value: number | null; ipo: string | null };
+  highestGmp: { value: number | null; ipo: string | null };
+}> {
+  const open = await getOpenIpos();
+  const gmpRows = await query(
+    `SELECT i.name, g.gmp, g.est_listing_gain_pct FROM gmp g JOIN ipos i ON i.id=g.ipo_id
+     WHERE i.status IN ('open','upcoming') ORDER BY g.gmp DESC LIMIT 1`
+  );
+  const bestListing = await query(
+    `SELECT i.name, p.listing_gain_pct FROM performances p JOIN ipos i ON i.id=p.ipo_id
+     WHERE i.status='listed' ORDER BY p.listing_gain_pct DESC LIMIT 1`
+  );
+  const topSub = open
+    .filter((x) => x.sub_total !== null)
+    .sort((a, b) => (b.sub_total ?? 0) - (a.sub_total ?? 0))[0];
+  return {
+    openCount: open.length,
+    topSubscription: topSub ? { value: topSub.sub_total, ipo: topSub.name } : { value: null, ipo: null },
+    bestListingGain: bestListing[0]
+      ? { value: toNum(bestListing[0].listing_gain_pct), ipo: String(bestListing[0].name) }
+      : { value: null, ipo: null },
+    highestGmp: gmpRows[0]
+      ? { value: toNum(gmpRows[0].gmp), ipo: String(gmpRows[0].name) }
+      : { value: null, ipo: null },
+  };
+}
+
+export async function getTopGmp(): Promise<Ipo | null> {
+  const rows = await query(
+    `${IPO_SELECT} WHERE i.status='open' AND g.ipo_id IS NOT NULL ORDER BY g.gmp DESC LIMIT 1`
+  );
+  return rows[0] ? mapIpo(rows[0]) : null;
+}
+
+export async function getGmpTable(): Promise<Ipo[]> {
+  const rows = await query(
+    `${IPO_SELECT} WHERE g.ipo_id IS NOT NULL AND i.status IN ('open','upcoming') ORDER BY g.gmp DESC`
+  );
+  return rows.map(mapIpo);
+}
+
+export async function getIpoBySlug(slug: string): Promise<Ipo | null> {
+  const r = await queryOne(`${IPO_SELECT} WHERE i.slug = :slug`, { slug });
+  return r ? mapIpo(r) : null;
+}
+
+export async function getAllIpos(): Promise<Ipo[]> {
+  const rows = await query(`${IPO_SELECT} ORDER BY i.open_date DESC, i.id DESC`);
+  return rows.map(mapIpo);
+}
+
+export async function getNews(limit = 20): Promise<NewsItem[]> {
+  const rows = await query(
+    `SELECT id, category, title, slug, excerpt, image_url, published_at, status
+     FROM news WHERE status=1 ORDER BY published_at DESC LIMIT ${Math.max(1, Math.min(limit, 100))}`
+  );
+  return rows as unknown as NewsItem[];
+}
+
+export async function getNewsBySlug(slug: string): Promise<(NewsItem & { content: string | null }) | null> {
+  return (await queryOne(
+    `SELECT id, category, title, slug, excerpt, content, image_url, published_at, status
+     FROM news WHERE slug=:slug AND status=1`,
+    { slug }
+  )) as (NewsItem & { content: string | null }) | null;
+}
+
+export async function getPodcasts(): Promise<{ featured: Podcast | null; episodes: Podcast[] }> {
+  const rows = await query(
+    `SELECT id, episode_no, title, description, duration_min, published_on, category, host, audio_url,
+            spotify_url, youtube_url, featured, status
+     FROM podcasts WHERE status=1 ORDER BY published_on DESC, episode_no DESC`
+  );
+  const list = rows as unknown as Podcast[];
+  return {
+    featured: list.find((p) => p.featured === 1) ?? list[0] ?? null,
+    episodes: list.filter((p) => p !== (list.find((x) => x.featured === 1) ?? list[0])),
+  };
+}
+
+export async function getFaqs(): Promise<Faq[]> {
+  const rows = await query(
+    `SELECT id, question, answer, sort_order, status FROM faqs WHERE status=1 ORDER BY sort_order, id`
+  );
+  return rows as unknown as Faq[];
+}
+
+export async function getGlossary(q?: string): Promise<GlossaryTerm[]> {
+  const rows = q
+    ? await query(
+        `SELECT id, term, slug, definition, sort_order, status FROM glossary
+         WHERE status=1 AND (term LIKE :q OR definition LIKE :q) ORDER BY sort_order, term`,
+        { q: `%${q}%` }
+      )
+    : await query(
+        `SELECT id, term, slug, definition, sort_order, status FROM glossary WHERE status=1 ORDER BY sort_order, term`
+      );
+  return rows as unknown as GlossaryTerm[];
+}
+
+export async function getLearnArticles(type?: "basics" | "gmp-guide"): Promise<LearnArticle[]> {
+  const rows = type
+    ? await query(
+        `SELECT id, type, title, slug, content, sort_order, status FROM learn
+         WHERE status=1 AND type=:type ORDER BY sort_order, id`,
+        { type }
+      )
+    : await query(
+        `SELECT id, type, title, slug, content, sort_order, status FROM learn WHERE status=1 ORDER BY type, sort_order, id`
+      );
+  return rows as unknown as LearnArticle[];
+}
+
+export async function getLearnBySlug(slug: string): Promise<(LearnArticle & { content: string | null }) | null> {
+  return (await queryOne(
+    `SELECT id, type, title, slug, content, sort_order, status FROM learn WHERE slug=:slug AND status=1`,
+    { slug }
+  )) as (LearnArticle & { content: string | null }) | null;
+}
+
+export async function getCalendarMonth(year: number, month: number): Promise<{
+  events: CalendarEvent[];
+  days: Record<string, CalendarEvent[]>;
+}> {
+  const start = `${year}-${String(month).padStart(2, "0")}-01`;
+  const end = `${year}-${String(month).padStart(2, "0")}-31`;
+  const rows = await query(
+    `SELECT e.id, e.ipo_id, i.name AS ipo_name, i.slug AS ipo_slug, e.event_date, e.event_type
+     FROM events e JOIN ipos i ON i.id=e.ipo_id
+     WHERE e.event_date BETWEEN :start AND :end
+     ORDER BY e.event_date, FIELD(e.event_type,'open','close','allotment','listing')`,
+    { start, end }
+  );
+  const events = (rows as unknown as CalendarEvent[]).map((e) => ({
+    ...e,
+    event_date: String(e.event_date).slice(0, 10),
+  }));
+  const days: Record<string, CalendarEvent[]> = {};
+  for (const e of events) {
+    (days[e.event_date] ??= []).push(e);
+  }
+  return { events, days };
+}
+
+export async function getTimeline(ipoId: number): Promise<TimelineStep[]> {
+  const rows = await query(
+    `SELECT id, ipo_id, step_no, step_name, step_desc, step_status, done_date
+     FROM timelines WHERE ipo_id=:ipoId ORDER BY step_no`,
+    { ipoId }
+  );
+  return rows as unknown as TimelineStep[];
+}
+
+export async function getSettings(): Promise<Record<string, string>> {
+  const rows = await query(`SELECT skey, sval FROM settings`);
+  const map: Record<string, string> = {};
+  for (const r of rows) map[String(r.skey)] = String(r.sval ?? "");
+  return map;
+}
+
+export function pickLocale(settings: Record<string, string>, key: string, locale: string): string {
+  return settings[`${key}.${locale}`] ?? settings[`${key}.en`] ?? settings[key] ?? "";
+}

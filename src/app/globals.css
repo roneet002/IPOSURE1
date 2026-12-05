@@ -1,26 +1,195 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* IPO SURE design tokens (from the reference homepage) */
+  --color-brand: #d32f2f;
+  --color-brand-dark: #b71c1c;
+  --color-cta: #ffc107;
+  --color-cta-dark: #f0b400;
+  --color-accent: #ff6d00;
+  --color-navy: #0f1b2d;
+  --color-ink: #1a1a1a;
+  --color-body: #141414;
+  --color-muted: #555555;
+  --color-soft: #f8f9fa;
+  --color-line: #eef0f2;
+  --color-line-dark: #e9ecef;
+  --color-gain: #16a34a;
+  --color-loss: #dc2626;
+  --color-canvas: #f7f8f9;
+  --color-panel: #f1f2f4;
+  --color-peach: #fdecd9;
+  --color-peach-ink: #d9541e;
+  --color-mint: #ddefdd;
+  --color-mint-ink: #1f7a3d;
+  --color-blush: #fde3e3;
+  /* IPOSURE1 red-yellow-white theme */
+  --color-deep: #7a1010;
+  --color-cream: #fff9e8;
+  --color-cline: #f3e2b8;
+  --color-thead: #fff6dd;
+  --color-goldink: #8a6d3b;
+
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+
+  --shadow-card: 0 1px 3px rgba(17, 17, 17, 0.06), 0 4px 14px rgba(17, 17, 17, 0.05);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-canvas);
+  color: #141414;
+  -webkit-font-smoothing: antialiased;
+  font-family: var(--font-sans);
+}
+
+/* reusable text patterns from the reference design */
+.eyebrow {
+  @apply text-[12px] font-extrabold tracking-widest uppercase;
+}
+
+.section-heading {
+  @apply font-extrabold tracking-tight mt-2 text-[clamp(1.8rem,3.4vw,2.5rem)] leading-[1.05] text-[#101010];
+}
+
+.container-site {
+  @apply px-4 sm:px-6 lg:px-10 max-w-[1280px] mx-auto w-full;
+}
+
+.card {
+  @apply bg-white rounded-xl border border-line shadow-[0_1px_3px_rgba(17,17,17,0.06),0_4px_14px_rgba(17,17,17,0.05)];
+}
+
+.btn-cta {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-cta text-[#111] font-bold px-5 py-2.5 text-sm transition hover:bg-cta-dark cursor-pointer;
+}
+
+.btn-brand {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand text-white font-bold px-5 py-2.5 text-sm transition hover:bg-brand-dark cursor-pointer;
+}
+
+.btn-ghost {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-soft text-[#333] font-bold px-5 py-2.5 text-sm border border-line transition hover:bg-line cursor-pointer;
+}
+
+.tag-badge {
+  @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider;
+}
+
+/* reference-design pills & controls */
+.pill-peach {
+  @apply inline-flex items-center gap-1.5 rounded-full bg-peach px-3.5 py-1.5 text-[11px] font-extrabold text-peach-ink;
+}
+
+.pill-mint {
+  @apply inline-flex items-center gap-1.5 rounded-full bg-mint px-3.5 py-1.5 text-[11px] font-extrabold text-mint-ink;
+}
+
+.pill-gray {
+  @apply inline-flex items-center gap-1.5 rounded-full bg-[#e9ecef] px-3.5 py-1.5 text-[11px] font-extrabold text-[#333333];
+}
+
+.pill-blush {
+  @apply inline-flex items-center gap-1.5 rounded-full bg-blush px-3.5 py-1.5 text-[11px] font-extrabold text-loss;
+}
+
+.search-pill {
+  @apply flex items-center gap-2 w-full sm:w-72 rounded-full bg-white border border-line px-4 py-2.5 text-[#9aa0a6];
+}
+
+.search-pill input {
+  @apply w-full bg-transparent text-[13px] font-semibold text-ink outline-none placeholder:text-[#9aa0a6];
+}
+
+.table-shell {
+  @apply bg-white rounded-xl border border-line overflow-hidden;
+}
+
+.table-head {
+  @apply bg-panel text-left text-[12px] font-bold text-[#3c4043];
+}
+
+.admin-input {
+  @apply w-full rounded-lg border border-line-dark bg-white px-3 py-2 text-sm text-ink outline-none focus:border-brand focus:ring-2 focus:ring-brand/15;
+}
+
+.admin-label {
+  @apply block text-xs font-bold uppercase tracking-wide text-muted mb-1;
+}
+
+.admin-btn {
+  @apply inline-flex items-center gap-1.5 rounded-lg bg-brand text-white text-sm font-bold px-4 py-2 transition hover:bg-brand-dark cursor-pointer disabled:opacity-40;
+}
+
+.admin-btn-ghost {
+  @apply inline-flex items-center gap-1.5 rounded-lg border border-line-dark bg-white text-sm font-bold px-4 py-2 transition hover:bg-soft cursor-pointer;
+}
+
+.admin-btn-danger {
+  @apply inline-flex items-center gap-1.5 rounded-lg border border-loss/30 bg-white text-loss text-sm font-bold px-4 py-2 transition hover:bg-loss hover:text-white cursor-pointer;
+}
+
+/* ============ IPOSURE1 red-yellow-white system ============ */
+body {
+  background: #ffffff;
+}
+
+.btn-red {
+  @apply inline-flex items-center justify-center gap-1.5 rounded-full bg-brand text-white text-[12px] font-extrabold px-4 py-2 transition hover:bg-brand-dark cursor-pointer;
+}
+
+.btn-yellow {
+  @apply inline-flex items-center justify-center gap-1.5 rounded-full bg-cta text-[#3d2f00] text-[12px] font-extrabold px-4 py-2 transition hover:bg-cta-dark cursor-pointer;
+}
+
+.btn-white {
+  @apply inline-flex items-center justify-center gap-1.5 rounded-full bg-white border border-cline text-[#3d2f00] text-[12px] font-extrabold px-4 py-2 transition hover:bg-cream cursor-pointer;
+}
+
+.card-y {
+  @apply bg-white border border-cline rounded-lg;
+}
+
+.pill-open {
+  @apply inline-flex items-center rounded-full bg-blush px-2.5 py-0.5 text-[9px] font-extrabold tracking-wide text-brand;
+}
+
+.pill-upcoming {
+  @apply inline-flex items-center rounded-full bg-[#fff3cd] px-2.5 py-0.5 text-[9px] font-extrabold tracking-wide text-goldink;
+}
+
+.pill-listed {
+  @apply inline-flex items-center rounded-full bg-mint px-2.5 py-0.5 text-[9px] font-extrabold tracking-wide text-mint-ink;
+}
+
+.chip-yellow {
+  @apply inline-flex items-center gap-1 rounded-full bg-[#fff3cd] px-2.5 py-1 text-[10px] font-bold text-goldink;
+}
+
+.chip-green {
+  @apply inline-flex items-center gap-1 rounded-full bg-mint px-2.5 py-1 text-[10px] font-bold text-mint-ink;
+}
+
+.tbl-y {
+  @apply w-full border-collapse;
+}
+
+.tbl-y thead th {
+  @apply bg-thead text-left text-[10px] font-extrabold uppercase tracking-wide text-goldink px-3 py-2;
+}
+
+.tbl-y tbody td {
+  @apply px-3 py-2.5 border-t border-cline align-middle;
+}
+
+.bar-track {
+  @apply block h-1.5 w-full rounded-full bg-[#f6e7c3] overflow-hidden;
+}
+
+.bar-fill {
+  @apply block h-full rounded-full;
 }

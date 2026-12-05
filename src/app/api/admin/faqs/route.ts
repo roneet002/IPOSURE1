@@ -1,0 +1,37 @@
+import { NextRequest } from "next/server";
+import { fail, ok, readBody, requireAuth } from "@/lib/api-helpers";
+import { query, execute } from "@/lib/db";
+
+export const dynamic = "force-dynamic";
+
+export async function GET() {
+  const auth = await requireAuth({});
+  if (auth.error) return fail(auth.error, auth.status);
+  const rows = await query(
+    `SELECT id, question, answer, sort_order, status FROM faqs ORDER BY sort_order, id`
+  );
+  return ok(rows);
+}
+
+export async function POST(req: NextRequest) {
+  const auth = await requireAuth({});
+  if (auth.error) return fail(auth.error, auth.status);
+  let body: Record<string, unknown>;
+  try {
+    body = await readBody(req);
+  } catch {
+    return fail("Invalid JSON body");
+  }
+  const question = String(body.question ?? "").trim();
+  if (!question) return fail("Question is required");
+  const res = await execute(
+    `INSERT INTO faqs (question, answer, sort_order, status) VALUES (:q,:a,:o,:s)`,
+    {
+      q: question,
+      a: String(body.answer ?? "").trim(),
+      o: Number(body.sort_order ?? 0),
+      s: body.status === 0 ? 0 : 1,
+    }
+  );
+  return ok({ id: Number(res.insertId) }, { status: 201 });
+}
