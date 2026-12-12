@@ -5,6 +5,7 @@ import { useTranslations, useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { Podcast } from "@/lib/types";
 import { fmtDateShort } from "@/lib/format";
+import { stripHtml } from "@/lib/richtext";
 import SectionHeading from "./SectionHeading";
 
 /**
@@ -62,7 +63,7 @@ export default function PodcastSection({ featured, episodes }: { featured: Podca
               <p className="text-[17px] font-extrabold text-ink break-words">{lbl(featured.title, featured.episode_no)}</p>
               <p className="mt-1 truncate text-[12px] text-[#525252]">
                 Host: {featured.host ?? "IPO SURE Team"} • {featured.duration_min} min • {d(featured.published_on)}
-                {featured.description ? ` • ${featured.description}` : ""}
+                {featured.description ? ` • ${stripHtml(featured.description)}` : ""}
               </p>
             </div>
             <div className="flex flex-wrap gap-2">

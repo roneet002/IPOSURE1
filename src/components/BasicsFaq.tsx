@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import type { Faq, LearnArticle } from "@/lib/types";
+import RichContent from "@/components/RichContent";
 import SectionHeading from "./SectionHeading";
 
 /**
@@ -42,7 +43,7 @@ export default function BasicsFaq({ basics, faqs }: { basics: LearnArticle[]; fa
             {faqs.slice(0, 3).map((f) => (
               <div key={f.id}>
                 <p className="text-[14px] font-extrabold text-ink break-words">{f.question}</p>
-                <p className="mt-1 text-[13px] leading-relaxed text-[#525252]">{f.answer}</p>
+                <div className="mt-1"><RichContent html={f.answer} className="text-[13px] leading-relaxed text-[#525252]" fallback={null} /></div>
               </div>
             ))}
           </div>

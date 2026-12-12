@@ -6,6 +6,8 @@ import { buildMetadata } from "@/lib/seo";
 import { getIpoBySlug, getTimeline, getOpenIpos, getUpcomingIpos } from "@/lib/queries";
 import { safe } from "@/lib/safe";
 import { fmtPrice, fmtPct, fmtDate } from "@/lib/format";
+import { stripHtml } from "@/lib/richtext";
+import RichContent from "@/components/RichContent";
 import PageHero from "@/components/PageHero";
 import IpoLogo from "@/components/IpoLogo";
 import { CategoryBadge, StatusBadge, UpcomingBadge, TagBadge } from "@/components/Badges";
@@ -23,7 +25,7 @@ export async function generateMetadata({
   return buildMetadata(
     locale,
     title,
-    ipo?.about ?? "Full details of this IPO — price band, lot size, GMP, subscription, allotment and listing performance.",
+    ipo?.about ? stripHtml(ipo.about) : "Full details of this IPO — price band, lot size, GMP, subscription, allotment and listing performance.",
     `/ipo/${slug}`
   );
 }
@@ -74,7 +76,7 @@ export default async function IpoDetailPage({
     "@context": "https://schema.org",
     "@type": "Event",
     name: `${ipo.name} IPO`,
-    description: ipo.about ?? "",
+    description: stripHtml(ipo.about),
     startDate: ipo.open_date ?? undefined,
     endDate: ipo.listing_date ?? undefined,
     location: { "@type": "Place", name: "Mainboard / SME" },
@@ -83,7 +85,7 @@ export default async function IpoDetailPage({
 
   return (
     <main>
-      <PageHero eyebrow={ipo.industry ?? "IPO"} title={`${ipo.name} IPO`} subtitle={ipo.about ?? undefined} />
+      <PageHero eyebrow={ipo.industry ?? "IPO"} title={`${ipo.name} IPO`} subtitle={ipo.about ? stripHtml(ipo.about) : undefined} />
 
       <section className="bg-white py-8 border-b border-line">
         <div className="container-site">
@@ -195,7 +197,7 @@ export default async function IpoDetailPage({
         <div className="container-site grid lg:grid-cols-[1fr_1fr] gap-8">
           <div>
             <p className="font-black text-lg text-ink">{td("about")}</p>
-            <p className="text-sm leading-relaxed text-ink/85 mt-2">{ipo.about ?? "—"}</p>
+            <RichContent html={ipo.about} className="text-sm leading-relaxed text-ink/85 mt-2" />
             <div className="grid grid-cols-2 gap-3 mt-5">
               <Fact label={td("industry")} value={ipo.industry ?? "—"} />
               <Fact label={td("registrar")} value={ipo.registrar ?? "—"} />

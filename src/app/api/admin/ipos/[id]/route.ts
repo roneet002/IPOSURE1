@@ -27,7 +27,7 @@ export async function PUT(req: NextRequest, ctx: { params: Promise<{ id: string 
 
   await query(
     `UPDATE ipos SET name=:name, logo_url=:logo_url, category=:category, industry=:industry,
-       about=:about, website=:website, registrar=:registrar, tag=:tag,
+       about=:about, website=:website, registrar=:registrar, registrar_url=:registrar_url, tag=:tag,
        price_min=:price_min, price_max=:price_max, lot_size=:lot_size, issue_size_cr=:issue_size_cr,
        open_date=:open_date, close_date=:close_date, allotment_date=:allotment_date, listing_date=:listing_date,
        status=:status, drhp_filed=:drhp_filed, watchlist=:watchlist, seo_title=:seo_title, seo_description=:seo_description
@@ -41,6 +41,7 @@ export async function PUT(req: NextRequest, ctx: { params: Promise<{ id: string 
       about: String(body.about ?? "").trim() || null,
       website: String(body.website ?? "").trim() || null,
       registrar: String(body.registrar ?? "").trim() || null,
+      registrar_url: String(body.registrar_url ?? "").trim() || null,
       tag: String(body.tag ?? "").trim() || null,
       price_min: body.price_min ? Number(body.price_min) : null,
       price_max: body.price_max ? Number(body.price_max) : null,

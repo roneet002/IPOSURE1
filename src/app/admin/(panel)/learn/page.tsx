@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { apiFetch, useRole } from "@/lib/admin-client";
+import RichTextEditor from "@/components/admin/RichTextEditor";
 
 interface Article {
   id: number;
@@ -85,8 +86,8 @@ export default function LearnAdminPage() {
         <Field label="Title *"><input className="admin-input" value={form.title} onChange={(e) => set("title", e.target.value)} required /></Field>
         <Field label="Slug (auto if empty)"><input className="admin-input" value={form.slug} onChange={(e) => set("slug", e.target.value)} /></Field>
         <Field label="Sort order"><input className="admin-input" type="number" value={form.sort_order} onChange={(e) => set("sort_order", e.target.value)} /></Field>
-        <Field label="Content (blank line = new paragraph)" full>
-          <textarea className="admin-input" rows={8} value={form.content} onChange={(e) => set("content", e.target.value)} />
+        <Field label="Content" full>
+          <RichTextEditor value={form.content} onChange={(html) => set("content", html)} placeholder="Write the article…" minHeight={240} />
         </Field>
         <Field label="Status">
           <select className="admin-input" value={form.status} onChange={(e) => set("status", Number(e.target.value))}>

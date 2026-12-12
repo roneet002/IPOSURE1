@@ -4,6 +4,7 @@ import { buildMetadata } from "@/lib/seo";
 import { getGlossary } from "@/lib/queries";
 import { safe } from "@/lib/safe";
 import PageHero from "@/components/PageHero";
+import RichContent from "@/components/RichContent";
 
 export async function generateMetadata({
   params,
@@ -62,7 +63,7 @@ export default async function GlossaryPage({
               {terms.map((term) => (
                 <div key={term.id} className="py-4">
                   <dt className="font-black text-sm text-brand">{term.term}</dt>
-                  <dd className="text-sm text-ink/85 mt-1 leading-relaxed">{term.definition}</dd>
+                  <dd className="mt-1"><RichContent html={term.definition} className="text-sm text-ink/85 leading-relaxed" fallback={null} /></dd>
                 </div>
               ))}
             </dl>

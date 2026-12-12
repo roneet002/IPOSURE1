@@ -14,7 +14,73 @@ const IPO_SELECT = `
   LEFT JOIN performances p ON p.ipo_id = i.id
 `;
 
+// Date-derived lifecycle windows (spec 1-3) — status ab dates se nikalta he, stored column se nahi.
+const W_OPEN = `i.open_date IS NOT NULL AND i.open_date <= CURDATE()
+   AND (i.close_date IS NULL OR i.close_date >= CURDATE())
+   AND (i.listing_date IS NULL OR i.listing_date > CURDATE())`;
+const W_UPCOMING = `i.open_date IS NOT NULL AND i.open_date > CURDATE()`;
+const W_LISTED = `i.listing_date IS NOT NULL AND i.listing_date <= CURDATE()`;
+// open + upcoming = abhi close nahi hua aur list nahi hua
+const W_ACTIVE = `(i.close_date IS NULL OR i.close_date >= CURDATE())
+   AND (i.listing_date IS NULL OR i.listing_date > CURDATE())`;
+// allotment finalised = close date nikal chuka (closed ya listed)
+const W_ALLOTTED = `i.allotment_date IS NOT NULL AND i.close_date IS NOT NULL AND i.close_date < CURDATE()`;
+
+/** Local-timezone "YYYY-MM-DD" for a Date (dateStrings mode gives plain date strings). */
+function dayOnly(v: unknown): string | null {
+  if (v === null || v === undefined) return null;
+  const s = String(v).slice(0, 10);
+  return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : null;
+}
+
+function todayStr(): string {
+  const n = new Date();
+  return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`;
+}
+
+/**
+ * Status AUTO from dates (spec 1-3) — admin sirf dates bharta he, status code derive karta he:
+ *   listing_date <= today              -> listed   (terminal)
+ *   today <  open_date                 -> upcoming
+ *   open_date <= today <= close_date    -> open
+ *   today >  close_date                -> closed
+ * Stored `status` column sirf fallback he (jab dates missing hon).
+ */
+export function deriveStatus(r: Record<string, unknown>): Ipo["status"] {
+  const today = todayStr();
+  const open = dayOnly(r.open_date);
+  const close = dayOnly(r.close_date);
+  const listing = dayOnly(r.listing_date);
+  if (listing && today >= listing) return "listed";
+  if (open && today < open) return "upcoming";
+  if (open && close && today >= open && today <= close) return "open";
+  if (close && today > close) return "closed";
+  return r.status as Ipo["status"];
+}
+
+function pct(num: number | null, den: number | null): number | null {
+  if (num === null || den === null || den === 0) return null;
+  return (num / den) * 100;
+}
+
 export function mapIpo(r: Record<string, unknown>): Ipo {
+  const gmp = toNum(r.gmp);
+  const priceMax = toNum(r.price_max);
+  const issuePrice = toNum(r.perf_issue_price);
+  const listingPrice = toNum(r.perf_listing_price);
+  const currentPrice = toNum(r.perf_current_price);
+  // Est. Gain % = GMP / Upper Price Band * 100 (spec 4) — code me compute, DB fallback.
+  const estGain = pct(gmp, priceMax) ?? toNum(r.est_listing_gain_pct);
+  // Listing Gain % = (Listing - Issue) / Issue * 100 (spec 8).
+  const listingGain =
+    issuePrice !== null && listingPrice !== null
+      ? ((listingPrice - issuePrice) / issuePrice) * 100
+      : toNum(r.perf_listing_gain_pct);
+  // Gain From Issue % = (Current - Issue) / Issue * 100 (spec 8).
+  const gainFromIssue =
+    issuePrice !== null && currentPrice !== null
+      ? ((currentPrice - issuePrice) / issuePrice) * 100
+      : toNum(r.perf_gain_from_issue_pct);
   return {
     id: Number(r.id),
     name: String(r.name),
@@ -25,46 +91,47 @@ export function mapIpo(r: Record<string, unknown>): Ipo {
     about: (r.about as string) ?? null,
     website: (r.website as string) ?? null,
     registrar: (r.registrar as string) ?? null,
+    registrar_url: (r.registrar_url as string) ?? null,
     tag: (r.tag as string) ?? null,
     price_min: toNum(r.price_min),
-    price_max: toNum(r.price_max),
+    price_max: priceMax,
     lot_size: toNum(r.lot_size),
     issue_size_cr: toNum(r.issue_size_cr),
     open_date: (r.open_date as string) ?? null,
     close_date: (r.close_date as string) ?? null,
     allotment_date: (r.allotment_date as string) ?? null,
     listing_date: (r.listing_date as string) ?? null,
-    status: r.status as Ipo["status"],
+    status: deriveStatus(r),
     drhp_filed: Number(r.drhp_filed ?? 0),
     watchlist: Number(r.watchlist ?? 0),
-    gmp: toNum(r.gmp),
-    est_listing_gain_pct: toNum(r.est_listing_gain_pct),
+    gmp,
+    est_listing_gain_pct: estGain,
     trend: (r.trend as Ipo["trend"]) ?? null,
     sub_total: toNum(r.sub_total),
     sub_qib: toNum(r.sub_qib),
     sub_nii: toNum(r.sub_nii),
     sub_rii: toNum(r.sub_rii),
-    perf_issue_price: toNum(r.perf_issue_price),
-    perf_listing_price: toNum(r.perf_listing_price),
-    perf_listing_gain_pct: toNum(r.perf_listing_gain_pct),
-    perf_current_price: toNum(r.perf_current_price),
-    perf_gain_from_issue_pct: toNum(r.perf_gain_from_issue_pct),
+    perf_issue_price: issuePrice,
+    perf_listing_price: listingPrice,
+    perf_listing_gain_pct: listingGain,
+    perf_current_price: currentPrice,
+    perf_gain_from_issue_pct: gainFromIssue,
   };
 }
 
 export async function getOpenIpos(): Promise<Ipo[]> {
-  const rows = await query(`${IPO_SELECT} WHERE i.status='open' ORDER BY i.open_date, i.name`);
+  const rows = await query(`${IPO_SELECT} WHERE ${W_OPEN} ORDER BY i.open_date, i.name`);
   return rows.map(mapIpo);
 }
 
 export async function getUpcomingIpos(): Promise<Ipo[]> {
-  const rows = await query(`${IPO_SELECT} WHERE i.status='upcoming' ORDER BY i.open_date, i.name`);
+  const rows = await query(`${IPO_SELECT} WHERE ${W_UPCOMING} ORDER BY i.open_date, i.name`);
   return rows.map(mapIpo);
 }
 
 export async function getRecentlyClosed(limit = 3): Promise<Ipo[]> {
   const rows = await query(
-    `${IPO_SELECT} WHERE i.status IN ('closed','listed') AND i.allotment_date IS NOT NULL
+    `${IPO_SELECT} WHERE ${W_ALLOTTED}
      ORDER BY i.allotment_date DESC, i.id DESC LIMIT ${Math.max(1, Math.min(limit, 20))}`
   );
   return rows.map(mapIpo);
@@ -72,7 +139,7 @@ export async function getRecentlyClosed(limit = 3): Promise<Ipo[]> {
 
 export async function getRecentlyListed(limit = 10): Promise<Ipo[]> {
   const rows = await query(
-    `${IPO_SELECT} WHERE i.status='listed' AND p.ipo_id IS NOT NULL
+    `${IPO_SELECT} WHERE ${W_LISTED} AND p.ipo_id IS NOT NULL
      ORDER BY p.listed_on DESC, i.id DESC LIMIT ${Math.max(1, Math.min(limit, 50))}`
   );
   return rows.map(mapIpo);
@@ -80,7 +147,7 @@ export async function getRecentlyListed(limit = 10): Promise<Ipo[]> {
 
 export async function getPerformances(): Promise<Ipo[]> {
   const rows = await query(
-    `${IPO_SELECT} WHERE i.status='listed' AND p.ipo_id IS NOT NULL ORDER BY p.listed_on DESC`
+    `${IPO_SELECT} WHERE ${W_LISTED} AND p.ipo_id IS NOT NULL ORDER BY p.listed_on DESC`
   );
   return rows.map(mapIpo);
 }
@@ -89,7 +156,7 @@ export async function getPerformanceHighlights(): Promise<{
   best: Ipo | null; weakest: Ipo | null; mostStable: Ipo | null;
 }> {
   const rows = await query(
-    `${IPO_SELECT} WHERE i.status='listed' AND p.ipo_id IS NOT NULL`
+    `${IPO_SELECT} WHERE ${W_LISTED} AND p.ipo_id IS NOT NULL`
   );
   const list = rows.map(mapIpo).filter((x) => x.perf_gain_from_issue_pct !== null);
   if (list.length === 0) return { best: null, weakest: null, mostStable: null };
@@ -114,21 +181,28 @@ export async function getHomeStats(): Promise<{
   const open = await getOpenIpos();
   const gmpRows = await query(
     `SELECT i.name, g.gmp, g.est_listing_gain_pct FROM gmp g JOIN ipos i ON i.id=g.ipo_id
-     WHERE i.status IN ('open','upcoming') ORDER BY g.gmp DESC LIMIT 1`
+     WHERE ${W_ACTIVE} ORDER BY g.gmp DESC LIMIT 1`
   );
-  const bestListing = await query(
-    `SELECT i.name, p.listing_gain_pct FROM performances p JOIN ipos i ON i.id=p.ipo_id
-     WHERE i.status='listed' ORDER BY p.listing_gain_pct DESC LIMIT 1`
+  // Best Listing Gain % = (Listing - Issue)/Issue*100 (spec 8) — code me compute.
+  const bestRows = await query(
+    `SELECT i.name, p.issue_price, p.listing_price FROM performances p JOIN ipos i ON i.id=p.ipo_id
+     WHERE ${W_LISTED}`
   );
+  let bestListing: { value: number | null; ipo: string | null } = { value: null, ipo: null };
+  for (const row of bestRows) {
+    const ip = toNum(row.issue_price);
+    const lp = toNum(row.listing_price);
+    if (ip === null || lp === null || ip === 0) continue;
+    const v = ((lp - ip) / ip) * 100;
+    if (bestListing.value === null || v > bestListing.value) bestListing = { value: v, ipo: String(row.name) };
+  }
   const topSub = open
     .filter((x) => x.sub_total !== null)
     .sort((a, b) => (b.sub_total ?? 0) - (a.sub_total ?? 0))[0];
   return {
     openCount: open.length,
     topSubscription: topSub ? { value: topSub.sub_total, ipo: topSub.name } : { value: null, ipo: null },
-    bestListingGain: bestListing[0]
-      ? { value: toNum(bestListing[0].listing_gain_pct), ipo: String(bestListing[0].name) }
-      : { value: null, ipo: null },
+    bestListingGain: bestListing,
     highestGmp: gmpRows[0]
       ? { value: toNum(gmpRows[0].gmp), ipo: String(gmpRows[0].name) }
       : { value: null, ipo: null },
@@ -137,14 +211,14 @@ export async function getHomeStats(): Promise<{
 
 export async function getTopGmp(): Promise<Ipo | null> {
   const rows = await query(
-    `${IPO_SELECT} WHERE i.status='open' AND g.ipo_id IS NOT NULL ORDER BY g.gmp DESC LIMIT 1`
+    `${IPO_SELECT} WHERE ${W_OPEN} AND g.ipo_id IS NOT NULL ORDER BY g.gmp DESC LIMIT 1`
   );
   return rows[0] ? mapIpo(rows[0]) : null;
 }
 
 export async function getGmpTable(): Promise<Ipo[]> {
   const rows = await query(
-    `${IPO_SELECT} WHERE g.ipo_id IS NOT NULL AND i.status IN ('open','upcoming') ORDER BY g.gmp DESC`
+    `${IPO_SELECT} WHERE g.ipo_id IS NOT NULL AND ${W_ACTIVE} ORDER BY g.gmp DESC`
   );
   return rows.map(mapIpo);
 }

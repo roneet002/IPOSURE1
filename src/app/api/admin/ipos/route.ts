@@ -46,10 +46,10 @@ export async function POST(req: NextRequest) {
   if (exists) slug = `${slug}-${Date.now().toString(36)}`;
 
   const res = await execute(
-    `INSERT INTO ipos (name, slug, logo_url, category, industry, about, website, registrar, tag,
+    `INSERT INTO ipos (name, slug, logo_url, category, industry, about, website, registrar, registrar_url, tag,
        price_min, price_max, lot_size, issue_size_cr, open_date, close_date, allotment_date, listing_date,
        status, drhp_filed, watchlist, seo_title, seo_description)
-     VALUES (:name,:slug,:logo_url,:category,:industry,:about,:website,:registrar,:tag,
+     VALUES (:name,:slug,:logo_url,:category,:industry,:about,:website,:registrar,:registrar_url,:tag,
        :price_min,:price_max,:lot_size,:issue_size_cr,:open_date,:close_date,:allotment_date,:listing_date,
        :status,:drhp_filed,:watchlist,:seo_title,:seo_description)`,
     {
@@ -61,6 +61,7 @@ export async function POST(req: NextRequest) {
       about: String(body.about ?? "").trim() || null,
       website: String(body.website ?? "").trim() || null,
       registrar: String(body.registrar ?? "").trim() || null,
+      registrar_url: String(body.registrar_url ?? "").trim() || null,
       tag: String(body.tag ?? "").trim() || null,
       price_min: body.price_min ? Number(body.price_min) : null,
       price_max: body.price_max ? Number(body.price_max) : null,

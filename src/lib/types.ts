@@ -13,6 +13,7 @@ export interface Ipo {
   about: string | null;
   website: string | null;
   registrar: string | null;
+  registrar_url: string | null;
   tag: string | null;
   price_min: number | null;
   price_max: number | null;

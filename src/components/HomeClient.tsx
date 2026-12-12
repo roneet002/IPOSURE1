@@ -11,7 +11,12 @@ import IpoTable from "./IpoTable";
 interface Props {
   heroTitle: string;
   heroSubtitle: string;
-  stats: { open: number; upcoming: number; listed: number; issueCr: number };
+  stats: {
+    openNow: number;
+    topSub: { value: number | null; ipo: string | null };
+    bestListing: { value: number | null; ipo: string | null };
+    highestGmp: { value: number | null; ipo: string | null };
+  };
   mainboard: Ipo[];
   open: Ipo[];
   upcoming: Ipo[];
@@ -34,11 +39,24 @@ export default function HomeClient({ heroTitle, heroSubtitle, stats, mainboard, 
   const u = useMemo(() => filt(upcoming), [q, upcoming]); // eslint-disable-line react-hooks/exhaustive-deps
   const d = (iso: string | null) => fmtDateShort(iso, locale);
 
+  const s = stats;
   const cards = [
-    { n: String(stats.open), label: t("statOpen"), sub: t("statOpenSub") },
-    { n: String(stats.upcoming), label: t("statUpcoming"), sub: t("statUpSub") },
-    { n: String(stats.listed), label: t("statListed"), sub: t("statListedSub") },
-    { n: `₹${stats.issueCr.toLocaleString("en-IN")} Cr`, label: t("statCr"), sub: t("statCrSub") },
+    { n: String(s.openNow), label: t("statOpenNow"), sub: t("statOpenNowSub") },
+    {
+      n: s.topSub.value !== null ? `${s.topSub.value.toFixed(2)}×` : "—",
+      label: t("statTopSub"),
+      sub: s.topSub.ipo ?? t("statTopSubSub"),
+    },
+    {
+      n: s.bestListing.value !== null ? `${s.bestListing.value >= 0 ? "+" : ""}${s.bestListing.value.toFixed(2)}%` : "—",
+      label: t("statBestListing"),
+      sub: s.bestListing.ipo ?? t("statBestListingSub"),
+    },
+    {
+      n: s.highestGmp.value !== null ? `₹${s.highestGmp.value}` : "—",
+      label: t("statHighestGmp"),
+      sub: s.highestGmp.ipo ?? t("statHighestGmpSub"),
+    },
   ];
 
   return (

@@ -8,6 +8,7 @@ import { safe } from "@/lib/safe";
 import { fmtDate } from "@/lib/format";
 import PageHero from "@/components/PageHero";
 import NewsCards from "@/components/NewsCards";
+import RichContent from "@/components/RichContent";
 import JsonLd from "@/components/JsonLd";
 
 const CATEGORY_LABELS: Record<string, string> = {
@@ -52,11 +53,6 @@ export default async function NewsDetailPage({
   const news = newsR.data;
   if (!news) notFound();
 
-  const paragraphs = (news.content ?? "")
-    .split(/\n{2,}/)
-    .map((p) => p.trim())
-    .filter(Boolean);
-
   const others = othersR.data.filter((n) => n.slug !== slug).slice(0, 3);
 
   const articleJsonLd = {
@@ -81,13 +77,7 @@ export default async function NewsDetailPage({
           <p className="text-[11px] font-bold text-muted mb-6">
             {t("news.publishedOn")} {fmtDate(news.published_at, locale)} • IPO SURE
           </p>
-          <div className="space-y-4">
-            {paragraphs.map((p, i) => (
-              <p key={i} className="text-[15px] leading-relaxed text-ink/90">
-                {p}
-              </p>
-            ))}
-          </div>
+          <RichContent html={news.content} className="text-[15px] leading-relaxed text-ink/90" fallback={null} />
           <div className="mt-8">
             <Link href="/news" className="btn-ghost">← {t("news.backToNews")}</Link>
           </div>

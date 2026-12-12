@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { apiFetch, useRole } from "@/lib/admin-client";
+import RichTextEditor from "@/components/admin/RichTextEditor";
 
 interface Term {
   id: number;
@@ -77,7 +78,7 @@ export default function GlossaryAdminPage() {
         <p className="font-black text-sm text-ink sm:col-span-2">{editing === null ? "Add term" : `Editing #${editing}`}</p>
         <Field label="Term *"><input className="admin-input" value={form.term} onChange={(e) => set("term", e.target.value)} required /></Field>
         <Field label="Slug (auto if empty)"><input className="admin-input" value={form.slug} onChange={(e) => set("slug", e.target.value)} /></Field>
-        <Field label="Definition *" full><textarea className="admin-input" rows={3} value={form.definition} onChange={(e) => set("definition", e.target.value)} required /></Field>
+        <Field label="Definition *" full><RichTextEditor value={form.definition} onChange={(html) => set("definition", html)} placeholder="Write the definition…" minHeight={120} /></Field>
         <Field label="Sort order"><input className="admin-input" type="number" value={form.sort_order} onChange={(e) => set("sort_order", e.target.value)} /></Field>
         <Field label="Status">
           <select className="admin-input" value={form.status} onChange={(e) => set("status", Number(e.target.value))}>

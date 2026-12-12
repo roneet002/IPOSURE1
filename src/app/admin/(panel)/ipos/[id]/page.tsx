@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import { apiFetch } from "@/lib/admin-client";
+import RichTextEditor from "@/components/admin/RichTextEditor";
 
 interface AdminIpo {
   id: number;
@@ -15,6 +16,7 @@ interface AdminIpo {
   about: string | null;
   website: string | null;
   registrar: string | null;
+  registrar_url: string | null;
   tag: string | null;
   price_min: number | null;
   price_max: number | null;
@@ -41,6 +43,7 @@ const toForm = (ipo: AdminIpo): Form => ({
   about: ipo.about ?? "",
   website: ipo.website ?? "",
   registrar: ipo.registrar ?? "",
+  registrar_url: ipo.registrar_url ?? "",
   tag: ipo.tag ?? "",
   price_min: ipo.price_min?.toString() ?? "",
   price_max: ipo.price_max?.toString() ?? "",
@@ -120,7 +123,7 @@ export default function IpoEditPage() {
             <option value="sme">SME</option>
           </select>
         </Field>
-        <Field label="Status">
+        <Field label="Status (public side auto-derives from dates)">
           <select className="admin-input" value={str("status")} onChange={(e) => set("status", e.target.value)}>
             <option value="upcoming">Upcoming</option>
             <option value="open">Open</option>
@@ -139,8 +142,9 @@ export default function IpoEditPage() {
         <Field label="Allotment date"><input className="admin-input" type="date" value={str("allotment_date")} onChange={(e) => set("allotment_date", e.target.value)} /></Field>
         <Field label="Listing date"><input className="admin-input" type="date" value={str("listing_date")} onChange={(e) => set("listing_date", e.target.value)} /></Field>
         <Field label="Registrar"><input className="admin-input" value={str("registrar")} onChange={(e) => set("registrar", e.target.value)} /></Field>
+        <Field label="Registrar link (Check on Registrar)"><input className="admin-input" type="url" placeholder="https://…" value={str("registrar_url")} onChange={(e) => set("registrar_url", e.target.value)} /></Field>
         <Field label="Website"><input className="admin-input" value={str("website")} onChange={(e) => set("website", e.target.value)} /></Field>
-        <Field label="About" full><textarea className="admin-input" rows={4} value={str("about")} onChange={(e) => set("about", e.target.value)} /></Field>
+        <Field label="About" full><RichTextEditor value={str("about")} onChange={(html) => set("about", html)} placeholder="About this IPO…" minHeight={140} /></Field>
         <Field label="SEO title"><input className="admin-input" value={str("seo_title")} onChange={(e) => set("seo_title", e.target.value)} /></Field>
         <Field label="SEO description" full><textarea className="admin-input" rows={2} value={str("seo_description")} onChange={(e) => set("seo_description", e.target.value)} /></Field>
         <div className="flex items-center gap-6 sm:col-span-2 lg:col-span-3">

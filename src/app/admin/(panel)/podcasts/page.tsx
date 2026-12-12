@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { apiFetch, useRole } from "@/lib/admin-client";
+import RichTextEditor from "@/components/admin/RichTextEditor";
 
 interface Podcast {
   id: number;
@@ -97,7 +98,7 @@ export default function PodcastsAdminPage() {
         <Field label="Published on"><input className="admin-input" type="date" value={form.published_on} onChange={(e) => set("published_on", e.target.value)} /></Field>
         <Field label="Category"><input className="admin-input" value={form.category} onChange={(e) => set("category", e.target.value)} /></Field>
         <Field label="Host"><input className="admin-input" value={form.host} onChange={(e) => set("host", e.target.value)} /></Field>
-        <Field label="Description" full2><textarea className="admin-input" rows={3} value={form.description} onChange={(e) => set("description", e.target.value)} /></Field>
+        <Field label="Description" full2><RichTextEditor value={form.description} onChange={(html) => set("description", html)} placeholder="Describe the episode…" minHeight={120} /></Field>
         <Field label="Audio URL"><input className="admin-input" value={form.audio_url} onChange={(e) => set("audio_url", e.target.value)} placeholder="https://..." /></Field>
         <Field label="Spotify URL"><input className="admin-input" value={form.spotify_url} onChange={(e) => set("spotify_url", e.target.value)} placeholder="https://..." /></Field>
         <Field label="YouTube URL"><input className="admin-input" value={form.youtube_url} onChange={(e) => set("youtube_url", e.target.value)} placeholder="https://..." /></Field>

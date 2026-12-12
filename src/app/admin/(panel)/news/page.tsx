@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { apiFetch, useRole } from "@/lib/admin-client";
+import RichTextEditor from "@/components/admin/RichTextEditor";
 
 interface News {
   id: number;
@@ -96,7 +97,7 @@ export default function NewsAdminPage() {
         <Field label="Slug (auto if empty)"><input className="admin-input" value={form.slug} onChange={(e) => set("slug", e.target.value)} /></Field>
         <Field label="Published at"><input className="admin-input" type="datetime-local" value={form.published_at} onChange={(e) => set("published_at", e.target.value)} /></Field>
         <Field label="Excerpt" full><textarea className="admin-input" rows={2} value={form.excerpt} onChange={(e) => set("excerpt", e.target.value)} /></Field>
-        <Field label="Content (blank line = new paragraph)" full><textarea className="admin-input" rows={5} value={form.content} onChange={(e) => set("content", e.target.value)} /></Field>
+        <Field label="Content" full><RichTextEditor value={form.content} onChange={(html) => set("content", html)} placeholder="Write the story…" minHeight={180} /></Field>
         <Field label="Image URL"><input className="admin-input" value={form.image_url} onChange={(e) => set("image_url", e.target.value)} /></Field>
         <Field label="Status">
           <select className="admin-input" value={form.status} onChange={(e) => set("status", Number(e.target.value))}>

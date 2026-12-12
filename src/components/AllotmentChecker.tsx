@@ -7,18 +7,12 @@ import { fmtDateShort } from "@/lib/format";
 import { Link } from "@/i18n/navigation";
 import SectionHeading from "./SectionHeading";
 
-interface Result {
-  demo: boolean;
-  message: string;
-  ipo: { id: number; name: string; slug: string };
-  status: "allotted" | "not_allotted";
-  shares: number;
-  timeline: TimelineStep[];
-}
-
 /**
- * Section 6 — IPO Allotment Status: select + PAN + check button,
- * timeline chips (done green / pending yellow) aur recently-closed line.
+ * Section 6 — IPO Allotment Status (spec 6):
+ * - PAN / Application No / ID field NAHI he (user ka PAN server par save nahi hota).
+ * - Select IPO → "Check on Registrar" button user ko registrar ki official site par bhejta he
+ *   (per-IPO registrar link admin me save hota he: ipos.registrar_url).
+ * - Niche allotment journey (timeline) chips + recently-closed line.
  */
 export default function AllotmentChecker({ ipos, initialSlug }: { ipos: Ipo[]; initialSlug?: string }) {
   const t = useTranslations("one");
@@ -27,11 +21,9 @@ export default function AllotmentChecker({ ipos, initialSlug }: { ipos: Ipo[]; i
   const [ipoSlug, setIpoSlug] = useState(
     initialSlug && ipos.some((i) => i.slug === initialSlug) ? initialSlug : (ipos[0]?.slug ?? "")
   );
-  const [pan, setPan] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
-  const [result, setResult] = useState<Result | null>(null);
   const [journey, setJourney] = useState<TimelineStep[] | null>(null);
+
+  const selected = ipos.find((i) => i.slug === ipoSlug) ?? ipos[0] ?? null;
 
   useEffect(() => {
     if (!ipoSlug) return;
@@ -50,28 +42,7 @@ export default function AllotmentChecker({ ipos, initialSlug }: { ipos: Ipo[]; i
     };
   }, [ipoSlug]);
 
-  const steps = result?.timeline?.length ? result.timeline : journey;
-
-  async function check(e: React.FormEvent) {
-    e.preventDefault();
-    setError("");
-    setResult(null);
-    setLoading(true);
-    try {
-      const res = await fetch("/api/public/allotment", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ipoSlug, pan }),
-      });
-      const data = await res.json();
-      if (!res.ok) setError(data.error || "Something went wrong");
-      else setResult(data as Result);
-    } catch {
-      setError("Network error — try again");
-    } finally {
-      setLoading(false);
-    }
-  }
+  const steps = journey;
 
   const d = (iso: string | null) => fmtDateShort(iso, locale);
 
@@ -89,15 +60,12 @@ export default function AllotmentChecker({ ipos, initialSlug }: { ipos: Ipo[]; i
         }
       />
       <div className="mt-4 rounded-[10px] border border-cline bg-[#fafafa] p-4">
-        <form onSubmit={check} className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <select
             aria-label={ta("selectIpo")}
             className="min-w-[220px] flex-1 cursor-pointer rounded-md border border-[#e4e4e7] bg-white px-3 py-2.5 text-[13px] font-semibold text-ink outline-none focus:border-cta"
             value={ipoSlug}
-            onChange={(e) => {
-              setIpoSlug(e.target.value);
-              setResult(null);
-            }}
+            onChange={(e) => setIpoSlug(e.target.value)}
           >
             {ipos.map((i) => (
               <option key={i.id} value={i.slug}>
@@ -105,25 +73,21 @@ export default function AllotmentChecker({ ipos, initialSlug }: { ipos: Ipo[]; i
               </option>
             ))}
           </select>
-          <input
-            aria-label={ta("pan")}
-            className="min-w-[180px] flex-1 rounded-md border border-[#e4e4e7] bg-white px-3 py-2.5 text-[13px] font-semibold uppercase text-ink outline-none placeholder:normal-case placeholder:text-[#9a9a9a] focus:border-cta"
-            placeholder={t("panPh")}
-            value={pan}
-            onChange={(e) => setPan(e.target.value)}
-            required
-          />
-          <button type="submit" disabled={loading} className="btn-red cursor-pointer">
-            {loading ? "…" : `${t("checkBtn")} →`}
-          </button>
-        </form>
+          {selected?.registrar_url ? (
+            <a
+              href={selected.registrar_url}
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              className="btn-red cursor-pointer whitespace-nowrap"
+            >
+              {t("checkRegistrar")} ↗
+            </a>
+          ) : (
+            <span className="btn-red pointer-events-none opacity-50">{t("checkRegistrar")}</span>
+          )}
+        </div>
 
-        {error && <p className="mt-2 text-[11px] font-bold text-loss">{error}</p>}
-        {result && (
-          <p className={`mt-2 text-[11px] font-extrabold ${result.status === "allotted" ? "text-gain" : "text-loss"}`}>
-            {result.status === "allotted" ? ta("resultAllotted", { shares: result.shares }) : ta("resultNotAllotted")}
-          </p>
-        )}
+        <p className="mt-2 text-[10px] text-muted">{ta("privacyNote")}</p>
 
         <div className="mt-3 flex flex-wrap gap-2">
           {steps && steps.length > 0 ? (

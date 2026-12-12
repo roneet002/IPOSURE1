@@ -60,9 +60,20 @@ export default async function AllotmentPage({
                       {" • "}
                       {t("allotment.listingLabel")} {ipo.listing_date ?? "—"}
                     </p>
-                    <Link href={`/allotment?ipo=${ipo.slug}`} className="btn-cta !text-xs !px-3.5 !py-1.5 mt-3">
-                      {t("allotment.checkStatus")}
-                    </Link>
+                    {ipo.registrar_url ? (
+                      <a
+                        href={ipo.registrar_url}
+                        target="_blank"
+                        rel="noopener noreferrer nofollow"
+                        className="btn-cta !text-xs !px-3.5 !py-1.5 mt-3 inline-block"
+                      >
+                        {t("allotment.checkRegistrar")} ↗
+                      </a>
+                    ) : (
+                      <Link href={`/allotment?ipo=${ipo.slug}`} className="btn-cta !text-xs !px-3.5 !py-1.5 mt-3">
+                        {t("allotment.checkStatus")}
+                      </Link>
+                    )}
                   </div>
                 ))}
               </div>

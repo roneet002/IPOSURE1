@@ -2,7 +2,7 @@ import { setRequestLocale } from "next-intl/server";
 import {
   getSettings, pickLocale, getOpenIpos, getUpcomingIpos, getRecentlyClosed,
   getPerformances, getGmpTable, getNews, getPodcasts, getFaqs, getLearnArticles,
-  getCalendarMonth,
+  getCalendarMonth, getHomeStats,
 } from "@/lib/queries";
 import { safe } from "@/lib/safe";
 import HomeClient from "@/components/HomeClient";
@@ -23,7 +23,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const year = now.getFullYear();
   const month = now.getMonth() + 1;
 
-  const [settingsR, openR, upcomingR, closedR, perfR, gmpR, newsR, podR, faqR, learnR, calR] =
+  const [settingsR, openR, upcomingR, closedR, perfR, gmpR, newsR, podR, faqR, learnR, calR, statsR] =
     await Promise.all([
       safe(getSettings, {} as Record<string, string>),
       safe(getOpenIpos, []),
@@ -36,6 +36,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       safe(getFaqs, []),
       safe(() => getLearnArticles("basics"), []),
       safe(() => getCalendarMonth(year, month), { events: [], days: {} }),
+      safe(getHomeStats, {
+        openCount: 0,
+        topSubscription: { value: null, ipo: null },
+        bestListingGain: { value: null, ipo: null },
+        highestGmp: { value: null, ipo: null },
+      }),
     ]);
 
   const settings = settingsR.data;
@@ -45,9 +51,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const upcoming = mb(upcomingR.data);
   const performances = perfR.data;
   const mainboard = [...openIpos, ...upcoming];
-  const issueCr = Math.round(
-    mainboard.reduce((s, i) => s + (i.issue_size_cr ?? 0), 0)
-  );
   const trending = [...mainboard]
     .sort((a, b) => (b.gmp ?? -1) - (a.gmp ?? -1))
     .slice(0, 4);
@@ -62,7 +65,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           pickLocale(settings, "hero_subtitle", locale) ||
           "Chittorgarh / IPOWatch jaisa full data — par apne Red-Yellow-White design me. Sirf Mainboard IPO. No SME. Roz updated price band, lot size, GMP, subscription aur listing."
         }
-        stats={{ open: openIpos.length, upcoming: upcoming.length, listed: performances.length, issueCr }}
+        stats={{
+          openNow: statsR.data.openCount,
+          topSub: statsR.data.topSubscription,
+          bestListing: statsR.data.bestListingGain,
+          highestGmp: statsR.data.highestGmp,
+        }}
         mainboard={mainboard}
         open={openIpos}
         upcoming={upcoming}

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { apiFetch, useRole } from "@/lib/admin-client";
+import RichTextEditor from "@/components/admin/RichTextEditor";
 
 interface Faq {
   id: number;
@@ -75,7 +76,7 @@ export default function FaqsAdminPage() {
       <form onSubmit={save} className="bg-white border border-line rounded-xl p-5 mt-4 grid sm:grid-cols-2 gap-3">
         <p className="font-black text-sm text-ink sm:col-span-2">{editing === null ? "Add FAQ" : `Editing #${editing}`}</p>
         <Field label="Question *" full><input className="admin-input" value={form.question} onChange={(e) => set("question", e.target.value)} required /></Field>
-        <Field label="Answer *" full><textarea className="admin-input" rows={3} value={form.answer} onChange={(e) => set("answer", e.target.value)} required /></Field>
+        <Field label="Answer *" full><RichTextEditor value={form.answer} onChange={(html) => set("answer", html)} placeholder="Write the answer…" minHeight={120} /></Field>
         <Field label="Sort order"><input className="admin-input" type="number" value={form.sort_order} onChange={(e) => set("sort_order", e.target.value)} /></Field>
         <Field label="Status">
           <select className="admin-input" value={form.status} onChange={(e) => set("status", Number(e.target.value))}>

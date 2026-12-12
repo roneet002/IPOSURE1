@@ -39,6 +39,7 @@ CREATE TABLE IF NOT EXISTS ipos (
   about           TEXT NULL,                         -- short description
   website         VARCHAR(255) NULL,
   registrar       VARCHAR(150) NULL,
+  registrar_url   VARCHAR(500) NULL,                   -- "Check on Registrar" redirect (spec 6)
   tag             VARCHAR(20) NULL,                  -- hot / new / trending / value / tech
   price_min       DECIMAL(10,2) NULL,                -- price band
   price_max       DECIMAL(10,2) NULL,

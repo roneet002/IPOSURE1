@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import type { Faq } from "@/lib/types";
+import RichContent from "@/components/RichContent";
 
 export default function FaqList({ faqs }: { faqs: Faq[] }) {
   const t = useTranslations();
@@ -37,7 +38,7 @@ export default function FaqList({ faqs }: { faqs: Faq[] }) {
             </button>
             {isOpen && (
               <div className="px-5 pb-4 -mt-1">
-                <p className="text-[13px] text-muted leading-relaxed">{f.answer}</p>
+                <RichContent html={f.answer} className="text-[13px] text-muted leading-relaxed" fallback={null} />
               </div>
             )}
           </div>

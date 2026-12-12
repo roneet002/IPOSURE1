@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { apiFetch, useRole } from "@/lib/admin-client";
+import RichTextEditor from "@/components/admin/RichTextEditor";
 
 interface AdminIpo {
   id: number;
@@ -32,7 +33,7 @@ interface AdminIpo {
 }
 
 const EMPTY_FORM = {
-  name: "", slug: "", category: "mainboard", industry: "", about: "", website: "", registrar: "",
+  name: "", slug: "", category: "mainboard", industry: "", about: "", website: "", registrar: "", registrar_url: "",
   tag: "", price_min: "", price_max: "", lot_size: "", issue_size_cr: "",
   open_date: "", close_date: "", allotment_date: "", listing_date: "",
   status: "upcoming", drhp_filed: false, watchlist: false, seo_title: "", seo_description: "",
@@ -159,11 +160,14 @@ export default function IposAdminPage() {
           <Field label="Registrar">
             <input className="admin-input" value={form.registrar} onChange={(e) => set("registrar", e.target.value)} />
           </Field>
+          <Field label="Registrar link (Check on Registrar)">
+            <input className="admin-input" type="url" value={form.registrar_url} onChange={(e) => set("registrar_url", e.target.value)} placeholder="https://..." />
+          </Field>
           <Field label="Website">
             <input className="admin-input" value={form.website} onChange={(e) => set("website", e.target.value)} placeholder="https://..." />
           </Field>
           <Field label="About" full>
-            <textarea className="admin-input" rows={3} value={form.about} onChange={(e) => set("about", e.target.value)} />
+            <RichTextEditor value={form.about} onChange={(html) => set("about", html)} placeholder="About this IPO…" minHeight={120} />
           </Field>
           <Field label="SEO title">
             <input className="admin-input" value={form.seo_title} onChange={(e) => set("seo_title", e.target.value)} />
