@@ -174,6 +174,38 @@ body {
 .prose u {
   text-decoration: underline;
 }
+.prose s,
+.prose strike {
+  text-decoration: line-through;
+}
+.prose code {
+  @apply rounded bg-soft px-1 py-0.5 font-mono text-[0.85em] text-brand;
+}
+.prose pre {
+  @apply overflow-x-auto rounded-lg bg-[#111] p-3 font-mono text-[12px] text-white;
+}
+.prose pre code {
+  @apply bg-transparent p-0 text-white;
+}
+.prose blockquote {
+  @apply border-l-4 border-brand bg-soft px-4 py-2 italic text-ink/80;
+}
+.prose hr {
+  @apply my-4 border-line-dark;
+}
+.prose img {
+  @apply max-w-full h-auto rounded-lg;
+}
+.prose table {
+  @apply w-full border-collapse text-sm;
+}
+.prose th,
+.prose td {
+  @apply border border-line-dark px-2.5 py-1.5 text-left;
+}
+.prose th {
+  @apply bg-soft font-bold;
+}
 
 /* ============ IPOSURE1 red-yellow-white system ============ */
 body {

@@ -5,6 +5,24 @@ import { slugify, syncIpoEvents, ensureTimeline } from "@/lib/admin";
 
 export const dynamic = "force-dynamic";
 
+// mysql2 returns DECIMAL columns as strings; admin UI calls .toFixed() on them.
+const NUMERIC_COLS = [
+  "price_min", "price_max", "issue_size_cr", "lot_size",
+  "gmp", "est_listing_gain_pct",
+  "sub_total", "sub_qib", "sub_nii", "sub_rii",
+  "perf_issue_price", "perf_listing_price", "perf_listing_gain_pct",
+  "perf_current_price", "perf_gain_from_issue_pct",
+] as const;
+
+function numify(row: Record<string, unknown>): Record<string, unknown> {
+  const out: Record<string, unknown> = { ...row };
+  for (const k of NUMERIC_COLS) {
+    const v = out[k];
+    if (v !== null && v !== undefined && v !== "") out[k] = Number(v);
+  }
+  return out;
+}
+
 export async function GET() {
   const auth = await requireAuth({});
   if (auth.error) return fail(auth.error, auth.status);
@@ -20,7 +38,7 @@ export async function GET() {
      LEFT JOIN performances p ON p.ipo_id=i.id
      ORDER BY i.created_at DESC, i.id DESC`
   );
-  return ok(rows);
+  return ok(rows.map((r) => numify(r as Record<string, unknown>)));
 }
 
 export async function POST(req: NextRequest) {

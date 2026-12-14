@@ -99,12 +99,18 @@ export default function SettingsAdminPage() {
 
         <h2 className="font-black text-lg text-ink pt-3">Page Sections — section wise content</h2>
         <p className="text-sm text-muted">
-          Har page ke har section ka title / subtitle / eyebrow yahan se badlein. Khaali chhodne par default text dikhta he.
+          Har page ke har section ka title / subtitle / eyebrow / extra content / CTA button yahan se badlein. Khaali chhodne par default text dikhta he; CTA label + link dono khaali ho to button nahi dikhta.
         </p>
         {CONTENT_MANIFEST.map((g) => (
           <Group key={`${g.page}-${g.section}`} title={`${g.page} — ${g.section}`}>
             {g.fields.map((f) =>
-              pair(f.key, f.label, "Default text (empty = default)", "Default text (empty = default)")
+              f.single ? (
+                <Field key={f.key} label={f.label} full>
+                  <input className="admin-input" value={settings[f.key] ?? ""} onChange={(e) => set(f.key, e.target.value)} placeholder="https://… (empty = no CTA)" />
+                </Field>
+              ) : (
+                pair(f.key, f.label, "Default text (empty = default)", "Default text (empty = default)")
+              )
             )}
           </Group>
         ))}
