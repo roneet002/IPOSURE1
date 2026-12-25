@@ -25,7 +25,7 @@ export default async function PodcastPage({
   setRequestLocale(locale);
   const t = await getTranslations();
 
-  const podcastsR = await safe(getPodcasts, { featured: null, episodes: [] });
+  const podcastsR = await safe(getPodcasts, { youtube: [], instagram: [] });
   const podcasts = podcastsR.data;
 
   return (
@@ -39,7 +39,7 @@ export default async function PodcastPage({
       />
       <section className="bg-white py-10 sm:py-14 border-b border-line overflow-x-clip">
         <div className="container-site">
-          <PodcastSection featured={podcasts.featured} episodes={podcasts.episodes} />
+          <PodcastSection youtube={podcasts.youtube} instagram={podcasts.instagram} />
         </div>
       </section>
     </main>

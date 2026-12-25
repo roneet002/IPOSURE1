@@ -8,7 +8,7 @@ const NAV = [
   { href: "/", key: "home" },
   { href: "/open-ipos", key: "ipoList" },
   { href: "/upcoming-ipos", key: "upcomingIpo" },
-  { href: "/gmp", key: "gmpToday" },
+  { href: "/performance", key: "performance" },
   { href: "/allotment", key: "allotment" },
   { href: "/calendar", key: "calendar" },
   { href: "/news", key: "news" },
@@ -29,10 +29,10 @@ export default function Header(_props: { announcement?: string }) {
       <div className="container-site flex h-[72px] items-center justify-between gap-4">
         <Link href="/" className="leading-none">
           <span className="text-[24px] font-extrabold tracking-tight text-ink">
-            IPO <span className="text-brand">SURE.</span>
+            Money<span className="text-brand">Naama.</span>
           </span>
           <span className="mt-1 block text-[9px] font-bold tracking-[0.22em] text-[#9a9a9a]">
-            MAINBOARD IPO • INDIA • GMP • ALLOTMENT
+            MAINBOARD IPO • INDIA • NEWS • ALLOTMENT
           </span>
         </Link>
 

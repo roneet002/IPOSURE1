@@ -15,7 +15,7 @@ interface Props {
     openNow: number;
     topSub: { value: number | null; ipo: string | null };
     bestListing: { value: number | null; ipo: string | null };
-    highestGmp: { value: number | null; ipo: string | null };
+    largestIssue: { value: number | null; ipo: string | null };
   };
   mainboard: Ipo[];
   open: Ipo[];
@@ -53,9 +53,9 @@ export default function HomeClient({ heroTitle, heroSubtitle, stats, mainboard, 
       sub: s.bestListing.ipo ?? t("statBestListingSub"),
     },
     {
-      n: s.highestGmp.value !== null ? `₹${s.highestGmp.value}` : "—",
-      label: t("statHighestGmp"),
-      sub: s.highestGmp.ipo ?? t("statHighestGmpSub"),
+      n: s.largestIssue.value !== null ? `₹${Math.round(s.largestIssue.value)} Cr` : "—",
+      label: t("statLargestIssue"),
+      sub: s.largestIssue.ipo ?? t("statLargestIssueSub"),
     },
   ];
 
@@ -109,8 +109,8 @@ export default function HomeClient({ heroTitle, heroSubtitle, stats, mainboard, 
               <button type="button" onClick={() => document.getElementById("sec-1")?.scrollIntoView({ behavior: "smooth" })} className="btn-red flex-1 cursor-pointer">
                 {t("searchBtn")}
               </button>
-              <Link href="/gmp" className="btn-yellow">
-                {t("gmpToday")}
+              <Link href="/performance" className="btn-yellow">
+                {t("listingPerf")}
               </Link>
             </div>
             <p className="mt-3 flex flex-wrap items-center gap-2">
@@ -130,7 +130,7 @@ export default function HomeClient({ heroTitle, heroSubtitle, stats, mainboard, 
                   {t("highlight")}
                 </p>
                 <p className="mt-1.5 text-[12px] leading-relaxed text-[#525252]">
-                  {highlight.name} GMP ₹{highlight.gmp} ( +{highlight.est_listing_gain_pct?.toFixed(1)}% ) • {t("allotWord")} {d(highlight.allotment_date)} • {t("listWord")} {d(highlight.listing_date)}
+                  {highlight.name}{highlight.issue_size_cr !== null ? ` • Issue ₹${Math.round(highlight.issue_size_cr)} Cr` : ""} • {t("allotWord")} {d(highlight.allotment_date)} • {t("listWord")} {d(highlight.listing_date)}
                 </p>
                 <Link href={`/ipo/${highlight.slug}`} className="btn-white mt-2.5 !px-4 !py-2 !text-[12px]">
                   {t("viewFull")} →

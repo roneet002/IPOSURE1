@@ -49,10 +49,10 @@ export default function AllotmentChecker({ ipos, initialSlug }: { ipos: Ipo[]; i
   return (
     <section>
       <SectionHeading
-        num="6"
-        secKey="sec.home.s6"
-        title={t("s6t")}
-        subtitle={t("s6s")}
+        num="5"
+        secKey="sec.home.s5"
+        title={t("s5t")}
+        subtitle={t("s5s")}
         right={
           <Link href="/allotment" className="text-[12px] font-extrabold text-brand hover:underline">
             {t("allAllotment")} →

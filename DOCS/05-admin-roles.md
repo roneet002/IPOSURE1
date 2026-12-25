@@ -9,9 +9,9 @@
 
 | Role | Email | Password |
 | --- | --- | --- |
-| superadmin | superadmin@iposure.com | Superadmin@123 |
-| admin | admin@iposure.com | Admin@123 |
-| editor | editor@iposure.com | Editor@123 |
+| superadmin | superadmin@moneynaama.com | Superadmin@123 |
+| admin | admin@moneynaama.com | Admin@123 |
+| editor | editor@moneynaama.com | Editor@123 |
 
 Production me ye accounts delete/disable kar dena (Users page se, superadmin se).
 
@@ -21,7 +21,7 @@ Production me ye accounts delete/disable kar dena (Users page se, superadmin se)
 | --- | --- | --- | --- |
 | Dashboard (`/admin`) | ✔ | ✔ | ✔ |
 | IPOs CRUD | ✔ | ✔ | ✔ |
-| GMP / Subscription / Performance / Timeline | ✔ | ✔ | ✔ |
+| Subscription / Performance / Timeline | ✔ | ✔ | ✔ |
 | News / Podcasts / FAQs / Glossary / Learn | ✔ | ✔ | ✔ |
 | Settings (site copy, hero, SEO, disclaimer) | ✖ | ✔ | ✔ |
 | Stats + Subscribers | ✖ | ✔ | ✔ |
@@ -29,9 +29,9 @@ Production me ye accounts delete/disable kar dena (Users page se, superadmin se)
 
 ## Admin pages (page-wise panel)
 
-`/admin` dashboard • `/admin/ipos` (+ `/admin/ipos/[id]` edit) • `/admin/gmp` •
-`/admin/performance` • `/admin/subscriptions` nahi alag page — GMP/Performance pages ke andar
-IPO-wise form • `/admin/timeline` • `/admin/news` • `/admin/podcasts` • `/admin/faqs` •
+`/admin` dashboard • `/admin/ipos` (+ `/admin/ipos/[id]` edit) •
+`/admin/performance` • `/admin/subscriptions` • `/admin/timeline` • `/admin/news` •
+`/admin/podcasts` • `/admin/faqs` •
 `/admin/glossary` • `/admin/learn` • `/admin/settings` • `/admin/subscribers` • `/admin/users`
 
 ## Notes

@@ -13,21 +13,20 @@ Future mobile app inhi endpoints ko use karegi — isliye koi bhi page-scrape na
 
 | Method | Path | Query / Body | Kaam |
 | --- | --- | --- | --- |
-| GET | `/api/public/home` | — | Home page ka bundled payload (settings, open, upcoming, gmp, news...) |
+| GET | `/api/public/home` | — | Home page ka bundled payload (settings, open, upcoming, news...) |
 | GET | `/api/public/settings` | — | Site settings key/value |
 | GET | `/api/public/ipos` | `?status=open\|upcoming\|listed\|closed`, `?q=` | IPO lists |
 | GET | `/api/public/ipos/[slug]` | — | Ek IPO ka full detail |
-| GET | `/api/public/gmp` | — | GMP table rows |
 | GET | `/api/public/performance` | — | Listed performance rows |
 | GET | `/api/public/calendar` | `?year=2026&month=12` | Month ke events + day map |
 | GET | `/api/public/timeline` | `?slug=` | IPO ka allotment timeline steps |
 | POST | `/api/public/allotment` | `{ "ipoSlug": "...", "pan": "ABCDE1234F" }` | PAN/application se allotment status (deterministic demo hash) |
 | GET | `/api/public/news` | `?category=`, `?q=` | News list |
 | GET | `/api/public/news/[slug]` | — | News detail |
-| GET | `/api/public/podcasts` | — | Featured + episodes |
+| GET | `/api/public/podcasts` | — | YouTube + Instagram episodes |
 | GET | `/api/public/faqs` | — | FAQs |
 | GET | `/api/public/glossary` | `?q=` | Glossary terms |
-| GET | `/api/public/learn` | `?type=basics\|gmp-guide` | Learn articles |
+| GET | `/api/public/learn` | `?type=basics` | Learn articles |
 | GET | `/api/public/learn/[slug]` | — | Article detail (content samet) |
 | POST | `/api/public/subscribe` | `{ "email": "a@b.com" }` | Newsletter subscribe |
 
@@ -45,7 +44,6 @@ Future mobile app inhi endpoints ko use karegi — isliye koi bhi page-scrape na
 | --- | --- | --- | --- |
 | GET/POST | `/api/admin/ipos` | editor+ / admin+ | List / create IPO |
 | PUT/DELETE | `/api/admin/ipos/[id]` | editor+ / admin+ | Update / delete IPO |
-| PUT | `/api/admin/gmp/[ipoId]` | editor+ | GMP upsert |
 | PUT | `/api/admin/subscriptions/[ipoId]` | editor+ | Subscription upsert |
 | PUT | `/api/admin/performance/[ipoId]` | editor+ | Performance upsert |
 | GET/PUT | `/api/admin/timeline/[ipoId]` | editor+ | Timeline steps read / bulk update |
@@ -57,7 +55,7 @@ Future mobile app inhi endpoints ko use karegi — isliye koi bhi page-scrape na
 | GET/POST | `/api/admin/users` | superadmin | Users list / create |
 | PUT/DELETE | `/api/admin/users/[id]` | superadmin | User update / delete |
 
-Role gate: `editor` = sirf content data-entry (ipos/gmp/subs/perf/timeline/news/learn/faqs/
+Role gate: `editor` = sirf content data-entry (ipos/subs/perf/timeline/news/learn/faqs/
 glossary/podcasts); `admin` = editor + settings/stats/subscribers; `superadmin` = admin + users.
 
 ## Examples
@@ -68,5 +66,5 @@ curl http://localhost:3001/api/public/calendar?year=2026&month=12
 curl -X POST http://localhost:3001/api/public/allotment -H 'Content-Type: application/json' \
      -d '{"ipoSlug":"sharma-energy","pan":"ABCDE1234F"}'
 curl -X POST http://localhost:3001/api/auth/login -H 'Content-Type: application/json' \
-     -d '{"email":"superadmin@iposure.com","password":"<demo-password>"}'
+     -d '{"email":"superadmin@moneynaama.com","password":"<demo-password>"}'
 ```

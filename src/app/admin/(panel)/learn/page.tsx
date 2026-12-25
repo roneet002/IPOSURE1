@@ -6,7 +6,7 @@ import RichTextEditor from "@/components/admin/RichTextEditor";
 
 interface Article {
   id: number;
-  type: "basics" | "gmp-guide";
+  type: "basics";
   title: string;
   slug: string;
   content: string | null;
@@ -72,7 +72,7 @@ export default function LearnAdminPage() {
   return (
     <div>
       <h1 className="font-black text-xl text-ink">Learn Articles</h1>
-      <p className="text-sm text-muted mt-1">IPO Basics aur GMP Guide ke articles.</p>
+      <p className="text-sm text-muted mt-1">IPO Basics ke articles.</p>
       {error && <p className="text-sm font-bold text-loss mt-3">{error}</p>}
 
       <form onSubmit={save} className="bg-white border border-line rounded-xl p-5 mt-4 grid sm:grid-cols-2 gap-3">
@@ -80,7 +80,6 @@ export default function LearnAdminPage() {
         <Field label="Type">
           <select className="admin-input" value={form.type} onChange={(e) => set("type", e.target.value)}>
             <option value="basics">IPO Basics</option>
-            <option value="gmp-guide">GMP Guide</option>
           </select>
         </Field>
         <Field label="Title *"><input className="admin-input" value={form.title} onChange={(e) => set("title", e.target.value)} required /></Field>
@@ -118,7 +117,7 @@ export default function LearnAdminPage() {
             {items.map((a) => (
               <tr key={a.id} className="hover:bg-soft/60">
                 <td className="px-4 py-3 font-extrabold text-ink max-w-md">{a.title}</td>
-                <td className="px-4 py-3"><span className={`tag-badge ${a.type === "basics" ? "bg-[#E3F2FD] text-[#0D47A1]" : "bg-[#FFF3E0] text-[#E65100]"}`}>{a.type === "basics" ? "BASICS" : "GMP GUIDE"}</span></td>
+                <td className="px-4 py-3"><span className="tag-badge bg-[#E3F2FD] text-[#0D47A1]">BASICS</span></td>
                 <td className="px-4 py-3 font-semibold">{a.status === 1 ? <span className="text-gain">Live</span> : <span className="text-muted">Draft</span>}</td>
                 <td className="px-4 py-3 text-right whitespace-nowrap">
                   <button className="admin-btn !py-1.5 !text-xs mr-2" onClick={() => startEdit(a)}>Edit</button>

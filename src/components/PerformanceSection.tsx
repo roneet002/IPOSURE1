@@ -24,10 +24,10 @@ export default function PerformanceSection({
   return (
     <section>
       <SectionHeading
-        num="8"
-        secKey="sec.home.s8"
-        title={t("s8t")}
-        subtitle={t("s8s")}
+        num="7"
+        secKey="sec.home.s7"
+        title={t("s7t")}
+        subtitle={t("s7s")}
         right={
           <Link href="/recently-listed" className="text-[12px] font-extrabold text-brand hover:underline">
             {t("allListed")} →

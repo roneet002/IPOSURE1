@@ -28,7 +28,6 @@ interface AdminIpo {
   watchlist: number;
   seo_title: string | null;
   seo_description: string | null;
-  gmp: number | null;
   sub_total: number | null;
 }
 
@@ -199,7 +198,6 @@ export default function IposAdminPage() {
               <th className="px-4 py-3">Status</th>
               <th className="px-4 py-3">Price band</th>
               <th className="px-4 py-3">Dates</th>
-              <th className="px-4 py-3">GMP</th>
               <th className="px-4 py-3">Sub</th>
               <th className="px-4 py-3 text-right">Actions</th>
             </tr>
@@ -220,7 +218,6 @@ export default function IposAdminPage() {
                   {ipo.price_min !== null && ipo.price_max !== null ? `₹${ipo.price_min} – ₹${ipo.price_max}` : "—"}
                 </td>
                 <td className="px-4 py-3 text-muted font-semibold">{dateCell(ipo.open_date, ipo.close_date)}</td>
-                <td className="px-4 py-3 font-semibold text-ink">{ipo.gmp !== null ? `₹${ipo.gmp}` : "—"}</td>
                 <td className="px-4 py-3 font-semibold text-ink">{ipo.sub_total !== null ? `${ipo.sub_total.toFixed(2)}×` : "—"}</td>
                 <td className="px-4 py-3 text-right whitespace-nowrap">
                   <Link href={`/admin/ipos/${ipo.id}`} className="admin-btn !py-1.5 !text-xs mr-2">

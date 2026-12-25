@@ -32,7 +32,6 @@ export async function PUT(req: NextRequest) {
     "announcement_bar", "footer_about.en", "footer_about.hi",
     "newsletter_title.en", "newsletter_title.hi",
     "newsletter_subtitle.en", "newsletter_subtitle.hi",
-    "gmp_updated_label.en", "gmp_updated_label.hi",
     "disclaimer.en", "disclaimer.hi",
     "contact_email", "contact_phone", "contact_address", "socials",
     "seo_title.en", "seo_title.hi", "seo_description.en", "seo_description.hi",

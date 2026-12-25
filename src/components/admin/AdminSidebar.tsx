@@ -8,7 +8,7 @@ import type { Role } from "@/lib/auth";
 const LINKS: { href: string; label: string; minRole: Role }[] = [
   { href: "/admin", label: "Dashboard", minRole: "editor" },
   { href: "/admin/ipos", label: "IPOs", minRole: "editor" },
-  { href: "/admin/gmp", label: "GMP + Subscription", minRole: "editor" },
+  { href: "/admin/subscriptions", label: "Subscription", minRole: "editor" },
   { href: "/admin/performance", label: "Performance", minRole: "editor" },
   { href: "/admin/timeline", label: "Allotment Timeline", minRole: "editor" },
   { href: "/admin/news", label: "News", minRole: "editor" },
@@ -37,7 +37,7 @@ export default function AdminSidebar({ role }: { role: Role }) {
     <>
       {/* mobile top bar */}
       <div className="lg:hidden bg-navy text-white px-4 py-3 flex items-center justify-between sticky top-0 z-30">
-        <span className="font-black text-sm">IPO SURE Admin</span>
+        <span className="font-black text-sm">MoneyNaama Admin</span>
         <button
           className="text-xs font-bold bg-white/10 rounded px-3 py-1.5"
           onClick={() => setOpen((v) => !v)}
@@ -53,7 +53,7 @@ export default function AdminSidebar({ role }: { role: Role }) {
       >
         <div className="px-5 py-4 border-b border-white/10 hidden lg:flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-brand inline-block" />
-          <span className="font-black text-sm">IPO SURE.</span>
+          <span className="font-black text-sm">MoneyNaama.</span>
           <span className="text-[10px] font-bold bg-white/10 rounded px-2 py-0.5 ml-auto uppercase">{role}</span>
         </div>
         <nav className="p-3 space-y-1">

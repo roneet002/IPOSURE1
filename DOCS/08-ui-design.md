@@ -2,7 +2,7 @@
 
 Yeh project IPOSURE ka functional clone hai (saari functionality same), sirf UI alag hai:
 attached mock ke mutabiq **maroon topbar + white header + cream hero + numbered sections
-1–11 + black centered footer**.
+1–10 + black centered footer**.
 
 ## Design tokens (`src/app/globals.css` `@theme`)
 
@@ -14,7 +14,7 @@ attached mock ke mutabiq **maroon topbar + white header + cream hero + numbered 
 | `thead` | #fff6dd | table header row |
 | `goldink` | #8a6d3b | muted gold text (table heads, sub-lines) |
 | `brand` / `brand-dark` | #d32f2f / #b71c1c | red headings, buttons, scroll-top button |
-| `cta` | #ffc107 | yellow buttons (Notify Me, GMP Today) |
+| `cta` | #ffc107 | yellow buttons (Notify Me, Listing Performance) |
 
 ## Utilities (`globals.css`)
 
@@ -27,21 +27,20 @@ attached mock ke mutabiq **maroon topbar + white header + cream hero + numbered 
 
 ## Page structure (home, `/[locale]/page.tsx`)
 
-1. `TopBar` (maroon): LIVE line + date + updated • right: English/हिंदी + Allotment•GMP•Calendar
-2. `Header` (white sticky): "IPO SURE." wordmark + tagline, 7 nav items, red "Live IPO →"
+1. `TopBar` (maroon): LIVE line + date + updated • right: English/हिंदी + Allotment•Performance•Calendar
+2. `Header` (white sticky): "MoneyNaama." wordmark + tagline, 7 nav items, red "Live IPO →"
 3. `HomeClient` (client): cream hero — red badge, 3-line H1 (red spans), subtitle, 4 stat
    cards; right search card (yellow border) jo sections 1–3 filter karta hai; trending chips;
    highlight box; phir sections **1, 2, 3** (Mainboard list / Open / Upcoming tables)
-4. Section **4** `GmpTable` — GMP table + TOP GMP/GMP cards + explainer box
-5. Section **5** `SubscriptionSection` — QIB/NII/RII bars + "Abhi Khula Nahi" card
-6. Section **6** `AllotmentChecker` — select + PAN + timeline chips
-7. Section **7** `IpoCalendar` — legend dots + month grid + note line
-8. Section **8** `PerformanceSection` — listed performance table
-9. Section **9** `NewsCards` — category chips + 3 cards
-10. Section **10** `PodcastSection` — featured player row + 3 episode cards
-11. Section **11** `BasicsFaq` — IPO Basics + FAQ do cards
-12. `Footer` (black, centered): yellow wordmark, links row, disclaimer
-13. `ScrollTopButton` — fixed bottom-right red circle (scroll > 400 → show, click → top)
+4. Section **4** `SubscriptionSection` — QIB/NII/RII bars + "Abhi Khula Nahi" card
+5. Section **5** `AllotmentChecker` — select + PAN + timeline chips
+6. Section **6** `IpoCalendar` — legend dots + month grid + note line
+7. Section **7** `PerformanceSection` — listed performance table
+8. Section **8** `NewsCards` — category chips + 3 cards
+9. Section **9** `PodcastSection` — YouTube / Instagram tabs, embedded videos aur reels
+10. Section **10** `BasicsFaq` — IPO Basics + FAQ do cards
+11. `Footer` (black, centered): yellow wordmark, links row, disclaimer
+12. `ScrollTopButton` — fixed bottom-right red circle (scroll > 400 → show, click → top)
 
 ## Section heading pattern
 
@@ -52,7 +51,7 @@ extrabold) + gray subtitle; right side red link ("View All IPO →" etc.).
 
 - Home sections me **sirf Mainboard IPO** (`category='mainboard'` filter) — "No SME"
 - Hero copy DB `settings` se: `hero_title.*` = "Har Mainboard IPO.", subtitle = positioning line
-- Podcast titles DB me "IPO SURE Ep 12 - ..." hain → UI me `lbl()` se "Ep 12 — ..." normalize
+- Podcast rows DB me `youtube_url` / `instagram_url` rakhti hain — section inhe embed tabs me dikhata hai
 - Basics excerpts `learn.content` se (markdown markers hata ke ~110 chars)
 
 ## IPOSURE se farak (sirf UI)
@@ -61,7 +60,7 @@ extrabold) + gray subtitle; right side red link ("View All IPO →" etc.).
 | --- | --- | --- |
 | Canvas | gray + white cards | cream/yellow cards |
 | Top bar | nahi | maroon TopBar |
-| Sections | blocks bina number | numbered 1–11 |
+| Sections | blocks bina number | numbered 1–10 |
 | Language switch | header pills | TopBar buttons |
 | Footer | dark columns | black centered |
 

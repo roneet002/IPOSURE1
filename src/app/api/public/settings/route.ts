@@ -17,7 +17,6 @@ export async function GET(req: Request) {
     footer_about: pickLocale(s, "footer_about", locale),
     newsletter_title: pickLocale(s, "newsletter_title", locale),
     newsletter_subtitle: pickLocale(s, "newsletter_subtitle", locale),
-    gmp_updated_label: pickLocale(s, "gmp_updated_label", locale),
     disclaimer: pickLocale(s, "disclaimer", locale),
     contact_email: s["contact_email"] ?? "",
     contact_phone: s["contact_phone"] ?? "",

@@ -65,11 +65,11 @@ export default function SettingsAdminPage() {
         </Group>
 
         <Group title="Hero">
-          {pair("hero_eyebrow", "Eyebrow", "IPO • GMP • LISTING — SIMPLIFIED", "IPO • GMP • लिस्टिंग — आसान")}
+          {pair("hero_eyebrow", "Eyebrow", "IPO • LISTING — SIMPLIFIED", "IPO • लिस्टिंग — आसान")}
           {pair("hero_title", "Title", "Har IPO, ek saaf-saaf page.", "हर IPO, एक साफ़-साफ़ पेज।")}
           {pair("hero_subtitle", "Subtitle", "Open IPOs, upcoming issues aur listing gains — calm layout me.", "ओपन IPO, आने वाले इश्यू और लिस्टिंग गेन — शांत लेआउट में।")}
           {pair("hero_cta_primary", "Primary CTA", "Explore Open IPOs", "ओपन IPO देखें")}
-          {pair("hero_cta_secondary", "Secondary CTA", "Today's GMP", "आज का GMP")}
+          {pair("hero_cta_secondary", "Secondary CTA", "Listing Performance", "लिस्टिंग परफॉर्मेंस")}
         </Group>
 
         <Group title="Footer + Newsletter">
@@ -78,8 +78,7 @@ export default function SettingsAdminPage() {
           {pair("newsletter_subtitle", "Newsletter subtitle", "Ek email, har week.", "एक ईमेल, हर हफ़्ते।")}
         </Group>
 
-        <Group title="GMP + Disclaimer">
-          {pair("gmp_updated_label", "GMP updated label", "Updated: Today morning", "अपडेट: आज सुबह")}
+        <Group title="Disclaimer">
           {pair("disclaimer", "Disclaimer", "This is not investment advice.", "यह निवेश सलाह नहीं है।")}
         </Group>
 
@@ -93,8 +92,8 @@ export default function SettingsAdminPage() {
         </Group>
 
         <Group title="SEO">
-          {pair("seo_title", "SEO title", "IPO SURE — Mainboard IPO List, GMP, Allotment & Listing Performance", "IPO SURE — मेनबोर्ड IPO लिस्ट, GMP, अलॉटमेंट और लिस्टिंग")}
-          {pair("seo_description", "SEO description", "Every Mainboard IPO on one clean page — open issues, GMP, allotment status, calendar and listing performance.", "हर मेनबोर्ड IPO एक साफ़ पेज पर — ओपन इश्यू, GMP, अलॉटमेंट, कैलेंडर और लिस्टिंग।")}
+          {pair("seo_title", "SEO title", "MoneyNaama — Mainboard IPO List, Allotment & Listing Performance", "MoneyNaama — मेनबोर्ड IPO लिस्ट, अलॉटमेंट और लिस्टिंग")}
+          {pair("seo_description", "SEO description", "Every Mainboard IPO on one clean page — open issues, allotment status, calendar and listing performance.", "हर मेनबोर्ड IPO एक साफ़ पेज पर — ओपन इश्यू, अलॉटमेंट, कैलेंडर और लिस्टिंग।")}
         </Group>
 
         <h2 className="font-black text-lg text-ink pt-3">Page Sections — section wise content</h2>

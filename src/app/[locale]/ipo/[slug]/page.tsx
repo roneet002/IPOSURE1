@@ -21,11 +21,11 @@ export async function generateMetadata({
   const { locale, slug } = await params;
   const ipoR = await safe(() => getIpoBySlug(slug), null);
   const ipo = ipoR.data;
-  const title = ipo ? `${ipo.name} IPO — Price Band, GMP, Allotment & Listing | IPO SURE` : "IPO Details";
+  const title = ipo ? `${ipo.name} IPO — Price Band, Allotment & Listing | MoneyNaama` : "IPO Details";
   return buildMetadata(
     locale,
     title,
-    ipo?.about ? stripHtml(ipo.about) : "Full details of this IPO — price band, lot size, GMP, subscription, allotment and listing performance.",
+    ipo?.about ? stripHtml(ipo.about) : "Full details of this IPO — price band, lot size, subscription, allotment and listing performance.",
     `/ipo/${slug}`
   );
 }
@@ -37,16 +37,6 @@ function Fact({ label, value }: { label: string; value: string }) {
       <p className="font-black text-[15px] text-ink mt-1.5">{value}</p>
     </div>
   );
-}
-
-function TrendChip({ trend }: { trend: string | null }) {
-  const map: Record<string, [string, string]> = {
-    up: ["▲", "text-gain"],
-    down: ["▼", "text-loss"],
-    stable: ["—", "text-muted"],
-  };
-  const [arrow, cls] = map[trend ?? ""] ?? ["—", "text-muted"];
-  return <span className={`font-black ${cls}`}>{arrow}</span>;
 }
 
 export default async function IpoDetailPage({
@@ -124,25 +114,10 @@ export default async function IpoDetailPage({
 
       <section className="bg-soft py-8 border-b border-line">
         <div className="container-site grid lg:grid-cols-2 gap-4">
-          {/* GMP + subscription */}
+          {/* subscription */}
           <div className="card p-5 sm:p-6">
-            <p className="eyebrow text-brand">{td("gmpToday")}</p>
-            {ipo.gmp !== null ? (
-              <div className="mt-2">
-                <p className="font-black text-3xl text-ink">
-                  {fmtPrice(ipo.gmp)} <TrendChip trend={ipo.trend} />
-                </p>
-                <p className="text-xs text-muted font-semibold mt-1">
-                  {ipo.est_listing_gain_pct !== null
-                    ? `${t("table.estListingGain")}: ${fmtPct(ipo.est_listing_gain_pct)}`
-                    : t("common.noData")}
-                </p>
-              </div>
-            ) : (
-              <p className="text-sm text-muted font-semibold mt-2">{t("common.noData")}</p>
-            )}
-            <p className="font-black text-sm text-ink mt-5">{td("subscription")}</p>
-            <div className="grid grid-cols-4 gap-2 mt-2 text-center">
+            <p className="eyebrow text-brand">{td("subscription")}</p>
+            <div className="grid grid-cols-4 gap-2 mt-3 text-center">
               {(
                 [
                   [td("qib"), ipo.sub_qib],

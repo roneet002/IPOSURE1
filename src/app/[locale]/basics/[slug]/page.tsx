@@ -43,7 +43,7 @@ export default async function BasicsArticlePage({
     "@type": "Article",
     headline: article.title,
     inLanguage: locale === "hi" ? "hi" : "en-IN",
-    publisher: { "@type": "Organization", name: "IPO SURE" },
+    publisher: { "@type": "Organization", name: "MoneyNaama" },
   };
 
   return (

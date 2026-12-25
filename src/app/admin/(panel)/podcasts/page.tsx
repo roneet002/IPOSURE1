@@ -14,7 +14,7 @@ interface Podcast {
   category: string | null;
   host: string | null;
   audio_url: string | null;
-  spotify_url: string | null;
+  instagram_url: string | null;
   youtube_url: string | null;
   featured: number;
   status: number;
@@ -22,7 +22,7 @@ interface Podcast {
 
 const EMPTY = {
   episode_no: "", title: "", description: "", duration_min: "", published_on: new Date().toISOString().slice(0, 10),
-  category: "", host: "", audio_url: "", spotify_url: "", youtube_url: "", featured: false, status: 1,
+  category: "", host: "", audio_url: "", instagram_url: "", youtube_url: "", featured: false, status: 1,
 };
 
 export default function PodcastsAdminPage() {
@@ -47,7 +47,7 @@ export default function PodcastsAdminPage() {
       episode_no: String(p.episode_no), title: p.title, description: p.description ?? "",
       duration_min: p.duration_min?.toString() ?? "", published_on: p.published_on.slice(0, 10),
       category: p.category ?? "", host: p.host ?? "", audio_url: p.audio_url ?? "",
-      spotify_url: p.spotify_url ?? "", youtube_url: p.youtube_url ?? "",
+      instagram_url: p.instagram_url ?? "", youtube_url: p.youtube_url ?? "",
       featured: Boolean(p.featured), status: p.status,
     });
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -100,7 +100,7 @@ export default function PodcastsAdminPage() {
         <Field label="Host"><input className="admin-input" value={form.host} onChange={(e) => set("host", e.target.value)} /></Field>
         <Field label="Description" full2><RichTextEditor value={form.description} onChange={(html) => set("description", html)} placeholder="Describe the episode…" minHeight={120} /></Field>
         <Field label="Audio URL"><input className="admin-input" value={form.audio_url} onChange={(e) => set("audio_url", e.target.value)} placeholder="https://..." /></Field>
-        <Field label="Spotify URL"><input className="admin-input" value={form.spotify_url} onChange={(e) => set("spotify_url", e.target.value)} placeholder="https://..." /></Field>
+        <Field label="Instagram URL"><input className="admin-input" value={form.instagram_url} onChange={(e) => set("instagram_url", e.target.value)} placeholder="https://..." /></Field>
         <Field label="YouTube URL"><input className="admin-input" value={form.youtube_url} onChange={(e) => set("youtube_url", e.target.value)} placeholder="https://..." /></Field>
         <label className="flex items-center gap-2 text-sm font-bold text-ink">
           <input type="checkbox" checked={form.featured} onChange={(e) => set("featured", e.target.checked)} /> Featured

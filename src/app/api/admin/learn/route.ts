@@ -25,7 +25,7 @@ export async function POST(req: NextRequest) {
   }
   const title = String(body.title ?? "").trim();
   if (!title) return fail("Title is required");
-  const type = String(body.type) === "gmp-guide" ? "gmp-guide" : "basics";
+  const type = "basics";
   let slug = slugify(String(body.slug ?? title));
   if (!slug) slug = `article-${Date.now()}`;
   const exists = await queryOne(`SELECT id FROM learn WHERE slug=:s`, { s: slug });

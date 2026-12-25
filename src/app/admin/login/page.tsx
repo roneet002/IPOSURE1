@@ -58,7 +58,7 @@ export default function AdminLoginPage() {
               className="admin-input"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@iposure.com"
+              placeholder="you@moneynaama.com"
               required
               autoComplete="username"
             />
@@ -81,7 +81,7 @@ export default function AdminLoginPage() {
             {loading ? "Logging in..." : "Login →"}
           </button>
           <p className="text-[11px] text-muted text-center">
-            Demo logins: superadmin@iposure.com / admin@iposure.com / editor@iposure.com
+            Demo logins: superadmin@moneynaama.com / admin@moneynaama.com / editor@moneynaama.com
           </p>
         </form>
       </div>

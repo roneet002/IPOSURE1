@@ -26,7 +26,7 @@ export default async function AboutPage({
   const t = await getTranslations();
 
   const settingsR = await safe(getSettings, {} as Record<string, string>);
-  const siteName = pickLocale(settingsR.data, "site_name", locale) || "IPO SURE";
+  const siteName = pickLocale(settingsR.data, "site_name", locale) || "MoneyNaama";
 
   return (
     <main>
@@ -41,7 +41,7 @@ export default async function AboutPage({
         <div className="container-site max-w-3xl space-y-5 text-[15px] leading-relaxed text-ink/90">
           <p>
             {siteName} is a free IPO information platform. Our job is simple — put every mainboard IPO on one
-            clean page: open issues, upcoming IPOs, grey market premium (GMP), subscription numbers,
+            clean page: open issues, upcoming IPOs, subscription numbers,
             allotment dates and listing performance.
           </p>
           <p>
@@ -50,7 +50,7 @@ export default async function AboutPage({
             IPOs actually performed after listing.
           </p>
           <p>
-            GMP is indicative only and changes through the day. Nothing on {siteName} is investment advice —
+            All data shown here is indicative and may change. Nothing on {siteName} is investment advice —
             always read the offer document before investing.
           </p>
           <div className="pt-4">

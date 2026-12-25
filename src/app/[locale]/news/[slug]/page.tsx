@@ -62,7 +62,7 @@ export default async function NewsDetailPage({
     description: news.excerpt ?? "",
     datePublished: news.published_at,
     inLanguage: locale === "hi" ? "hi" : "en-IN",
-    publisher: { "@type": "Organization", name: "IPO SURE" },
+    publisher: { "@type": "Organization", name: "MoneyNaama" },
   };
 
   return (
@@ -75,7 +75,7 @@ export default async function NewsDetailPage({
       <article className="bg-white py-10 sm:py-14 border-b border-line">
         <div className="container-site max-w-3xl">
           <p className="text-[11px] font-bold text-muted mb-6">
-            {t("news.publishedOn")} {fmtDate(news.published_at, locale)} • IPO SURE
+            {t("news.publishedOn")} {fmtDate(news.published_at, locale)} • MoneyNaama
           </p>
           <RichContent html={news.content} className="text-[15px] leading-relaxed text-ink/90" fallback={null} />
           <div className="mt-8">

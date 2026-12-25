@@ -27,7 +27,7 @@ export default async function ContactPage({
 
   const settingsR = await safe(getSettings, {} as Record<string, string>);
   const settings = settingsR.data;
-  const email = settings["contact_email"] || "hello@iposure.com";
+  const email = settings["contact_email"] || "hello@moneynaama.com";
   let socials: Record<string, string> = {};
   try {
     socials = JSON.parse(settings["socials"] ?? "{}");

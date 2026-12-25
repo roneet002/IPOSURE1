@@ -111,10 +111,37 @@ User ne dobara mock bheja; desktop 1920px render ko mock se line-by-line match k
 - Footer #1a1a1a, yellow wordmark 20px, links/disclaimer #a3a3a3
 - Headless Chrome screenshot bands vs reference compare — sab sections match (Verified)
 
+## 2026-12-25/26 — Poppins font + MoneyNaama rebrand + GMP removal + podcast tabs (IPOSURE1)
+
+- Poppins: next/font/google `poppins.variable` chaaron `<html>` roots par; body CSS reference
+  ke mutabiq (#222, 16px/22px, font-optical-sizing auto, box-sizing border-box,
+  html+body scroll-behavior smooth) — globals.css me apply.
+- Rebrand: "IPO SURE" → "MoneyNaama" — Header/Footer wordmark, en.json/hi.json (brand,
+  footer, copyright, page titles), layout/SEO fallbacks, admin panel text, seed settings,
+  admin emails @iposure.com → @moneynaama.com, cookie `iposure_token` → `moneynaama_token`
+  (re-login zaroori). Lowercase `iposure1` (DB name / folder / repo) jaan-boojh kar unchanged.
+- GMP removal: `gmp` DB table DROP + schema.sql se block hataya; IPO_SELECT/mapIpo se gmp
+  fields + TrendChip; `/api/public/gmp` + `/api/admin/gmp` + `/en/gmp` + `/en/gmp-guide`
+  pages; GmpTable component + hero GMP keys; stat "Highest GMP" → "Largest Issue" (sabse
+  bada active issue); home sections 1–11 → 1–10 renumber (Subscription=4 ... BasicsFaq=10);
+  learn.type ENUM('basics','gmp-guide') → ENUM('basics'); TopBar/Header/Footer GMP links →
+  Performance; messages (en+hi) se saare gmp keys; DOCS updated.
+- Podcast tabs: `podcasts.spotify_url` → `instagram_url` (DB rename + schema + admin form +
+  APIs); PodcastSection rewrite — YouTube tab (7 user-provided videos `youtube.com/embed/...`
+  iframes) + Instagram tab (3 reels `instagram.com/reel/.../embed/captioned/`); getPodcasts
+  rows ko youtube[]/instagram[] me split karta hai; featured-player UI hata diya.
+- Fresh dummy data: seed.mjs MoneyNaama brand + fictional 16 IPOs/run-day-relative dates
+  (`dstr(off)`), 4 GMP-free news, 7 YouTube + 3 Instagram podcast rows, faqs/glossary/learn.
+- Verified: en/hi 332 keys identical; `tsc --noEmit` clean; lint ke 3 errors pre-existing
+  (set-state-in-effect, localStorage pattern); migration+seed iposure1@3307 OK; routes 200
+  (/en, /hi, /en/podcast, /en/open-ipos, /en/performance, /admin/login etc.), /en/gmp +
+  /en/gmp-guide 404; rendered HTML me 0 GMP/"IPO SURE", MoneyNaama present, 7 YouTube embeds
+  SSR + 3 Instagram reels tab-click par (browser snapshot); admin login
+  superadmin@moneynaama.com → set-cookie `moneynaama_token` 200.
+
 ## Known deviations / notes
 
-- IPOSURE1 home GMP section me explainer box right column me hai (mock ke mutabiq), row order
-  mock se match karti hai
 - Dev me dono projects ka `JWT_SECRET` same hai → localhost cookie shared; production me alag karein
 - Allotment check deterministic demo hash hai (real registrar integration nahi)
+- Instagram reel embeds tab-click par client-side render hote hain (SSR HTML me sirf YouTube tab)
 - MongoDB service aur port 3306 MariaDB service ko kabhi touch nahi kiya

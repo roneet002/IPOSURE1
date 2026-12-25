@@ -33,7 +33,7 @@ export default async function PageHero({
     <section className="bg-cream border-b border-cline">
       <div className="container-site py-8 sm:py-10">
         <nav className="text-[11px] font-bold text-goldink mb-3" aria-label="Breadcrumb">
-          <Link href="/" className="hover:text-brand">IPO SURE</Link>
+          <Link href="/" className="hover:text-brand">MoneyNaama</Link>
           <span className="mx-1.5">/</span>
           <span className="text-ink">{finalTitle}</span>
         </nav>

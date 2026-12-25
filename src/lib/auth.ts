@@ -11,9 +11,9 @@ export interface SessionUser {
 }
 
 const SECRET = new TextEncoder().encode(
-  process.env.JWT_SECRET || "iposure-dev-secret-change-me"
+  process.env.JWT_SECRET || "moneynaama-dev-secret-change-me"
 );
-const COOKIE_NAME = "iposure_token";
+const COOKIE_NAME = "moneynaama_token";
 const MAX_AGE = 60 * 60 * 24 * 7; // 7 days
 
 export async function signSession(user: SessionUser): Promise<string> {

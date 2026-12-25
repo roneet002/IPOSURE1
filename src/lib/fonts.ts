@@ -1,15 +1,9 @@
-import { Archivo, Fraunces } from "next/font/google";
+import { Poppins } from "next/font/google";
 
-export const archivo = Archivo({
+export const poppins = Poppins({
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800", "900"],
-  variable: "--font-archivo",
-  display: "swap",
-});
-
-export const fraunces = Fraunces({
-  subsets: ["latin"],
-  weight: ["600", "700", "900"],
-  variable: "--font-fraunces",
+  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
+  style: ["normal", "italic"],
+  variable: "--font-poppins",
   display: "swap",
 });

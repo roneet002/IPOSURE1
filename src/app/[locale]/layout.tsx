@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
-import { archivo, fraunces } from "@/lib/fonts";
+import { poppins } from "@/lib/fonts";
 import { isDbUp } from "@/lib/safe";
 import { getSettings, pickLocale } from "@/lib/queries";
 import Header from "@/components/Header";
@@ -31,12 +31,12 @@ export async function generateMetadata({
     /* DB down — use defaults */
   }
   const base = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3001";
-  const title = pickLocale(settings, "seo_title", locale) || "IPO SURE — Mainboard IPO List, GMP, Allotment & Listing Performance";
+  const title = pickLocale(settings, "seo_title", locale) || "MoneyNaama — Mainboard IPO List, Subscription, Allotment & Listing Performance";
   const description =
     pickLocale(settings, "seo_description", locale) ||
-    "IPO SURE brings every Mainboard IPO on one clean page — open issues, upcoming IPOs, GMP, allotment status, calendar and listing performance.";
+    "MoneyNaama brings every Mainboard IPO on one clean page — open issues, upcoming IPOs, subscription status, allotment, calendar and listing performance.";
   return {
-    title: { default: title, template: `%s | IPO SURE` },
+    title: { default: title, template: `%s | MoneyNaama` },
     description,
     metadataBase: new URL(base),
     alternates: {
@@ -45,7 +45,7 @@ export async function generateMetadata({
     },
     openGraph: {
       type: "website",
-      siteName: "IPO SURE",
+      siteName: "MoneyNaama",
       title,
       description,
       url: `/${locale}`,
@@ -76,7 +76,7 @@ export default async function LocaleLayout({
     dbUp = false;
   }
 
-  const siteName = pickLocale(settings, "site_name", locale) || "IPO SURE";
+  const siteName = pickLocale(settings, "site_name", locale) || "MoneyNaama";
   const orgJsonLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -86,7 +86,7 @@ export default async function LocaleLayout({
   };
 
   return (
-    <html lang={locale} className={`${archivo.variable} ${fraunces.variable}`}>
+    <html lang={locale} className={poppins.variable}>
       <body>
         <NextIntlClientProvider>
           <SettingsProvider value={settings}>

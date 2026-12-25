@@ -18,7 +18,7 @@ export async function PUT(req: NextRequest, ctx: { params: Promise<{ id: string 
   if (!title) return fail("Title is required");
   await query(
     `UPDATE podcasts SET episode_no=:no, title=:title, description=:desc, duration_min=:dur,
-       published_on=:date, category=:cat, host=:host, audio_url=:audio, spotify_url=:spotify,
+       published_on=:date, category=:cat, host=:host, audio_url=:audio, instagram_url=:instagram,
        youtube_url=:youtube, featured=:featured, status=:status WHERE id=:id`,
     {
       id: Number(id),
@@ -30,7 +30,7 @@ export async function PUT(req: NextRequest, ctx: { params: Promise<{ id: string 
       cat: String(body.category ?? "").trim() || null,
       host: String(body.host ?? "").trim() || null,
       audio: String(body.audio_url ?? "").trim() || null,
-      spotify: String(body.spotify_url ?? "").trim() || null,
+      instagram: String(body.instagram_url ?? "").trim() || null,
       youtube: String(body.youtube_url ?? "").trim() || null,
       featured: body.featured ? 1 : 0,
       status: body.status === 0 ? 0 : 1,

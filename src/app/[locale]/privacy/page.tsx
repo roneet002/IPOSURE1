@@ -25,7 +25,7 @@ export default async function PrivacyPage({
   const t = await getTranslations();
 
   const settingsR = await safe(getSettings, {} as Record<string, string>);
-  const email = settingsR.data["contact_email"] || "hello@iposure.com";
+  const email = settingsR.data["contact_email"] || "hello@moneynaama.com";
 
   return (
     <main>
@@ -41,7 +41,7 @@ export default async function PrivacyPage({
           <div>
             <p className="font-black text-ink mb-1">What we collect</p>
             <p>
-              IPO SURE is a read-first website. We do not ask you to create an account to browse IPO data.
+              MoneyNaama is a read-first website. We do not ask you to create an account to browse IPO data.
               The only personal data we collect is what you choose to give us — for example your email
               address when you subscribe to our newsletter, or the PAN you type in the allotment checker
               (which is used only to show a demo result and is never stored).

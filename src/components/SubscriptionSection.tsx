@@ -17,10 +17,10 @@ export default function SubscriptionSection({ ipos }: { ipos: Ipo[] }) {
   return (
     <section>
       <SectionHeading
-        num="5"
-        secKey="sec.home.s5"
-        title={t("s5t")}
-        subtitle={t("s5s")}
+        num="4"
+        secKey="sec.home.s4"
+        title={t("s4t")}
+        subtitle={t("s4s")}
         right={
           <Link href="/open-ipos" className="text-[12px] font-extrabold text-brand hover:underline">
             {t("liveSub")} →

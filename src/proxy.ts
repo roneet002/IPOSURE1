@@ -9,7 +9,7 @@ export default function proxy(req: NextRequest) {
 
   // Admin area: protect every page except login.
   if (pathname.startsWith("/admin") && pathname !== "/admin/login") {
-    const token = req.cookies.get("iposure_token")?.value;
+    const token = req.cookies.get("moneynaama_token")?.value;
     if (!token) {
       const url = req.nextUrl.clone();
       url.pathname = "/admin/login";

@@ -8,7 +8,6 @@ export const dynamic = "force-dynamic";
 // mysql2 returns DECIMAL columns as strings; admin UI calls .toFixed() on them.
 const NUMERIC_COLS = [
   "price_min", "price_max", "issue_size_cr", "lot_size",
-  "gmp", "est_listing_gain_pct",
   "sub_total", "sub_qib", "sub_nii", "sub_rii",
   "perf_issue_price", "perf_listing_price", "perf_listing_gain_pct",
   "perf_current_price", "perf_gain_from_issue_pct",
@@ -27,13 +26,12 @@ export async function GET() {
   const auth = await requireAuth({});
   if (auth.error) return fail(auth.error, auth.status);
   const rows = await query(
-    `SELECT i.*, g.gmp, g.est_listing_gain_pct, g.trend,
+    `SELECT i.*,
             s.total AS sub_total, s.qib AS sub_qib, s.nii AS sub_nii, s.rii AS sub_rii,
             p.issue_price AS perf_issue_price, p.listing_price AS perf_listing_price,
             p.listing_gain_pct AS perf_listing_gain_pct, p.current_price AS perf_current_price,
             p.gain_from_issue_pct AS perf_gain_from_issue_pct
      FROM ipos i
-     LEFT JOIN gmp g ON g.ipo_id=i.id
      LEFT JOIN subscriptions s ON s.ipo_id=i.id
      LEFT JOIN performances p ON p.ipo_id=i.id
      ORDER BY i.created_at DESC, i.id DESC`

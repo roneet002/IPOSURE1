@@ -36,7 +36,7 @@ export default async function TermsPage({
           <div>
             <p className="font-black text-ink mb-1">Information only — not advice</p>
             <p>
-              Everything on IPO SURE — price bands, GMP, subscription numbers, calendar dates and listing
+              Everything on MoneyNaama — price bands, subscription numbers, calendar dates and listing
               performance — is provided for information only. It is not an offer, recommendation or
               investment advice. Please read the company&apos;s offer document before applying to any IPO.
             </p>
@@ -44,16 +44,9 @@ export default async function TermsPage({
           <div>
             <p className="font-black text-ink mb-1">Accuracy</p>
             <p>
-              We work hard to keep data accurate, but markets and numbers change fast. IPO SURE does not
+              We work hard to keep data accurate, but markets and numbers change fast. MoneyNaama does not
               guarantee that every figure is correct or current. Always verify with the exchange, registrar
               or broker before acting.
-            </p>
-          </div>
-          <div>
-            <p className="font-black text-ink mb-1">GMP disclaimer</p>
-            <p>
-              Grey market premium is indicative, unofficial and changes through the day. GMP shown here
-              should never be the only reason to invest.
             </p>
           </div>
           <div>
@@ -66,7 +59,7 @@ export default async function TermsPage({
           <div>
             <p className="font-black text-ink mb-1">Liability</p>
             <p>
-              To the maximum extent permitted by law, IPO SURE is not liable for any loss arising from use
+              To the maximum extent permitted by law, MoneyNaama is not liable for any loss arising from use
               of this website or reliance on its content. Investment decisions are yours.
             </p>
           </div>

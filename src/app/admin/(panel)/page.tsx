@@ -33,7 +33,7 @@ export default function AdminDashboardPage() {
   return (
     <div>
       <h1 className="font-black text-xl text-ink">Dashboard</h1>
-      <p className="text-sm text-muted mt-1">IPO SURE admin — sab sections yahan se manage hote hain.</p>
+      <p className="text-sm text-muted mt-1">MoneyNaama admin — sab sections yahan se manage hote hain.</p>
       {error && <p className="text-sm font-bold text-loss mt-3">{error}</p>}
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 mt-6">
         {cards.map((c) => (
@@ -47,7 +47,6 @@ export default function AdminDashboardPage() {
         <p className="font-black text-sm text-ink">Quick links</p>
         <div className="flex flex-wrap gap-2 mt-3">
           <Link href="/admin/ipos" className="admin-btn">+ Add IPO</Link>
-          <Link href="/admin/gmp" className="admin-btn-ghost">Update GMP</Link>
           <Link href="/admin/news" className="admin-btn-ghost">Add News</Link>
           <Link href="/admin/faqs" className="admin-btn-ghost">Add FAQ</Link>
           <Link href="/admin/glossary" className="admin-btn-ghost">Add Glossary term</Link>

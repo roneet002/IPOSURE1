@@ -37,7 +37,7 @@ npm install
 # schema apply + default users (portable MariaDB 3307 chalni chahiye)
 node scripts/setup.mjs
 
-# demo content (ipos, gmp, subscriptions, performances, news, podcasts, faqs, learn, events, timelines, settings)
+# demo content (ipos, subscriptions, performances, news, podcasts, faqs, learn, events, timelines, settings)
 node scripts/seed.mjs
 ```
 

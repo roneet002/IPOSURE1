@@ -40,8 +40,8 @@ export default function IpoCalendar({
 }) {
   const t = useTranslations();
   const to = useTranslations("one");
-  const s7t = useSectionText("sec.home.s7.title", to("s7t"));
-  const s7s = useSectionText("sec.home.s7.sub", to("s7s"));
+  const s6t = useSectionText("sec.home.s6.title", to("s6t"));
+  const s6s = useSectionText("sec.home.s6.sub", to("s6s"));
   const locale = useLocale();
   const [year, setYear] = useState(initialYear);
   const [month, setMonth] = useState(initialMonth);
@@ -118,9 +118,9 @@ export default function IpoCalendar({
   return (
     <section>
       <SectionHeading
-        num="7"
-        title={`${s7t} — ${monthLabel}`}
-        subtitle={s7s}
+        num="6"
+        title={`${s6t} — ${monthLabel}`}
+        subtitle={s6s}
         right={
           <Link href="/calendar" className="text-[12px] font-extrabold text-brand hover:underline">
             {to("fullCal")} →
@@ -240,12 +240,6 @@ export default function IpoCalendar({
                       <dt className="font-extrabold uppercase tracking-wide text-goldink">{t("calendar.issueSize")}</dt>
                       <dd className="font-bold text-ink">{ipo.issue_size_cr != null ? `₹${ipo.issue_size_cr} Cr` : "—"}</dd>
                     </div>
-                    {ipo.gmp != null && (
-                      <div className="min-w-0">
-                        <dt className="font-extrabold uppercase tracking-wide text-goldink">{t("calendar.gmp")}</dt>
-                        <dd className="font-bold text-ink">{fmtPrice(ipo.gmp)}</dd>
-                      </div>
-                    )}
                   </dl>
                   <Link href={`/ipo/${ipo.ipo_slug}`} className="btn-red mt-2.5 !px-3.5 !py-1.5 !text-[10px]">
                     {t("calendar.details")} →

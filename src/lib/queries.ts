@@ -3,13 +3,11 @@ import type { Ipo, NewsItem, Podcast, Faq, GlossaryTerm, LearnArticle, CalendarE
 
 const IPO_SELECT = `
   SELECT i.*,
-         g.gmp, g.est_listing_gain_pct, g.trend,
          s.total AS sub_total, s.qib AS sub_qib, s.nii AS sub_nii, s.rii AS sub_rii,
          p.issue_price AS perf_issue_price, p.listing_price AS perf_listing_price,
          p.listing_gain_pct AS perf_listing_gain_pct, p.current_price AS perf_current_price,
          p.gain_from_issue_pct AS perf_gain_from_issue_pct
   FROM ipos i
-  LEFT JOIN gmp g ON g.ipo_id = i.id
   LEFT JOIN subscriptions s ON s.ipo_id = i.id
   LEFT JOIN performances p ON p.ipo_id = i.id
 `;
@@ -58,19 +56,10 @@ export function deriveStatus(r: Record<string, unknown>): Ipo["status"] {
   return r.status as Ipo["status"];
 }
 
-function pct(num: number | null, den: number | null): number | null {
-  if (num === null || den === null || den === 0) return null;
-  return (num / den) * 100;
-}
-
 export function mapIpo(r: Record<string, unknown>): Ipo {
-  const gmp = toNum(r.gmp);
-  const priceMax = toNum(r.price_max);
   const issuePrice = toNum(r.perf_issue_price);
   const listingPrice = toNum(r.perf_listing_price);
   const currentPrice = toNum(r.perf_current_price);
-  // Est. Gain % = GMP / Upper Price Band * 100 (spec 4) — code me compute, DB fallback.
-  const estGain = pct(gmp, priceMax) ?? toNum(r.est_listing_gain_pct);
   // Listing Gain % = (Listing - Issue) / Issue * 100 (spec 8).
   const listingGain =
     issuePrice !== null && listingPrice !== null
@@ -94,7 +83,7 @@ export function mapIpo(r: Record<string, unknown>): Ipo {
     registrar_url: (r.registrar_url as string) ?? null,
     tag: (r.tag as string) ?? null,
     price_min: toNum(r.price_min),
-    price_max: priceMax,
+    price_max: toNum(r.price_max),
     lot_size: toNum(r.lot_size),
     issue_size_cr: toNum(r.issue_size_cr),
     open_date: (r.open_date as string) ?? null,
@@ -104,9 +93,6 @@ export function mapIpo(r: Record<string, unknown>): Ipo {
     status: deriveStatus(r),
     drhp_filed: Number(r.drhp_filed ?? 0),
     watchlist: Number(r.watchlist ?? 0),
-    gmp,
-    est_listing_gain_pct: estGain,
-    trend: (r.trend as Ipo["trend"]) ?? null,
     sub_total: toNum(r.sub_total),
     sub_qib: toNum(r.sub_qib),
     sub_nii: toNum(r.sub_nii),
@@ -176,12 +162,12 @@ export async function getHomeStats(): Promise<{
   openCount: number;
   topSubscription: { value: number | null; ipo: string | null };
   bestListingGain: { value: number | null; ipo: string | null };
-  highestGmp: { value: number | null; ipo: string | null };
+  largestIssue: { value: number | null; ipo: string | null };
 }> {
   const open = await getOpenIpos();
-  const gmpRows = await query(
-    `SELECT i.name, g.gmp, g.est_listing_gain_pct FROM gmp g JOIN ipos i ON i.id=g.ipo_id
-     WHERE ${W_ACTIVE} ORDER BY g.gmp DESC LIMIT 1`
+  const largestRows = await query(
+    `SELECT i.name, i.issue_size_cr FROM ipos i
+     WHERE ${W_ACTIVE} AND i.issue_size_cr IS NOT NULL ORDER BY i.issue_size_cr DESC LIMIT 1`
   );
   // Best Listing Gain % = (Listing - Issue)/Issue*100 (spec 8) — code me compute.
   const bestRows = await query(
@@ -203,24 +189,10 @@ export async function getHomeStats(): Promise<{
     openCount: open.length,
     topSubscription: topSub ? { value: topSub.sub_total, ipo: topSub.name } : { value: null, ipo: null },
     bestListingGain: bestListing,
-    highestGmp: gmpRows[0]
-      ? { value: toNum(gmpRows[0].gmp), ipo: String(gmpRows[0].name) }
+    largestIssue: largestRows[0]
+      ? { value: toNum(largestRows[0].issue_size_cr), ipo: String(largestRows[0].name) }
       : { value: null, ipo: null },
   };
-}
-
-export async function getTopGmp(): Promise<Ipo | null> {
-  const rows = await query(
-    `${IPO_SELECT} WHERE ${W_OPEN} AND g.ipo_id IS NOT NULL ORDER BY g.gmp DESC LIMIT 1`
-  );
-  return rows[0] ? mapIpo(rows[0]) : null;
-}
-
-export async function getGmpTable(): Promise<Ipo[]> {
-  const rows = await query(
-    `${IPO_SELECT} WHERE g.ipo_id IS NOT NULL AND ${W_ACTIVE} ORDER BY g.gmp DESC`
-  );
-  return rows.map(mapIpo);
 }
 
 export async function getIpoBySlug(slug: string): Promise<Ipo | null> {
@@ -249,16 +221,16 @@ export async function getNewsBySlug(slug: string): Promise<(NewsItem & { content
   )) as (NewsItem & { content: string | null }) | null;
 }
 
-export async function getPodcasts(): Promise<{ featured: Podcast | null; episodes: Podcast[] }> {
+export async function getPodcasts(): Promise<{ youtube: Podcast[]; instagram: Podcast[] }> {
   const rows = await query(
     `SELECT id, episode_no, title, description, duration_min, published_on, category, host, audio_url,
-            spotify_url, youtube_url, featured, status
+            instagram_url, youtube_url, featured, status
      FROM podcasts WHERE status=1 ORDER BY published_on DESC, episode_no DESC`
   );
   const list = rows as unknown as Podcast[];
   return {
-    featured: list.find((p) => p.featured === 1) ?? list[0] ?? null,
-    episodes: list.filter((p) => p !== (list.find((x) => x.featured === 1) ?? list[0])),
+    youtube: list.filter((p) => p.youtube_url),
+    instagram: list.filter((p) => p.instagram_url),
   };
 }
 
@@ -282,7 +254,7 @@ export async function getGlossary(q?: string): Promise<GlossaryTerm[]> {
   return rows as unknown as GlossaryTerm[];
 }
 
-export async function getLearnArticles(type?: "basics" | "gmp-guide"): Promise<LearnArticle[]> {
+export async function getLearnArticles(type?: "basics"): Promise<LearnArticle[]> {
   const rows = type
     ? await query(
         `SELECT id, type, title, slug, content, sort_order, status FROM learn
@@ -311,10 +283,9 @@ export async function getCalendarMonth(year: number, month: number): Promise<{
   const rows = await query(
     `SELECT e.id, e.ipo_id, i.name AS ipo_name, i.slug AS ipo_slug, e.event_date, e.event_type,
             i.status, i.industry, i.category, i.price_min, i.price_max, i.lot_size, i.issue_size_cr,
-            i.open_date, i.close_date, i.allotment_date, i.listing_date, g.gmp
+            i.open_date, i.close_date, i.allotment_date, i.listing_date
      FROM events e
      JOIN ipos i ON i.id=e.ipo_id
-     LEFT JOIN gmp g ON g.ipo_id=i.id
      WHERE e.event_date BETWEEN :start AND :end
      ORDER BY e.event_date, FIELD(e.event_type,'open','close','allotment','listing')`,
     { start, end }

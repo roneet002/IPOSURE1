@@ -18,7 +18,7 @@ export function buildMetadata(
     },
     openGraph: {
       type: "website",
-      siteName: "IPO SURE",
+      siteName: "MoneyNaama",
       title,
       description,
       url: `/${locale}${path}`,

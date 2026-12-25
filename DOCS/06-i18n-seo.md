@@ -15,7 +15,7 @@
 
 ## SEO
 
-- `src/app/[locale]/layout.tsx` → `generateMetadata`: title template `%s | IPO SURE`,
+- `src/app/[locale]/layout.tsx` → `generateMetadata`: title template `%s | MoneyNaama`,
   description, `metadataBase`, canonical `/{locale}`, `alternates.languages`, OpenGraph,
   Twitter card, robots index/follow
 - Page-level metadata har page par (IPO detail pages par DB ke `seo_title`/`seo_description`)

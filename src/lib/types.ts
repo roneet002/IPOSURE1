@@ -26,9 +26,6 @@ export interface Ipo {
   status: IpoStatus;
   drhp_filed: number;
   watchlist: number;
-  gmp: number | null;
-  est_listing_gain_pct: number | null;
-  trend: "up" | "down" | "stable" | null;
   sub_total: number | null;
   sub_qib: number | null;
   sub_nii: number | null;
@@ -62,7 +59,7 @@ export interface Podcast {
   category: string | null;
   host: string | null;
   audio_url: string | null;
-  spotify_url: string | null;
+  instagram_url: string | null;
   youtube_url: string | null;
   featured: number;
   status: number;
@@ -87,7 +84,7 @@ export interface GlossaryTerm {
 
 export interface LearnArticle {
   id: number;
-  type: "basics" | "gmp-guide";
+  type: "basics";
   title: string;
   slug: string;
   content: string | null;
@@ -114,7 +111,6 @@ export interface CalendarEvent {
   close_date?: string | null;
   allotment_date?: string | null;
   listing_date?: string | null;
-  gmp?: number | null;
 }
 
 export interface TimelineStep {

@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  /* IPO SURE design tokens (from the reference homepage) */
+  /* MoneyNaama design tokens (from the reference homepage) */
   --color-brand: #dc2626;
   --color-brand-dark: #b91c1c;
   --color-cta: #facc15;
@@ -30,8 +30,8 @@
   --color-thead: #fffbeb;
   --color-goldink: #8a6d3b;
 
-  --font-sans: var(--font-archivo), system-ui, sans-serif;
-  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
 
   --shadow-card: 0 1px 3px rgba(17, 17, 17, 0.06), 0 4px 14px rgba(17, 17, 17, 0.05);
 }
@@ -42,9 +42,16 @@ html {
 
 body {
   background: var(--color-canvas);
-  color: #141414;
-  -webkit-font-smoothing: antialiased;
+  color: #222;
   font-family: var(--font-sans);
+  font-optical-sizing: auto;
+  font-weight: normal;
+  font-style: normal;
+  font-size: 16px;
+  line-height: 22px;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
 }
 
 /* reusable text patterns from the reference design */

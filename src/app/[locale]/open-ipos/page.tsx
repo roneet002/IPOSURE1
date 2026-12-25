@@ -28,7 +28,7 @@ export default async function OpenIposPage({
 
   const [iposR, statsR] = await Promise.all([
     safe(getOpenIpos, []),
-    safe(getHomeStats, { openCount: 0, topSubscription: { value: null, ipo: null }, bestListingGain: { value: null, ipo: null }, highestGmp: { value: null, ipo: null } }),
+    safe(getHomeStats, { openCount: 0, topSubscription: { value: null, ipo: null }, bestListingGain: { value: null, ipo: null }, largestIssue: { value: null, ipo: null } }),
   ]);
 
   const ipos = iposR.data;
@@ -58,14 +58,14 @@ export default async function OpenIposPage({
             </div>
             <div>
               <p className="font-black text-2xl text-ink">
-                {stats.highestGmp.value !== null ? `₹${Math.round(stats.highestGmp.value)}` : "—"}
+                {stats.largestIssue.value !== null ? `₹${Math.round(stats.largestIssue.value)} Cr` : "—"}
               </p>
-              <p className="text-[11px] font-bold text-muted uppercase tracking-wide">{t("hero.highestGmp")}</p>
+              <p className="text-[11px] font-bold text-muted uppercase tracking-wide">{t("hero.largestIssue")}</p>
             </div>
           </div>
           <OpenIposTable ipos={ipos} />
           <div className="mt-6 text-center">
-            <Link href="/gmp" className="btn-ghost">{t("common.viewGmp")} →</Link>
+            <Link href="/upcoming-ipos" className="btn-ghost">{t("common.viewUpcoming")} →</Link>
           </div>
         </div>
       </section>

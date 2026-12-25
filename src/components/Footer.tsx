@@ -20,7 +20,7 @@ export default function Footer({
     { href: "/terms", label: t("terms") },
     { href: "/contact", label: t("contact") },
     { href: "/open-ipos", label: t("ipoList") },
-    { href: "/gmp", label: "GMP" },
+    { href: "/performance", label: t("performance") },
     { href: "/allotment", label: t("allotment") },
     { href: "/calendar", label: t("calendar") },
   ];
@@ -29,7 +29,7 @@ export default function Footer({
     <footer className="bg-[#1a1a1a] py-10 text-center">
       <div className="container-site">
         <p className="text-[20px] font-extrabold tracking-tight text-cta">
-          IPO SURE<span className="text-cta">.</span>
+          MoneyNaama<span className="text-cta">.</span>
         </p>
         <p className="mt-3 flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 text-[13px] font-semibold text-[#a3a3a3]">
           {links.map((l, i) => (

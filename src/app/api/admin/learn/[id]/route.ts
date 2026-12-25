@@ -20,7 +20,7 @@ export async function PUT(req: NextRequest, ctx: { params: Promise<{ id: string 
     `UPDATE learn SET type=:t, title=:ti, content=:c, sort_order=:o, status=:st WHERE id=:id`,
     {
       id: Number(id),
-      t: String(body.type) === "gmp-guide" ? "gmp-guide" : "basics",
+      t: "basics",
       ti: title,
       c: String(body.content ?? "").trim() || null,
       o: Number(body.sort_order ?? 0),

@@ -45,8 +45,8 @@ export default function TopBar() {
             {t("nav.allotment")}
           </Link>
           <span aria-hidden>•</span>
-          <Link href="/gmp" className="hover:underline">
-            GMP
+          <Link href="/performance" className="hover:underline">
+            {t("nav.performance")}
           </Link>
           <span aria-hidden>•</span>
           <Link href="/calendar" className="hover:underline">

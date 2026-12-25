@@ -1,10 +1,12 @@
 import Link from "next/link";
+import { poppins } from "@/lib/fonts";
+import "./globals.css";
 
 export default function GlobalNotFound() {
   return (
-    <html lang="en">
+    <html lang="en" className={poppins.variable}>
       <body>
-        <main style={{ fontFamily: "system-ui, sans-serif", padding: "4rem 1.5rem", textAlign: "center" }}>
+        <main style={{ fontFamily: "var(--font-poppins), system-ui, sans-serif", padding: "4rem 1.5rem", textAlign: "center" }}>
           <p style={{ color: "#D32F2F", fontWeight: 800, letterSpacing: "0.1em", fontSize: "12px" }}>
             404
           </p>
@@ -26,7 +28,7 @@ export default function GlobalNotFound() {
               textDecoration: "none",
             }}
           >
-            Go to IPO SURE →
+            Go to MoneyNaama →
           </Link>
         </main>
       </body>

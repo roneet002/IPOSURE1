@@ -1,5 +1,5 @@
 -- ============================================================
--- IPO SURE — MariaDB schema (v1)
+-- MoneyNaama — MariaDB schema (v1)
 -- Charset: utf8mb4. Engine: InnoDB.
 -- Run:  mariadb -u root -p < db/schema.sql
 -- ============================================================
@@ -61,21 +61,6 @@ CREATE TABLE IF NOT EXISTS ipos (
   KEY idx_ipos_status (status),
   KEY idx_ipos_open_date (open_date),
   KEY idx_ipos_listing_date (listing_date)
-) ENGINE=InnoDB;
-
--- ------------------------------------------------------------
--- GMP (grey market premium) — one row per active IPO
--- ------------------------------------------------------------
-CREATE TABLE IF NOT EXISTS gmp (
-  id                   INT UNSIGNED NOT NULL AUTO_INCREMENT,
-  ipo_id               INT UNSIGNED NOT NULL,
-  gmp                  DECIMAL(10,2) NOT NULL DEFAULT 0,
-  est_listing_gain_pct DECIMAL(6,2)  NOT NULL DEFAULT 0,
-  trend                ENUM('up','down','stable') NOT NULL DEFAULT 'stable',
-  updated_at           TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  PRIMARY KEY (id),
-  UNIQUE KEY uq_gmp_ipo (ipo_id),
-  CONSTRAINT fk_gmp_ipo FOREIGN KEY (ipo_id) REFERENCES ipos(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
 -- ------------------------------------------------------------
@@ -145,7 +130,7 @@ CREATE TABLE IF NOT EXISTS podcasts (
   category     VARCHAR(50) NULL,
   host         VARCHAR(100) NULL,
   audio_url    VARCHAR(500) NULL,
-  spotify_url  VARCHAR(500) NULL,
+  instagram_url VARCHAR(500) NULL,
   youtube_url  VARCHAR(500) NULL,
   featured     TINYINT(1) NOT NULL DEFAULT 0,
   status       TINYINT(1) NOT NULL DEFAULT 1,
@@ -186,11 +171,11 @@ CREATE TABLE IF NOT EXISTS glossary (
 ) ENGINE=InnoDB;
 
 -- ------------------------------------------------------------
--- Learn articles (IPO Basics / GMP Guide)
+-- Learn articles (IPO Basics)
 -- ------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS learn (
   id         INT UNSIGNED NOT NULL AUTO_INCREMENT,
-  type       ENUM('basics','gmp-guide') NOT NULL DEFAULT 'basics',
+  type       ENUM('basics') NOT NULL DEFAULT 'basics',
   title      VARCHAR(300) NOT NULL,
   slug       VARCHAR(320) NOT NULL,
   content    MEDIUMTEXT NULL,

@@ -30,6 +30,6 @@ export async function POST(req: NextRequest) {
   const token = await signSession(user);
 
   const res = ok({ user });
-  res.cookies.set("iposure_token", token, authCookieOptions());
+  res.cookies.set("moneynaama_token", token, authCookieOptions());
   return res;
 }
