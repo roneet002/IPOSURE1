@@ -139,6 +139,59 @@ User ne dobara mock bheja; desktop 1920px render ko mock se line-by-line match k
   SSR + 3 Instagram reels tab-click par (browser snapshot); admin login
   superadmin@moneynaama.com → set-cookie `moneynaama_token` 200.
 
+## 2026-12-26 — AajKaMarket tools section + footer ported (IPOSURE1)
+
+User brief: aajkamarket.com ka poora Tools section as-is replicate + same footer (guidelines/
+legal sab kuch). AajKaMarket user ka apna project hai (source `D:\WORK\AajKaMarket1\frontend`),
+isliye scraping nahi — local source se verbatim port kiya.
+
+- **Tools lib layer** (AajKaMarket se `cp` verbatim): `src/lib/calc.ts` (602-line pure math),
+  `safe-url.ts`, `rich-text.ts`, `dates.ts`, `use-url-param.ts`, `tools.ts` (registry — 15
+  entries: 14 calculators + gold-silver-petrol-rates own-href; `ToolFaq` type use kiya),
+  `src/lib/i18n/config.ts` + `dictionaries.ts` (1257 lines)
+- **NEW `src/lib/api.ts`** — static data shim: AajKaMarket ke admin-backed functions ke same
+  signatures (`getSiteContent`, `getTools`, `getToolBySlug`, `getCalcSettings`, `getMarketRates`,
+  `getRateBenchmarks`, `getCurrencyRates`, `contentLinks/contentHref/contentLines`,
+  `BROKER_TARIFFS`, `formatDate/istYear` re-export) taaki 16 copied components bina edit ke
+  chalein. Data dated snapshots se (har card apna `asOf` print karta hai) — admin-editable nahi.
+- **NEW `src/lib/utils.ts`** — `renderMarkdown` + `inline()` (AajKaMarket utils se verbatim)
+- **Components verbatim copied**: `I18nProvider.tsx`, `Markdown.tsx`, `FooterDisclaimer.tsx`,
+  `components/tools/*.tsx` (16: calcUi + Sip/Swp/Xirr/Loan/Emi/Fd/Rd/Ppf/Ssy/Epf/IncomeTax/
+  Gst/Brokerage/CurrencyConverter/RateBenchmarks/RateCards)
+- **NEW pages**: `[locale]/tools/page.tsx` (index — category chips + cards + sources),
+  `[locale]/tools/[slug]/page.tsx` (generateStaticParams = 14 slugs × 2 locales; notFound +
+  gold-href redirect; switch-based calculator body; 3 JSON-LD; how-to + FAQ + related nav),
+  `[locale]/gold-silver-petrol-rates/page.tsx` (RateBenchmarks + city RateCards)
+- **Footer rewrite**: purana black centered footer → AajKaMarket-style dark-blue (`#1a3a5c`)
+  columned server component (brand + JoinChannels card, 4 FooterColumns, Free Tools strip,
+  unconditional `FooterDisclaimer`). Legal text MoneyNaama branding ke saath ported; sources
+  paragraph IPO data provenance (NSE/BSE, SEBI, registrar) par adapt kiya.
+- **Edits**: `types.ts` (ToolFaq/MarketRate/RateBenchmark/CurrencyRate/TaxSlab/CalcSettings
+  append), `ToolsSection.tsx` (getLocale → `locale: Locale` prop + `@/i18n/navigation` Link),
+  `Breadcrumbs.tsx` (next/link → `@/i18n/navigation`), `FaqSection.tsx` (sync ToolFaq version),
+  `[locale]/layout.tsx` (I18nProvider mount + `<Footer settings locale />`), `Header.tsx`
+  (nav me Tools add), `[locale]/page.tsx` (home par ToolsSection), `sitemap.ts` (TOOLS routes),
+  `globals.css` (`.prose-market` block), `messages/{en,hi}.json` (`nav.tools`),
+  `package.json` (sanitize-html + @types)
+- **Verified**: `npm run build` clean — /en|hi/tools, 28 tool-slug paths (SSG), /en|hi/
+  gold-silver-petrol-rates prerender; dev 3001 par sab routes 200; `/en/tools/gold-silver-
+  petrol-rates` → 307 `/en/gold-silver-petrol-rates`; sitemap.xml me 32 naye paths; home par
+  ToolsSection + footer (brand/4 columns/tools strip/3 legal blocks/copyright) render; brokerage
+  page 6 brokers, currency converter USD/AED/GBP/EUR, gold page Gold/Silver/Brent/Deli/Mumbai;
+  hi locale (FY 2026-27, कैलकुलेटर); `tsc --noEmit` clean; browser-use evaluate se SIP
+  calculator interactive confirm (₹5000/mo→₹11,61,695; input 25000 karne par live
+  recalc → ₹58,08,477, totalsChanged true).
+- **Known deviations (is port me)**:
+  - Tool data (rates, currencies, broker tariffs, calc settings, content strings) static
+    snapshots hain `api.ts` me — AajKaMarket jaisa admin-editable nahi (IPOSURE1 me tools ka
+    koi admin backend nahi banaya).
+  - `toolContents` admin layer skip — how-to/FAQ text registry (`tools.ts`) se aata hai.
+  - Footer JoinChannels card (Telegram/WhatsApp) sirf tab dikhta hai jab Admin→Settings→socials
+    me URLs hon; abhi khaali hai isliye hidden. AajKaMarket ke channel URLs (t.me/aajkamarket_
+    official etc.) doosre brand ke hain — jaan-boojh kar MoneyNaama me link nahi kiye.
+  - Legal "sources" paragraph IPO data provenance par adapt kiya (AajKaMarket AMFI NAV wala tha).
+  - Gold page par AajKaMarket jaise FAQ/about sections nahi (wo admin content rows se aate the).
+
 ## Known deviations / notes
 
 - Dev me dono projects ka `JWT_SECRET` same hai → localhost cookie shared; production me alag karein

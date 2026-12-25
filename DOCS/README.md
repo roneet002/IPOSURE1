@@ -22,6 +22,8 @@ change hua (changelog).
 - App URL: `http://localhost:3001` (dev), admin panel: `http://localhost:3001/admin`
 - Database: MariaDB (portable instance) port **3307**, database name **`iposure1`**
 - Public site locales: `/en` aur `/hi`
+- Free Tools: `/tools` (14 calculators) + `/gold-silver-petrol-rates` — AajKaMarket se ported,
+  data static snapshots (`src/lib/api.ts`) se, admin-editable nahi
 - APIs sab JSON return karti hain (`{ ok, data | error }` shape) taaki future mobile app bhi inhi ko use kare
 
 ## Zaroori warnings (kabhi mat bhoolna)

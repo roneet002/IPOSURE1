@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getAllIpos, getNews, getLearnArticles } from "@/lib/queries";
+import { TOOLS, toolHref } from "@/lib/tools";
 
 const STATIC_PATHS = [
   "",
@@ -18,6 +19,9 @@ const STATIC_PATHS = [
   "/contact",
   "/privacy",
   "/terms",
+  "/tools",
+  // 14 calculator pages + /gold-silver-petrol-rates, straight from the tools registry
+  ...TOOLS.map((tool) => toolHref(tool)),
 ];
 
 const LOCALES = ["en", "hi"];

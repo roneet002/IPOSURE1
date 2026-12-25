@@ -11,6 +11,7 @@ const NAV = [
   { href: "/performance", key: "performance" },
   { href: "/allotment", key: "allotment" },
   { href: "/calendar", key: "calendar" },
+  { href: "/tools", key: "tools" },
   { href: "/news", key: "news" },
 ];
 

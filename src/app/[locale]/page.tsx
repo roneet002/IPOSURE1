@@ -13,6 +13,8 @@ import PerformanceSection from "@/components/PerformanceSection";
 import NewsCards from "@/components/NewsCards";
 import PodcastSection from "@/components/PodcastSection";
 import BasicsFaq from "@/components/BasicsFaq";
+import ToolsSection from "@/components/ToolsSection";
+import { normalizeLocale } from "@/lib/i18n/config";
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -84,6 +86,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <NewsCards items={newsR.data} />
         <PodcastSection youtube={podR.data.youtube} instagram={podR.data.instagram} />
         <BasicsFaq basics={learnR.data} faqs={faqR.data} />
+        <ToolsSection locale={normalizeLocale(locale) ?? "en"} />
       </div>
     </main>
   );

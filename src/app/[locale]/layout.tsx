@@ -13,6 +13,8 @@ import ScrollTopButton from "@/components/ScrollTopButton";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import { SettingsProvider } from "@/components/SettingsContext";
+import I18nProvider from "@/components/I18nProvider";
+import { normalizeLocale } from "@/lib/i18n/config";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -89,23 +91,21 @@ export default async function LocaleLayout({
     <html lang={locale} className={poppins.variable}>
       <body>
         <NextIntlClientProvider>
-          <SettingsProvider value={settings}>
-            {!dbUp && (
-              <div className="bg-navy text-white text-center text-xs font-bold py-2 px-4">
-                Database connect nahi hua — pehle MariaDB start karke{" "}
-                <code className="bg-white/15 rounded px-1.5 py-0.5">node scripts/setup.mjs</code> chalayein.
-              </div>
-            )}
-            <TopBar />
-            <Header announcement={settings["announcement_bar"] || undefined} />
-            {children}
-            <Footer
-              disclaimer={pickLocale(settings, "disclaimer", locale)}
-              contactEmail={settings["contact_email"] || undefined}
-              socials={JSON.parse(settings["socials"] ?? "{}")}
-            />
-            <ScrollTopButton />
-          </SettingsProvider>
+          <I18nProvider locale={normalizeLocale(locale) ?? "en"}>
+            <SettingsProvider value={settings}>
+              {!dbUp && (
+                <div className="bg-navy text-white text-center text-xs font-bold py-2 px-4">
+                  Database connect nahi hua — pehle MariaDB start karke{" "}
+                  <code className="bg-white/15 rounded px-1.5 py-0.5">node scripts/setup.mjs</code> chalayein.
+                </div>
+              )}
+              <TopBar />
+              <Header announcement={settings["announcement_bar"] || undefined} />
+              {children}
+              <Footer settings={settings} locale={locale} />
+              <ScrollTopButton />
+            </SettingsProvider>
+          </I18nProvider>
         </NextIntlClientProvider>
         <JsonLd data={orgJsonLd} />
       </body>

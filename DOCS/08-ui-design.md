@@ -2,7 +2,8 @@
 
 Yeh project IPOSURE ka functional clone hai (saari functionality same), sirf UI alag hai:
 attached mock ke mutabiq **maroon topbar + white header + cream hero + numbered sections
-1–10 + black centered footer**.
+1–10 + tools grid**, aur neeche **AajKaMarket-style dark-blue columned footer** (brand +
+join-channels card, 4 link columns, Free Tools strip, legal disclaimer blocks, copyright).
 
 ## Design tokens (`src/app/globals.css` `@theme`)
 
@@ -28,7 +29,7 @@ attached mock ke mutabiq **maroon topbar + white header + cream hero + numbered 
 ## Page structure (home, `/[locale]/page.tsx`)
 
 1. `TopBar` (maroon): LIVE line + date + updated • right: English/हिंदी + Allotment•Performance•Calendar
-2. `Header` (white sticky): "MoneyNaama." wordmark + tagline, 7 nav items, red "Live IPO →"
+2. `Header` (white sticky): "MoneyNaama." wordmark + tagline, 8 nav items (incl. **Tools**), red "Live IPO →"
 3. `HomeClient` (client): cream hero — red badge, 3-line H1 (red spans), subtitle, 4 stat
    cards; right search card (yellow border) jo sections 1–3 filter karta hai; trending chips;
    highlight box; phir sections **1, 2, 3** (Mainboard list / Open / Upcoming tables)
@@ -39,8 +40,14 @@ attached mock ke mutabiq **maroon topbar + white header + cream hero + numbered 
 8. Section **8** `NewsCards` — category chips + 3 cards
 9. Section **9** `PodcastSection` — YouTube / Instagram tabs, embedded videos aur reels
 10. Section **10** `BasicsFaq` — IPO Basics + FAQ do cards
-11. `Footer` (black, centered): yellow wordmark, links row, disclaimer
-12. `ScrollTopButton` — fixed bottom-right red circle (scroll > 400 → show, click → top)
+11. Section **11** `ToolsSection` — free-tools grid: category-wise headings + rounded-2xl
+    tool cards (icon + name + short + description), "All calculators →" CTA. `/tools` page
+    isi ka full version hai (category chips + per-tool cards + sources section).
+12. `Footer` (dark-blue `#1a3a5c`, AajKaMarket-style): brand column + join-channels card
+    (Telegram/WhatsApp — sirf tab dikhta hai jab Admin→Settings→socials me URLs hon), 4 link
+    columns (Market Data / Brokers & Accounts / Company / Guides & Policies), Free Tools strip,
+    `FooterDisclaimer` (statutory disclaimer + data sources + market risk), copyright line
+13. `ScrollTopButton` — fixed bottom-right red circle (scroll > 400 → show, click → top)
 
 ## Section heading pattern
 
@@ -60,8 +67,8 @@ extrabold) + gray subtitle; right side red link ("View All IPO →" etc.).
 | --- | --- | --- |
 | Canvas | gray + white cards | cream/yellow cards |
 | Top bar | nahi | maroon TopBar |
-| Sections | blocks bina number | numbered 1–10 |
+| Sections | blocks bina number | numbered 1–10 + tools grid |
 | Language switch | header pills | TopBar buttons |
-| Footer | dark columns | black centered |
+| Footer | dark columns | dark-blue AajKaMarket-style columns + legal blocks |
 
 Functionality (APIs, admin, i18n, SEO, DB schema) bilkul same — sirf DB name/port alag.
