@@ -25,7 +25,7 @@ change hua (changelog).
   sirf tools internal labels + na-bhari DB settings `en` par fall back)
 - Admin: rich-text editor (Tiptap) + **Excel bulk import** (6 sections) + 4-language Settings
   (site copy, footer, page-top banner, har home section)
-- Free Tools: `/tools` (14 calculators) + `/gold-silver-petrol-rates` — AajKaMarket se ported,
+- Free Tools: `/tools` (12 calculators) — AajKaMarket se ported,
   data static snapshots (`src/lib/api.ts`) se, admin-editable nahi
 - APIs sab JSON return karti hain (`{ ok, data | error }` shape) taaki future mobile app bhi inhi ko use kare
 

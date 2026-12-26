@@ -21,7 +21,6 @@ export const TOOL_CATEGORIES = [
   "Deposits & savings",
   "Government schemes",
   "Tax & GST",
-  "Trading & markets",
 ] as const;
 
 /** The home-page tools; each one also gets its own SEO page under /tools/<slug>. */
@@ -324,85 +323,6 @@ export const TOOLS: ToolDefinition[] = [
         question: "What is the difference between CGST/SGST and IGST?",
         answer:
           "A sale within one state is split into equal CGST and SGST halves. A sale between two states is charged as a single IGST, which the buyer can claim as input tax credit.",
-      },
-    ],
-  },
-  {
-    slug: "brokerage-calculator",
-    name: "Brokerage & charges calculator",
-    short: "Full cost of an equity trade",
-    description:
-      "Itemise brokerage, STT, exchange and SEBI fees, stamp duty, DP charges and GST on an Indian equity trade, then see net profit after costs.",
-    intro:
-      "Choose the segment and broker, enter buy price, sell price and quantity. The calculator itemises every statutory charge and tells you the breakeven price per share.",
-    icon: "🧮",
-    category: "Trading & markets",
-    faqs: [
-      {
-        question: "Why is delivery brokerage zero on discount brokers?",
-        answer:
-          "Most discount brokers charge ₹0 for equity delivery and only bill intraday or F&O orders, so the main costs on a delivery trade become STT, stamp duty, exchange charges and DP fees.",
-      },
-      {
-        question: "What is the DP charge?",
-        answer:
-          "Depository participants charge when shares leave your demat account on a delivery sell — typically ₹20 per scrip, capped at 0.05% of the sell value by NSDL/CDSL rules.",
-      },
-      {
-        question: "Is GST charged on STT?",
-        answer: "No. GST at 18% applies to brokerage and exchange transaction charges only, not to STT, stamp duty or DP fees.",
-      },
-    ],
-  },
-  {
-    slug: "currency-converter",
-    name: "Currency converter (INR)",
-    short: "Rupee value of dollars, dirhams, pounds and more",
-    description:
-      "Convert INR against USD, GBP, EUR, AED, SAR and 40 more currencies at the ECB reference rate stored in our own database, with its date.",
-    intro:
-      "Enter an amount, pick the two currencies and the converter crosses them through the rupee. The reference rates are refreshed daily by our own sync job, so a stale rate always shows its own date rather than pretending to be live.",
-    icon: "💱",
-    category: "Trading & markets",
-    faqs: [
-      {
-        question: "Which exchange rate does this converter use?",
-        answer:
-          "The daily European Central Bank reference rate, published through frankfurter.app, with open.er-api.com filling Gulf and South Asian currencies the ECB does not list. We store the rates in our own database and refresh them once a day, so the page never calls a third-party API from your browser.",
-      },
-      {
-        question: "Why is my bank or card charging more than this rate?",
-        answer:
-          "A bank sells you foreign currency at its own card or remittance rate and adds a markup that is typically 1-3.5% on top. The reference rate is an interbank mid rate with no markup, so treat this as the fair value, not the amount you will be billed.",
-      },
-      {
-        question: "How do I read the rupees-per-unit table?",
-        answer:
-          "Each row is how many rupees one unit of that currency is worth. For a currency worth less than a rupee, such as the Japanese yen, the value is shown to more decimal places; the converter itself calculates with the full stored rate.",
-      },
-    ],
-  },
-  {
-    slug: "gold-silver-petrol-rates",
-    name: "Gold, silver & rates",
-    short: "Gold and silver rates for Delhi, Mumbai, UP, Bihar and Rajasthan",
-    description:
-      "Spot gold, silver and Brent crude in dollars and rupees, plus 24K, 22K and silver counter rates for five Indian cities, each with its date.",
-    intro:
-      "Spot benchmarks for gold, silver and Brent crude, and 24K, 22K and silver counter rates for five Indian cities, each with the date the rate applies to.",
-    icon: "🥇",
-    category: "Trading & markets",
-    href: "/gold-silver-petrol-rates",
-    faqs: [
-      {
-        question: "Why do gold rates differ between cities?",
-        answer:
-          "Bullion associations publish a local rate that adds transport, local taxes and the jeweller's margin to the international price, so Delhi, Mumbai, Lucknow, Patna and Jaipur rarely quote the same number.",
-      },
-      {
-        question: "What is included in the city gold and silver rate?",
-        answer:
-          "Each city card applies the 6% import duty and 3% GST to the day's spot value. That is the metal rate you negotiate from — making charges, wastage and the jeweller's margin are added on top.",
       },
     ],
   },

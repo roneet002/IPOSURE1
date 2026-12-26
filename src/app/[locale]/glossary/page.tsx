@@ -42,7 +42,7 @@ export default async function GlossaryPage({
         locale={locale}
       />
       <section className="bg-soft py-10 sm:py-14 border-b border-line">
-        <div className="container-site max-w-3xl">
+        <div className="container-site">
           <form method="GET" action={`/${locale}/glossary`} className="mb-6">
             <div className="flex gap-2">
               <input

@@ -50,7 +50,7 @@ export default async function FaqPage({
         locale={locale}
       />
       <section className="bg-soft py-10 sm:py-14 border-b border-line">
-        <div className="container-site max-w-3xl">
+        <div className="container-site">
           <FaqList faqs={faqs} />
         </div>
       </section>

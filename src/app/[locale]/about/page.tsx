@@ -38,7 +38,7 @@ export default async function AboutPage({
         locale={locale}
       />
       <section className="bg-white py-10 sm:py-14 border-b border-line">
-        <div className="container-site max-w-3xl space-y-5 text-[15px] leading-relaxed text-ink/90">
+        <div className="container-site space-y-5 text-[15px] leading-relaxed text-ink/90">
           <p>
             {siteName} is a free IPO information platform. Our job is simple — put every mainboard IPO on one
             clean page: open issues, upcoming IPOs, subscription numbers,

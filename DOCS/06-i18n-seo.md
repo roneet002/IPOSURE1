@@ -39,7 +39,7 @@
   Twitter card, robots index/follow
 - Page-level metadata har page par (IPO detail pages par DB ke `seo_title`/`seo_description`)
 - `src/app/sitemap.ts` → sab public URLs (charo locales — `APP_LOCALES` se `alternates.languages`)
-  dynamic sitemap; tools routes (`/tools`, har `/tools/[slug]`, `/gold-silver-petrol-rates`)
+  dynamic sitemap; tools routes (`/tools`, har `/tools/[slug]`)
   `TOOLS` registry + `toolHref()` se generate hote hain
 - `src/app/robots.ts` → robots.txt (sitemap URL samet)
 - `src/components/JsonLd.tsx` → WebSite/Organization JSON-LD; IPO detail pages par

@@ -140,53 +140,6 @@ export interface ToolFaq {
   answer: string;
 }
 
-/** One city row on /gold-silver-petrol-rates. Gold is per 10 g, silver per kg; fuel fields remain for older rows. */
-export interface MarketRate {
-  id: string;
-  city: string;
-  state: string | null;
-  gold24k: number | null;
-  gold22k: number | null;
-  silver: number | null;
-  petrol: number | null;
-  diesel: number | null;
-  note: string | null;
-  rateDate: string | null;
-  order: number;
-  published: boolean;
-  updatedAt: string | null;
-}
-
-/** One market benchmark on /gold-silver-petrol-rates (spot metal, crude, USD/INR). */
-export interface RateBenchmark {
-  id: string;
-  key: string;
-  label: string;
-  group: "gold" | "silver" | "fuel" | "currency";
-  region: "intl" | "india";
-  unit: string | null;
-  value: number | null;
-  currency: "USD" | "INR";
-  decimals: number;
-  changePct: number | null;
-  asOf: string | null;
-  source: string | null;
-  order: number;
-  published: boolean;
-}
-
-/** One currency row behind the currency converter. `inrPerUnit` = rupees for 1 unit. */
-export interface CurrencyRate {
-  id: string;
-  code: string;
-  name: string;
-  inrPerUnit: number;
-  asOf: string | null;
-  source: string | null;
-  order: number;
-  published: boolean;
-}
-
 /** A tax or surcharge bracket. `upto: 0` means "no upper limit" (the top bracket). */
 export interface TaxSlab {
   upto: number;

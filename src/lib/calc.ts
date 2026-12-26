@@ -387,17 +387,6 @@ export function gst(amount: number, ratePct: number, inclusive: boolean, interSt
   return { taxableValue, tax, total: taxableValue + tax, ...split };
 }
 
-// ------------------------------------------------------------------- Currency
-
-/**
- * Every stored currency rate is rupees for one unit, so a conversion crosses that common
- * base: amount × (₹ per from) ÷ (₹ per to).
- */
-export function convertCurrency(amount: number, fromInrPerUnit: number, toInrPerUnit: number): number {
-  if (!(fromInrPerUnit > 0) || !(toInrPerUnit > 0)) return 0;
-  return (Math.max(0, safeNumber(amount)) * fromInrPerUnit) / toInrPerUnit;
-}
-
 // ------------------------------------------------------------------- Income tax
 
 export interface TaxInput {

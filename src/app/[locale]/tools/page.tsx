@@ -33,7 +33,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       "sukanya samriddhi calculator",
       "swp calculator",
       "xirr calculator",
-      "gold rate today",
     ],
   });
 }
@@ -47,7 +46,7 @@ export default async function ToolsPage({ params }: Props) {
   const base = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3001";
 
   return (
-    <div className="max-w-5xl mx-auto px-4 py-8">
+    <div className="container-site py-8">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -74,13 +73,13 @@ export default async function ToolsPage({ params }: Props) {
       />
       <Breadcrumbs items={[{ name: "Tools" }]} />
       <header className="mb-6">
-        <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">
+        <h1 className="font-black tracking-tight text-[clamp(1.8rem,4vw,2.8rem)] text-[#111] break-words">
           <RichText text={content["tools.page.heading"]} />
         </h1>
         <RichText
           as="div"
           inline={false}
-          className="text-gray-600 mt-2 max-w-2xl"
+          className="text-gray-600 mt-2"
           text={content["tools.page.intro"]}
         />
         <nav className="mt-4 flex flex-wrap gap-2" aria-label={translateText(locale, "Calculator categories")}>
@@ -108,7 +107,7 @@ export default async function ToolsPage({ params }: Props) {
               <Link
                 key={tool.slug}
                 href={toolHref(tool)}
-                className="bg-white rounded-xl border border-gray-100 shadow-sm hover:shadow-md hover:border-orange-200 transition p-5"
+                className="card-y p-5 transition hover:border-line-dark hover:shadow-md"
               >
                 <div className="flex items-start gap-3">
                   <span className="text-2xl" aria-hidden>
@@ -128,7 +127,7 @@ export default async function ToolsPage({ params }: Props) {
         </section>
       ))}
 
-      <section className="mt-8 bg-white rounded-xl border border-gray-100 p-6">
+      <section className="mt-8 card-y p-6">
         <h2 className="font-semibold text-gray-900 mb-2">
           <RichText text={content["tools.page.sourcesHeading"]} />
         </h2>

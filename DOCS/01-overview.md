@@ -5,7 +5,7 @@
 MoneyNaama ek full-stack Indian IPO information platform hai: Mainboard IPO list, open IPOs,
 upcoming IPOs, subscription status, allotment checker, IPO calendar, listed IPO performance,
 news, podcast (YouTube + Instagram embeds), IPO basics/FAQ, aur ek full **free-tools section**
-(14 calculators + gold/silver/petrol rates) — sab ek jagah, **4 languages (English / Hindi /
+(12 calculators) — sab ek jagah, **4 languages (English / Hindi /
 Gujarati / Hinglish)** me, aur page-wise admin panel (rich-text editor + Excel bulk import) ke saath.
 
 Brand rule: jahan bhi brand likha hai wahan **MoneyNaama** hi likha jata hai.
@@ -45,11 +45,10 @@ Yeh file project **IPOSURE1** ki hai → dev port **3001**, DB **`iposure1`**, U
     (YouTube iframe player)
 10. IPO Basics + FAQ + Glossary (`/basics`, `/faq`, `/glossary`)
 11. About / Contact / Privacy / Terms pages, newsletter subscribe (`/api/public/subscribe`)
-12. **Free Tools section** (`/tools`) — 14 interactive calculators (SIP, SWP, XIRR, Loan, EMI,
-    FD, RD, PPF, Sukanya Samriddhi, EPF, Income Tax, GST, Brokerage, Currency converter) +
-    `/gold-silver-petrol-rates` page. Har tool ka own page (`/tools/[slug]`) with how-to, FAQ
-    aur related tools. Home page par bhi tools grid (`ToolsSection`). Data static snapshots
-    se (`src/lib/api.ts`) — admin-editable nahi.
+12. **Free Tools section** (`/tools`) — 12 interactive calculators (SIP, SWP, XIRR, Loan, EMI,
+    FD, RD, PPF, Sukanya Samriddhi, EPF, Income Tax, GST). Har tool ka own page (`/tools/[slug]`)
+    with how-to, FAQ aur related tools. Home page par bhi tools grid (`ToolsSection`). Data static
+    snapshots se (`src/lib/api.ts`) — admin-editable nahi.
 13. Fixed bottom-right **scroll-to-top button** — scroll karne par dikhta hai, click par page top
 14. 4-language switcher (har page — TopBar me `English | हिंदી | ગુજરાતી | Hinglish`)
 15. **Breadcrumbs** — sab public pages par (`MoneyNaama / <page>`)
@@ -76,12 +75,12 @@ Yeh file project **IPOSURE1** ki hai → dev port **3001**, DB **`iposure1`**, U
 db/schema.sql            — full schema (CREATE DATABASE iposure1 + tables + USE)
 scripts/setup.mjs        — schema apply + default admin users
 scripts/seed.mjs         — demo data (ipos, news, podcasts, settings, ...)
-src/app/[locale]/        — public pages (en/hi/gu/hinglish), incl. /tools, /tools/[slug], /gold-silver-petrol-rates
+src/app/[locale]/        — public pages (en/hi/gu/hinglish), incl. /tools, /tools/[slug]
 src/app/admin/           — admin panel pages (locale ke bahar)
 src/app/api/             — REST APIs (public + admin + auth + /api/admin/sheet + /api/upload)
 src/components/          — UI components (Header, Footer, tables, sections, ScrollTopButton, Breadcrumbs)
 src/components/admin/     — RichTextEditor (Tiptap) + SheetImport (Excel) admin components
-src/components/tools/    — 14 calculator components + calcUi (AajKaMarket se ported)
+src/components/tools/    — 12 calculator components + calcUi (AajKaMarket se ported)
 src/lib/                 — db.ts, queries.ts, auth.ts, safe.ts, types.ts, fonts.ts, locales.ts,
                            tools.ts (registry), calc.ts (math), api.ts (static tool data shim),
                            admin.ts, admin-client.ts, admin/sheet.ts + admin/sheet-types.ts (Excel),

@@ -21,7 +21,7 @@ const STATIC_PATHS = [
   "/privacy",
   "/terms",
   "/tools",
-  // 14 calculator pages + /gold-silver-petrol-rates, straight from the tools registry
+  // 12 calculator pages, straight from the tools registry
   ...TOOLS.map((tool) => toolHref(tool)),
 ];
 

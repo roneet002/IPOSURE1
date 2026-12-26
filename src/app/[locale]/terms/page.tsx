@@ -32,7 +32,7 @@ export default async function TermsPage({
         locale={locale}
       />
       <section className="bg-white py-10 sm:py-14 border-b border-line">
-        <div className="container-site max-w-3xl space-y-6 text-[15px] leading-relaxed text-ink/90">
+        <div className="container-site space-y-6 text-[15px] leading-relaxed text-ink/90">
           <div>
             <p className="font-black text-ink mb-1">Information only — not advice</p>
             <p>

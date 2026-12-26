@@ -75,7 +75,7 @@ export default async function NewsDetailPage({
         parent={{ href: "/news", label: "News" }}
       />
       <article className="bg-white py-10 sm:py-14 border-b border-line">
-        <div className="container-site max-w-3xl">
+        <div className="container-site">
           <p className="text-[11px] font-bold text-muted mb-6">
             {t("news.publishedOn")} {fmtDate(news.published_at, locale)} • MoneyNaama
           </p>

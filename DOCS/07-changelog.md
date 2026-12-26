@@ -278,6 +278,38 @@ banner admin-editable, sab pages par breadcrumbs.
 - Excel sheet `.xlsx` hi chalta hai (Google Sheets → "Microsoft Excel (.xlsx)" chuno); 4 MB / 2000
   rows cap; images sheet me supported nahi.
 
+## 2026-12-26 — Trading & markets tools removed + content alignment (IPOSURE1)
+
+- **3 tools puri site se hataye (#53)**: "Trading & markets" category + Brokerage & charges
+  calculator, Currency converter (INR), Gold silver & rates. Registry-driven hone se /tools grid,
+  category chips, home ToolsSection, footer Free Tools strip aur sitemap URLs se auto-remove.
+  - `src/lib/tools.ts`: `TOOL_CATEGORIES` se "Trading & markets" hataya; `TOOLS` se teeno entries
+    delete (ab 12 calculators).
+  - DELETE: `src/app/[locale]/gold-silver-petrol-rates/` (page) + `src/components/tools/`
+    {BrokerageCalculator, CurrencyConverter, RateCards, RateBenchmarks}.tsx.
+  - `src/lib/api.ts`: MARKET_RATES/getMarketRates, RATE_BENCHMARKS/getRateBenchmarks,
+    CURRENCY_RATES/getCurrencyRates, BROKER_TARIFFS + `rates.*` CONTENT block hataya;
+    footer.brokerLinks / legal.sources / tools.* copy se broker-gold-currency mentions nikale.
+  - `src/lib/calc.ts`: `convertCurrency` hataya. `src/lib/types.ts`: MarketRate / RateBenchmark /
+    CurrencyRate interfaces delete. `src/app/[locale]/tools/[slug]/page.tsx`: brokerage + currency
+    branches/imports hataye. `src/lib/i18n/dictionaries.ts`: teeno locales se nav/link/category/
+    tools.name keys + Brokerage/Currency field-label blocks + 2 dead marketing strings remove.
+  - `src/app/sitemap.ts`: comment 14→12 calculators (URLs registry se derive, already correct).
+- **Footer color (#54)**: dark-blue `#1a3a5c` combination pehle se tha (user ke screenshot se match)
+  — koi change nahi, as-is rakha.
+- **Tools pages UI (#55)**: `/tools` + `/tools/[slug]` heading site-display style
+  (`font-black clamp(1.8rem,4vw,2.8rem)`), heading ke niche ka content full-width (max-w-2xl hataya),
+  cards/sections `card-y` (white bg + yellow border).
+- **Content alignment (#56)**: 8 public pages se `container-site max-w-3xl` → `container-site`
+  (glossary, faq, about, terms, privacy, contact, news/[slug], LearnArticleView) — main content/data
+  ab MoneyNaama logo ke left edge se align (pehle 768px centered column logo ke andar indent tha).
+- **Verified (#57)**: `npm run build` exit 0; `tsc` clean (stale `.next/types` validator regenerate
+  hua); lint = 3 pre-existing `react-hooks/set-state-in-effect` errors (IpoCalendar/IpoTable) +
+  warnings, koi naya error nahi; route sweep — removed slugs (/tools/brokerage-calculator,
+  /tools/currency-converter, /gold-silver-petrol-rates) 404, kept tools + prose pages + home 200
+  (en/hi/gu/hinglish); rendered HTML me "Trading & markets"/Brokerage/Currency/Gold-silver = 0, 12
+  tools present, prose pages max-w-3xl=0. Dev 3001 restart (PID alive).
+
 ## Known deviations / notes
 
 - Dev me dono projects ka `JWT_SECRET` same hai → localhost cookie shared; production me alag karein
