@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { apiFetch, useRole } from "@/lib/admin-client";
 import RichTextEditor from "@/components/admin/RichTextEditor";
+import SheetImport from "@/components/admin/SheetImport";
 
 interface AdminIpo {
   id: number;
@@ -103,6 +104,7 @@ export default function IposAdminPage() {
       </div>
       {error && <p className="text-sm font-bold text-loss mt-3">{error}</p>}
       {msg && <p className="text-sm font-bold text-gain mt-3">{msg}</p>}
+      <SheetImport resource="ipos" label="IPOs" />
 
       {showForm && (
         <form onSubmit={create} className="bg-white border border-line rounded-xl p-5 mt-4 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">

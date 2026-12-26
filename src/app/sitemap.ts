@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getAllIpos, getNews, getLearnArticles } from "@/lib/queries";
 import { TOOLS, toolHref } from "@/lib/tools";
+import { APP_LOCALES } from "@/lib/locales";
 
 const STATIC_PATHS = [
   "",
@@ -24,7 +25,14 @@ const STATIC_PATHS = [
   ...TOOLS.map((tool) => toolHref(tool)),
 ];
 
-const LOCALES = ["en", "hi"];
+const LOCALES = APP_LOCALES;
+
+/** Alternate hreflang links for one path (all route locales). */
+const langsFor = (base: string, path: string): Record<string, string> => {
+  const out: Record<string, string> = {};
+  for (const l of APP_LOCALES) out[l] = `${base}/${l}${path}`;
+  return out;
+};
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3001";
@@ -52,7 +60,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         changeFrequency: path === "" || path === "/open-ipos" ? "daily" : "weekly",
         priority: path === "" ? 1 : 0.8,
         alternates: {
-          languages: { en: `${base}/en${path}`, hi: `${base}/hi${path}` },
+          languages: langsFor(base, path),
         },
       });
     }
@@ -63,10 +71,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         changeFrequency: "daily",
         priority: 0.7,
         alternates: {
-          languages: {
-            en: `${base}/en/ipo/${ipo.slug}`,
-            hi: `${base}/hi/ipo/${ipo.slug}`,
-          },
+          languages: langsFor(base, `/ipo/${ipo.slug}`),
         },
       });
     }

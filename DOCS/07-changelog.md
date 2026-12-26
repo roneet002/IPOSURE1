@@ -192,6 +192,92 @@ isliye scraping nahi — local source se verbatim port kiya.
   - Legal "sources" paragraph IPO data provenance par adapt kiya (AajKaMarket AMFI NAV wala tha).
   - Gold page par AajKaMarket jaise FAQ/about sections nahi (wo admin content rows se aate the).
 
+## 2026-12-26 — Phase 3: 4 locales + admin content/Excel + UI cleanups (IPOSURE1)
+
+User brief: admin me har section ka content edit/delete, AajKaMarket wala rich-text editor,
+Excel bulk import, 4 languages (English/Hindi/Gujarati/Hinglish), Tools menu + Basics/FAQ ke
+upar, section heading numbers hatao, podcast home 3 + View All + page par modal, "All Episodes"
+button + "9" hatao, red-strip date live sahi (IST), har page ka subcontent + footer + page-top
+banner admin-editable, sab pages par breadcrumbs.
+
+- **Section numbers hataye (#43)**: `content-manifest.ts` home() generator `section: "${n}. ${name}"`
+  → `name`; `messages/{en,hi}.json` ke sabhi 9 `sections.*.eyebrow` se "NN — " prefix strip
+  (e.g. "01 — OPEN NOW" → "OPEN NOW"). (Verified: /en home par numbered eyebrows 0; h2 headings
+  clean — "Mainboard IPO List", "Open IPO"…)
+- **Tools section upar (#44)**: home par ToolsSection ab Podcast ke baad aur "IPO Basics + FAQ"
+  se pehle render hota hai. (Verified: h2 order — Podcast @53745 → "Free calculators…15 tools"
+  @55963 → "IPO Basics + FAQ" @62983)
+- **IST date (#45)**: TopBar red-strip date `Asia/Kolkata` se compute — dev + live dono par sahi.
+  (Verified: browser snapshot me "26 Dec"; calendar heading "December 2026")
+- **Podcast (#46)**: home par 3 videos + centered "View All" → `/[locale]/podcast`; podcast page
+  par sab episodes aur click → modal popup (YouTube iframe). Page heading ke right ka "All
+  Episodes" button + "9" number hataya. `podcast/page.tsx` `<PodcastSection … modal />`.
+  (Verified live: video click → modal + iframe "IPO Basics — pehla episode" + "Close player";
+  close par iframe 0. Note: `allEps` i18n key dictionary me bacha hai par render nahi hota.)
+- **Breadcrumbs (#47)**: sab public pages par `navigation "Breadcrumb"` (MoneyNaama / page).
+  (Verified: /en/podcast + /en/faq snapshot/HTML me breadcrumb trail)
+- **Rich-text editor (#48)**: AajKaMarket wala Tiptap v3 toolbar ported (`RichTextEditor.tsx` +
+  `richtext.css`) + `/api/upload` image upload. Admin textareas ki jagah editor.
+- **4 locales (#49)**: `routing.ts` locales `["en","hi","gu","hinglish"]` (prefix always, default
+  en). Naya `src/lib/locales.ts` (APP_LOCALES, LOCALE_LABELS, ogLocale, jsonLdLanguage, htmlLang)
+  + naye `src/messages/gu.json` + `src/messages/hinglish.json` (full translated copies —
+  `request.ts` per-locale `import` karta hai). TopBar par 4 language buttons; `seo.ts` + `sitemap.ts` + `[locale]/layout.tsx` generateMetadata
+  me 4-locale `alternates.languages`; `<html lang>` per locale (en/hi/gu/hi-Latn). Basics/news
+  detail JSON-LD `inLanguage` locale-driven. `format.ts` `localeTag` export; `IpoCalendar` ternary
+  → `localeTag(locale)`. gu/hinglish dictionary na hone par tools layer `normalizeLocale(locale)
+  ?? "en"` se English par gracefully fall back. (Verified: 40 route combos (4 locales × 10 paths)
+  sab 200; /gu eyebrows ગુજરાતી, /hinglish romanized)
+- **Admin content everywhere (#50)**:
+  - `api/admin/settings/route.ts` — hardcoded allowlist → generated: `LOCALIZED_BASES × APP_LOCALES`
+    + `BARE_KEYS` + `SECTION_KEY_RE`. Naye localized bases: `announcement_bar`, `footer_about`,
+    `newsletter_*`, `legal.*`, `footer.*Heading/Links`, etc.
+  - `admin/(panel)/settings/page.tsx` rewrite — 4 language tabs (en/hi/gu/hinglish), har tab par
+    Site+Contact, **Page-top banner** (rich `announcement_bar`), Hero, SEO, Footer brand+newsletter
+    (rich `footer_about`), Footer column headings/links, Join channels (rich `communityNote`),
+    Legal block (rich bodies), Short disclaimer, Page Sections (CONTENT_MANIFEST).
+  - `[locale]/layout.tsx` — `announcement_bar` ko `sanitizeRichText` karke Header ke neeche brand-red
+    strip me render (page-top global banner).
+  - `Footer.tsx` + `FooterDisclaimer.tsx` — `pickLocale(settings,…)` overrides (`ov()`/`txt()`),
+    rich-text brand about + legal bodies + copyright.
+  - `api/admin/subscribers/[id]/route.ts` (NEW, DELETE, `requireAuth({delete:true})`) +
+    subscribers page par role-gated delete button.
+  - (Verified prior: banner/legal/footer overrides render; test values restore/clear kiye)
+- **Excel bulk import (#51)**: AajKaMarket jaisa download → preview → import, IPOSURE1 ke
+  mysql2/REST architecture par native.
+  - `src/lib/admin/sheet-types.ts` (NEW) — shared interfaces (client-safe, no Node imports).
+  - `src/lib/admin/sheet.ts` (NEW) — fixed `SHEET_RESOURCES` (ipos/news/podcasts/faqs/glossary/learn),
+    har ek ka table/identity/titleField/fields. `buildSheetFile` (live rows → .xlsx via
+    write-excel-file), `runSheetImport` (read-excel-file → parse → preview/apply), cell coercion
+    (date ISO+dmy, datetime, boolean yes/no→1/0, select, number ₹/comma strip), identity match
+    (slug/episode_no/question, fallback title), diff → created/updated/unchanged/failed, required
+    validation, IPO side-effects (`syncIpoEvents` + `ensureTimeline`). Empty cell = column skip
+    (purani value barqarar). Column/table names fixed schema se → backtick-safe, values parameterized.
+  - `api/admin/sheet/route.ts` (NEW) — GET (download, `requireAuth({})`) + POST (multipart
+    resource/mode/file).
+  - `components/admin/SheetImport.tsx` (NEW) — raw `fetch` (FormData, `credentials:"include"`),
+    Download link, Preview/Import buttons, per-row report table. 6 admin pages par mount.
+  - **Fix**: UPDATE me `:__id` named-placeholder MariaDB par syntax error de raha tha (leading
+    underscore) → `:rowid` kiya.
+  - (Verified end-to-end API: faqs template download 5 rows + IST filename; preview created=1/
+    failed=1 required-msg, DB untouched; apply create id=11; re-preview unchanged; update answer/
+    sort/status applied; ipos create — dmy dates 04/11→2026-11-04 & 07/11→2026-11-07, numbers,
+    drhp yes→1, 3 events + 4 timeline steps cascade; test rows delete + cascade cleanup confirmed,
+    0 orphans; 6 admin pages par SheetImport SSR render; `tsc --noEmit` clean)
+- **Build/verify (#52)**: `npm run build` exit 0 (`/api/admin/sheet` registered, sab routes compile);
+  dev 3001 restart, 40 route combos 200; browser-use se podcast modal live confirm.
+
+**Known deviations (Phase 3):**
+- Gujarati route par tools/calculators ke internal labels English me (tools dictionary sirf
+  en/hinglish/hi ship karta hai); site copy gu me hai.
+- Tools pages ka apna cookie-based language switcher (en/hinglish/hi) route-locale se independent.
+- tools/rates hero + detail-page (ipo/news/basics slug) content section-manifest me nahi — tools
+  ported CONTENT store use karte hain, detail pages apne CRUD admin me edit hote hain; page-top
+  global banner sab pages par content injection cover karta hai.
+- `footer.communityNote` override sirf tab dikhta hai jab `socials` non-empty ho (JoinChannels card
+  socials par gated — pre-existing).
+- Excel sheet `.xlsx` hi chalta hai (Google Sheets → "Microsoft Excel (.xlsx)" chuno); 4 MB / 2000
+  rows cap; images sheet me supported nahi.
+
 ## Known deviations / notes
 
 - Dev me dono projects ka `JWT_SECRET` same hai → localhost cookie shared; production me alag karein

@@ -84,9 +84,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <IpoCalendar initialYear={year} initialMonth={month} initialDays={calR.data.days} />
         <PerformanceSection ipos={performances} />
         <NewsCards items={newsR.data} />
-        <PodcastSection youtube={podR.data.youtube} instagram={podR.data.instagram} />
-        <BasicsFaq basics={learnR.data} faqs={faqR.data} />
+        <PodcastSection youtube={podR.data.youtube} instagram={podR.data.instagram} limit={3} />
         <ToolsSection locale={normalizeLocale(locale) ?? "en"} />
+        <BasicsFaq basics={learnR.data} faqs={faqR.data} />
       </div>
     </main>
   );

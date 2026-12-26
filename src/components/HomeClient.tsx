@@ -145,7 +145,6 @@ export default function HomeClient({ heroTitle, heroSubtitle, stats, mainboard, 
       <div className="container-site space-y-10 py-10">
         <section id="sec-1">
           <SectionHeading
-            num="1"
             secKey="sec.home.s1"
             title={t("s1t")}
             subtitle={t("s1s")}
@@ -162,7 +161,6 @@ export default function HomeClient({ heroTitle, heroSubtitle, stats, mainboard, 
 
         <section>
           <SectionHeading
-            num="2"
             secKey="sec.home.s2"
             title={t("s2t")}
             subtitle={t("s2s")}
@@ -179,7 +177,6 @@ export default function HomeClient({ heroTitle, heroSubtitle, stats, mainboard, 
 
         <section>
           <SectionHeading
-            num="3"
             secKey="sec.home.s3"
             title={t("s3t")}
             subtitle={t("s3s")}

@@ -20,11 +20,20 @@ function toDate(v: string | Date): Date {
   return new Date(s);
 }
 
+/** Sab dates IST (Asia/Kolkata) me dikhte hain — visitor ka timezone kuch bhi ho. */
+const IST = "Asia/Kolkata";
+export function localeTag(locale: string): string {
+  if (locale === "hi") return "hi-IN";
+  if (locale === "gu") return "gu-IN";
+  return "en-IN";
+}
+
 export function fmtDate(iso: string | Date | null | undefined, locale = "en"): string {
   if (!iso) return "—";
   const d = toDate(iso);
   if (Number.isNaN(d.getTime())) return String(iso);
-  return d.toLocaleDateString(locale === "hi" ? "hi-IN" : "en-IN", {
+  return d.toLocaleDateString(localeTag(locale), {
+    timeZone: IST,
     day: "numeric",
     month: "short",
     year: "numeric",
@@ -35,7 +44,8 @@ export function fmtDateShort(iso: string | Date | null | undefined, locale = "en
   if (!iso) return "—";
   const d = toDate(iso);
   if (Number.isNaN(d.getTime())) return String(iso);
-  return d.toLocaleDateString(locale === "hi" ? "hi-IN" : "en-IN", {
+  return d.toLocaleDateString(localeTag(locale), {
+    timeZone: IST,
     day: "numeric",
     month: "short",
   });
@@ -45,7 +55,8 @@ export function fmtDateTime(iso: string | Date | null | undefined, locale = "en"
   if (!iso) return "—";
   const d = toDate(iso);
   if (Number.isNaN(d.getTime())) return String(iso);
-  return d.toLocaleString(locale === "hi" ? "hi-IN" : "en-IN", {
+  return d.toLocaleString(localeTag(locale), {
+    timeZone: IST,
     day: "numeric",
     month: "short",
     year: "numeric",
@@ -57,7 +68,8 @@ export function fmtDateTime(iso: string | Date | null | undefined, locale = "en"
 
 export function monthName(year: number, month: number, locale = "en"): string {
   const d = new Date(year, month - 1, 1);
-  return d.toLocaleDateString(locale === "hi" ? "hi-IN" : "en-IN", {
+  return d.toLocaleDateString(localeTag(locale), {
+    timeZone: IST,
     month: "long",
     year: "numeric",
   });

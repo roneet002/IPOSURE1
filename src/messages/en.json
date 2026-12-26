@@ -38,39 +38,39 @@
   },
   "sections": {
     "openIpos": {
-      "eyebrow": "01 — OPEN NOW",
+      "eyebrow": "OPEN NOW",
       "title": "Open IPOs"
     },
     "allotment": {
-      "eyebrow": "02 — ALLOTMENT TRACKER",
+      "eyebrow": "ALLOTMENT TRACKER",
       "title": "IPO Allotment Status"
     },
     "calendar": {
-      "eyebrow": "03 — MONTH VIEW",
+      "eyebrow": "MONTH VIEW",
       "title": "IPO Calendar"
     },
     "performance": {
-      "eyebrow": "04 — AFTER LISTING",
+      "eyebrow": "AFTER LISTING",
       "title": "Listed IPO Performance"
     },
     "news": {
-      "eyebrow": "05 — STORIES",
+      "eyebrow": "STORIES",
       "title": "IPO News"
     },
     "podcast": {
-      "eyebrow": "06 — LISTEN & LEARN",
+      "eyebrow": "LISTEN & LEARN",
       "title": "IPO Podcast"
     },
     "upcoming": {
-      "eyebrow": "07 — COMING SOON",
+      "eyebrow": "COMING SOON",
       "title": "Upcoming IPOs"
     },
     "recentlyListed": {
-      "eyebrow": "08 — LISTING RESULTS",
+      "eyebrow": "LISTING RESULTS",
       "title": "Recently Listed"
     },
     "faq": {
-      "eyebrow": "10 — FAQ",
+      "eyebrow": "FAQ",
       "title": "Sawaal, seedhe jawaab"
     }
   },
@@ -407,6 +407,8 @@
     "s9t": "IPO Podcast — MoneyNaama",
     "s9s": "Sun ke samjho, padhne ka time na ho to",
     "allEps": "All Episodes",
+    "viewAllEps": "View All Episodes",
+    "closePlayer": "Close player",
     "noEps": "Abhi koi episode nahi hai.",
     "play": "Play",
     "pause": "Pause",

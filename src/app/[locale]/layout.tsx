@@ -7,6 +7,8 @@ import { routing } from "@/i18n/routing";
 import { poppins } from "@/lib/fonts";
 import { isDbUp } from "@/lib/safe";
 import { getSettings, pickLocale } from "@/lib/queries";
+import { fmtDateShort } from "@/lib/format";
+import { sanitizeRichText } from "@/lib/rich-text";
 import Header from "@/components/Header";
 import TopBar from "@/components/TopBar";
 import ScrollTopButton from "@/components/ScrollTopButton";
@@ -15,6 +17,7 @@ import JsonLd from "@/components/JsonLd";
 import { SettingsProvider } from "@/components/SettingsContext";
 import I18nProvider from "@/components/I18nProvider";
 import { normalizeLocale } from "@/lib/i18n/config";
+import { APP_LOCALES, ogLocale, jsonLdLanguage, htmlLang } from "@/lib/locales";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -37,13 +40,15 @@ export async function generateMetadata({
   const description =
     pickLocale(settings, "seo_description", locale) ||
     "MoneyNaama brings every Mainboard IPO on one clean page — open issues, upcoming IPOs, subscription status, allotment, calendar and listing performance.";
+  const languages: Record<string, string> = {};
+  for (const l of APP_LOCALES) languages[l] = `/${l}`;
   return {
     title: { default: title, template: `%s | MoneyNaama` },
     description,
     metadataBase: new URL(base),
     alternates: {
       canonical: `/${locale}`,
-      languages: { en: "/en", hi: "/hi" },
+      languages,
     },
     openGraph: {
       type: "website",
@@ -51,7 +56,7 @@ export async function generateMetadata({
       title,
       description,
       url: `/${locale}`,
-      locale: locale === "hi" ? "hi_IN" : "en_IN",
+      locale: ogLocale(locale),
     },
     twitter: { card: "summary_large_image", title, description },
     robots: { index: true, follow: true },
@@ -79,16 +84,21 @@ export default async function LocaleLayout({
   }
 
   const siteName = pickLocale(settings, "site_name", locale) || "MoneyNaama";
+  // "Aaj ki date" server par IST me — live par visitor ka timezone kuch bhi ho, date sahi rahegi.
+  const today = fmtDateShort(new Date().toISOString(), locale);
+  // Page-top banner: har page par header ke turant baad. Admin → Settings se localized rich text.
+  const bannerRaw = pickLocale(settings, "announcement_bar", locale).trim();
+  const bannerHtml = bannerRaw ? sanitizeRichText(bannerRaw) : "";
   const orgJsonLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: siteName,
     url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3001",
-    inLanguage: locale === "hi" ? "hi" : "en-IN",
+    inLanguage: jsonLdLanguage(locale),
   };
 
   return (
-    <html lang={locale} className={poppins.variable}>
+    <html lang={htmlLang(locale)} className={poppins.variable}>
       <body>
         <NextIntlClientProvider>
           <I18nProvider locale={normalizeLocale(locale) ?? "en"}>
@@ -99,8 +109,16 @@ export default async function LocaleLayout({
                   <code className="bg-white/15 rounded px-1.5 py-0.5">node scripts/setup.mjs</code> chalayein.
                 </div>
               )}
-              <TopBar />
-              <Header announcement={settings["announcement_bar"] || undefined} />
+              <TopBar today={today} />
+              <Header />
+              {bannerHtml && (
+                <div className="bg-brand text-white">
+                  <div
+                    className="container-site prose prose-invert max-w-none py-2 text-center text-[13px] font-semibold [&_a]:text-white [&_a]:underline"
+                    dangerouslySetInnerHTML={{ __html: bannerHtml }}
+                  />
+                </div>
+              )}
               {children}
               <Footer settings={settings} locale={locale} />
               <ScrollTopButton />

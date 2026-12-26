@@ -13,7 +13,7 @@ change hua (changelog).
 | [03-database.md](./03-database.md) | Saari tables, important columns, settings keys |
 | [04-api.md](./04-api.md) | Public + admin + auth REST endpoints (JSON) |
 | [05-admin-roles.md](./05-admin-roles.md) | superadmin / admin / editor permissions + demo logins |
-| [06-i18n-seo.md](./06-i18n-seo.md) | EN/HI language system, metadata, sitemap, JSON-LD |
+| [06-i18n-seo.md](./06-i18n-seo.md) | 4-language (en/hi/gu/hinglish) system, metadata, sitemap, JSON-LD |
 | [07-changelog.md](./07-changelog.md) | Date-wise kaam ka record (is session samet) |
 | [08-ui-design.md](./08-ui-design.md) | Is project ka UI design system + section map |
 
@@ -21,7 +21,10 @@ change hua (changelog).
 
 - App URL: `http://localhost:3001` (dev), admin panel: `http://localhost:3001/admin`
 - Database: MariaDB (portable instance) port **3307**, database name **`iposure1`**
-- Public site locales: `/en` aur `/hi`
+- Public site locales: `/en`, `/hi`, `/gu`, `/hinglish` (charo ke apne `messages/*.json`;
+  sirf tools internal labels + na-bhari DB settings `en` par fall back)
+- Admin: rich-text editor (Tiptap) + **Excel bulk import** (6 sections) + 4-language Settings
+  (site copy, footer, page-top banner, har home section)
 - Free Tools: `/tools` (14 calculators) + `/gold-silver-petrol-rates` — AajKaMarket se ported,
   data static snapshots (`src/lib/api.ts`) se, admin-editable nahi
 - APIs sab JSON return karti hain (`{ ok, data | error }` shape) taaki future mobile app bhi inhi ko use kare

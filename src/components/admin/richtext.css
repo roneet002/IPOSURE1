@@ -1,0 +1,37 @@
+/*
+ * Editor chrome only. The article typography itself is `.prose` in globals.css — the same
+ * class RichContent renders stored bodies into — so what the writer sees is what readers get.
+ */
+.iposure-editor-body {
+  outline: none;
+  cursor: text;
+}
+.iposure-editor-body p {
+  min-height: 1.25rem;
+}
+.iposure-editor-body:focus-within {
+  box-shadow: inset 0 0 0 1px var(--color-brand);
+}
+
+/* Tiptap's own markers: which table cells are selected, and which node was clicked. */
+.iposure-editor-body td.selectedCell,
+.iposure-editor-body th.selectedCell {
+  background: #fef2f2;
+}
+.iposure-editor-body .ProseMirror-selectednode {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+/* A table needs a clickable gap around it, otherwise the cursor cannot get out of the last cell. */
+.iposure-editor-body table {
+  margin-bottom: 0.75rem;
+}
+
+/* Placeholder shows only while the very first block is empty and unfocused. */
+.iposure-editor-body p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  color: #9ca3af;
+}

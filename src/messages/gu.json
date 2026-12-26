@@ -1,0 +1,423 @@
+{
+  "brand": "MoneyNaama",
+  "nav": {
+    "openIpos": "ઓપન IPO",
+    "upcoming": "આવનાર",
+    "recentlyListed": "તાજેતરમાં લિસ્ટેડ",
+    "performance": "પર્ફોર્મન્સ",
+    "news": "ન્યૂઝ",
+    "checkAllotment": "એલોટમેન્ટ જુઓ",
+    "menu": "મેનૂ",
+    "faq": "પ્રશ્ન-ઉત્તર",
+    "home": "હોમ",
+    "ipoList": "IPO યાદી",
+    "upcomingIpo": "આગામી IPO",
+    "allotment": "એલોટમેન્ટ",
+    "calendar": "કેલેન્ડર",
+    "liveIpo": "લાઇવ IPO",
+    "tools": "ટૂલ્સ"
+  },
+  "hero": {
+    "ctaPrimary": "ઓપન IPO જુઓ",
+    "ctaSecondary": "લિસ્ટિંગ પર્ફોર્મન્સ",
+    "statOpen": "અત્યારે ખુલ્લા",
+    "statTopSub": "ટોપ સબસ્ક્રિપ્શન",
+    "statBestListing": "બેસ્ટ લિસ્ટિંગ",
+    "subscription": "સબસ્ક્રિપ્શન",
+    "activeIpos": "એક્ટિવ IPO",
+    "thisWeek": "આ અઠવાડિયે",
+    "topSubscription": "ટોપ સબસ્ક્રિપ્શન",
+    "bestListingGain": "બેસ્ટ લિસ્ટિંગ ગેન",
+    "largestIssue": "સૌથી મોટો ઇશ્યૂ",
+    "priceLot": "પ્રાઇસ {min} – {max} • લોટ {lot}",
+    "activeListTitle": "સૌથી એક્ટિવ IPO",
+    "gainListTitle": "સૌથી વધુ લિસ્ટિંગ ગેન",
+    "pillOpen": "{n} અત્યારે ખુલ્લા",
+    "pillSub": "{v} ટોપ સબસ્ક્રિપ્શન",
+    "pillGain": "{v} બેસ્ટ લિસ્ટિંગ"
+  },
+  "sections": {
+    "openIpos": {
+      "eyebrow": "અત્યારે ખુલ્લા",
+      "title": "ઓપન IPO"
+    },
+    "allotment": {
+      "eyebrow": "એલોટમેન્ટ ટ્રેકર",
+      "title": "IPO એલોટમેન્ટ સ્ટેટસ"
+    },
+    "calendar": {
+      "eyebrow": "મંથ વ્યૂ",
+      "title": "IPO કેલેન્ડર"
+    },
+    "performance": {
+      "eyebrow": "લિસ્ટિંગ પછી",
+      "title": "લિસ્ટેડ IPO પર્ફોર્મન્સ"
+    },
+    "news": {
+      "eyebrow": "સ્ટોરીઝ",
+      "title": "IPO ન્યૂઝ"
+    },
+    "podcast": {
+      "eyebrow": "સાંભળો અને શીખો",
+      "title": "IPO પોડકાસ્ટ"
+    },
+    "upcoming": {
+      "eyebrow": "ટૂંક સમયે આવનાર",
+      "title": "આવનાર IPO"
+    },
+    "recentlyListed": {
+      "eyebrow": "લિસ્ટિંગ રિઝલ્ટ",
+      "title": "તાજેતરમાં લિસ્ટેડ"
+    },
+    "faq": {
+      "eyebrow": "પ્રશ્ન-ઉત્તર",
+      "title": "પ્રશ્ન, સીધા ઉત્તર"
+    }
+  },
+  "table": {
+    "company": "કંપની",
+    "price": "પ્રાઇસ",
+    "lot": "લોટ",
+    "dates": "તારીખો",
+    "subscription": "સબસ્ક્રિપ્શન",
+    "action": "એક્શન",
+    "viewDetails": "ડિટેઇલ જુઓ",
+    "search": "IPO શોધો...",
+    "ipoName": "IPO નું નામ",
+    "issuePrice": "ઇશ્યૂ પ્રાઇસ",
+    "listingPrice": "લિસ્ટિંગ પ્રાઇસ",
+    "listingGain": "લિસ્ટિંગ ગેન %",
+    "currentPrice": "વર્તમાન પ્રાઇસ",
+    "gainFromIssue": "ઇશ્યૂથી ગેન %",
+    "gainLoss": "ગેન / લોસ",
+    "listedOn": "લિસ્ટેડ",
+    "topGainers": "ટોપ ગેનર્સ",
+    "topLosers": "ટોપ લૂઝર્સ",
+    "all": "બધા",
+    "searchOpen": "ઓપન IPO શોધો…",
+    "searchListed": "લિસ્ટેડ કંપની શોધો…"
+  },
+  "badges": {
+    "mainboard": "મેઇનબોર્ડ",
+    "sme": "SME",
+    "hot": "હોટ",
+    "new": "નવું",
+    "trending": "ટ્રેન્ડિંગ",
+    "value": "વેલ્યૂ",
+    "tech": "ટેક",
+    "drhpFiled": "DRHP ફાઇલ થયું",
+    "comingSoon": "ટૂંક સમયે આવનાર",
+    "watchlist": "વોચલિસ્ટ",
+    "open": "ઓપન",
+    "upcoming": "આગામી",
+    "listed": "લિસ્ટેડ",
+    "closed": "બંધ"
+  },
+  "allotment": {
+    "subtitle": "IPO પસંદ કરો અને રજિસ્ટ્રારની અધિકૃત સાઇટ પર એલોટમેન્ટ સ્ટેટસ જુઓ.",
+    "demoBadge": "રજિસ્ટ્રાર રિડાયરેક્ટ • PAN સેવ થતું નથી",
+    "title": "તમારું એલોટમેન્ટ જુઓ",
+    "privacyNote": "અમે PAN કે કોઈ પણ વિગત અમારા સર્વર પર સેવ કરતા નથી — તપાસ રજિસ્ટ્રારની સાઇટ પર થાય છે.",
+    "selectIpo": "IPO પસંદ કરો",
+    "pan": "PAN / એપ્લિકેશન નંબર",
+    "panPlaceholder": "PAN અથવા એપ્લિકેશન નંબર",
+    "checkStatus": "સ્ટેટસ જુઓ",
+    "checkRegistrar": "રજિસ્ટ્રાર પર તપાસો",
+    "tip": "ટિપ: રજિસ્ટ્રારની અધિકૃત સાઇટ પર એલોટમેન્ટ સ્ટેટસ ચકાસી શકાય છે.",
+    "journey": "એલોટમેન્ટ સફર —",
+    "recentlyClosed": "તાજેતરમાં બંધ થયેલા IPO",
+    "allotmentLabel": "એલોટમેન્ટ:",
+    "listingLabel": "લિસ્ટિંગ:",
+    "resultAllotted": "એલોટ થયું — {shares} શેર (ડેમો રિઝલ્ટ)",
+    "resultNotAllotted": "એલોટ થયું નથી (ડેમો રિઝલ્ટ)",
+    "resultDemoNote": "ડેમો રિઝલ્ટ — કોઈ રિયલ રજિસ્ટ્રાર ડેટા જોડાયેલ નથી."
+  },
+  "calendar": {
+    "subtitle": "કોઈ તારીખ પર ટેપ કરો, તે દિવસના ઇવેન્ટ જુઓ.",
+    "selectedDay": "પસંદ કરેલો દિવસ",
+    "open": "ખુલ્લું",
+    "close": "બંધ",
+    "allotment": "એલોટમેન્ટ",
+    "listing": "લિસ્ટિંગ",
+    "noEvents": "આ દિવસે કોઈ ઇવેન્ટ નથી.",
+    "prevMonth": "પાછલો મહિનો",
+    "nextMonth": "આગલો મહિનો",
+    "weekNote": "સોમ – રવિ • ડમી તારીખો",
+    "goFeatured": "{date} — ફીચર્ડ દિવસ પર જાવ",
+    "examplePrefix": "ઉદાહરણ:",
+    "dayDetail": "આ દિવસના IPO — પૂરી ડિટેઇલ",
+    "priceBand": "પ્રાઇસ બેન્ડ",
+    "lotSize": "લોટ સાઇઝ",
+    "issueSize": "ઇશ્યૂ સાઇઝ",
+    "openClose": "ઓપન – ક્લોઝ",
+    "details": "ડિટેઇલ",
+    "mainboard": "મેઇનબોર્ડ",
+    "sme": "SME"
+  },
+  "performance": {
+    "subtitle": "ઇશ્યૂ પ્રાઇસથી લઈને આજ સુધી — કોણ આગળ, કોણ પાછળ?",
+    "bestFromIssue": "ઇશ્યૂથી સૌથી બેસ્ટ",
+    "weakestFromIssue": "ઇશ્યૂથી સૌથી નબળું",
+    "mostStableListing": "સૌથી સ્થિર લિસ્ટિંગ",
+    "note": "ડેમો ડેટા • લીલું = ગેન, લાલ = લોસ • વર્તમાન પ્રાઇસ ફક્ત સંકેતાત્મક."
+  },
+  "news": {
+    "subtitle": "નિયમ, બજાર અને લિસ્ટિંગ — ટૂંકા, સરળ અપડેટ.",
+    "allStories": "બધી સ્ટોરીઝ",
+    "readMore": "વધુ વાંચો",
+    "backToNews": "બધી સ્ટોરીઝ",
+    "publishedOn": "પ્રકાશિત"
+  },
+  "podcast": {
+    "subtitle": "સાંભળીને સમજો — દરેક એપિસોડ ટૂંકો, સરળ અને પ્રીવ્યૂ સાથે.",
+    "subscribeYoutube": "સબસ્ક્રાઇબ • YouTube",
+    "featured": "ફીચર્ડ • એપ {no}",
+    "min": "મિનિટ",
+    "play": "ચલાવો",
+    "moreEpisodes": "વધુ એપિસોડ",
+    "visualNote": "ફક્ત વિઝ્યુઅલ • આ પ્રીવ્યૂમાં સાચું ઓડિયો નથી.",
+    "bellNote": "દર અઠવાડિયે નવો એપિસોડ. Subscribe દબાવવાથી બટનનો સ્ટેટ બદલાશે — આ પ્રીવ્યૂમાં જ રહેશે."
+  },
+  "upcoming": {
+    "fullCalendar": "પૂરું કેલેન્ડર",
+    "setReminder": "રિમાઇન્ડર સેટ કરો",
+    "shares": "શેર",
+    "reminderSet": "રિમાઇન્ડર સેટ! તમને તારીખ યાદ રહેશે."
+  },
+  "faq": {
+    "subtitle": "IPO ના સામાન્ય પ્રશ્નો — UPI મેન્ડેટથી લઈને એલોટમેન્ટ સુધી. કોઈ પણ પ્રશ્ન પર ટેપ કરીને ઉત્તર જુઓ.",
+    "stillDoubt": "હજી પણ શંકા છે?",
+    "doubtHint": "IPO ગ્લોસરી અને એલોટમેન્ટ ગાઇડમાં સ્ટેપ-બાય-સ્ટેપ સમજાવ્યું છે.",
+    "noFaqs": "હાલ કોઈ FAQ નથી."
+  },
+  "footer": {
+    "about": "IPO, લિસ્ટિંગ અને બજારની સરળ, પ્રામાણિક માહિતી.",
+    "openIpos": "ઓપન IPO",
+    "performance": "લિસ્ટિંગ પર્ફોર્મન્સ",
+    "allotment": "એલોટમેન્ટ",
+    "explore": "એક્સપ્લોર",
+    "upcomingIpos": "આવનાર IPO",
+    "recentlyListed": "તાજેતરમાં લિસ્ટેડ",
+    "news": "ન્યૂઝ",
+    "learn": "શીખો",
+    "ipoBasics": "IPO બેઝિક્સ",
+    "allotmentCheck": "એલોટમેન્ટ ચેક",
+    "glossary": "ગ્લોસરી",
+    "newsletterTitle": "રોજિંદો IPO એલર્ટ જોઈએ?",
+    "newsletterSubtitle": "દર સવારે ઓપન IPO નો ટૂંકો સારાંશ — સ્પામ વગર.",
+    "newsletterCta": "ડેઇલી સારાંશ મેળવો",
+    "newsletterDone": "સબસ્ક્રાઇબ થઈ ગયું! હવે દર સવારે સારાંશ આવશે.",
+    "emailPlaceholder": "aap@email.com",
+    "copyright": "© {year} MoneyNaama",
+    "aboutLink": "અમારા વિશે",
+    "privacy": "પ્રાઇવસી",
+    "terms": "શરતો",
+    "contact": "સંપર્ક",
+    "disclaimer": "અસ્વીકરણ: આ રોકાણ સલાહ નથી.",
+    "ipoList": "IPO યાદી",
+    "calendar": "કેલેન્ડર"
+  },
+  "common": {
+    "dummyNote": "ડેમો ડેટા • રોકાણ પહેલાં પ્રોસ્પેક્ટસ વાંચો.",
+    "noData": "હાલ કોઈ ડેટા નથી.",
+    "loading": "લોડ થઈ રહ્યું છે...",
+    "language": "ભાષા",
+    "viewSite": "સાઇટ જુઓ",
+    "viewUpcoming": "આવનાર IPO જુઓ",
+    "fullCalendar": "પૂરું IPO કેલેન્ડર"
+  },
+  "pages": {
+    "openIpos": {
+      "title": "ઓપન IPO — લાઇવ મેઇનબોર્ડ અને SME ઇશ્યૂ",
+      "subtitle": "અત્યારે ખુલ્લા બધા IPO — પ્રાઇસ બેન્ડ, લોટ સાઇઝ અને સબસ્ક્રિપ્શન સાથે."
+    },
+    "upcoming": {
+      "title": "આવનાર IPO — DRHP ફાઇલ અને ટૂંક સમયે આવનાર",
+      "subtitle": "આવનાર IPO ની પૂરી યાદી — તારીખો, પ્રાઇસ બેન્ડ અને ઇશ્યૂ સાઇઝ સાથે."
+    },
+    "recentlyListed": {
+      "title": "તાજેતરમાં લિસ્ટેડ IPO — લિસ્ટિંગ ગેન અને લોસ",
+      "subtitle": "તાજેતરની લિસ્ટિંગનું પર્ફોર્મન્સ — ઇશ્યૂ પ્રાઇસથી લિસ્ટિંગ પ્રાઇસ સુધી."
+    },
+    "allotment": {
+      "title": "IPO એલોટમેન્ટ સ્ટેટસ — ઓનલાઇન ચેક કરો",
+      "subtitle": "PAN અથવા એપ્લિકેશન નંબરથી એલોટમેન્ટ સ્ટેટસ ચેક કરો."
+    },
+    "calendar": {
+      "title": "IPO કેલેન્ડર — ખુલવા, બંધ થવા, એલોટમેન્ટ અને લિસ્ટિંગ તારીખો",
+      "subtitle": "મહિનાભરના IPO ઇવેન્ટ એક જગ્યાએ — કોઈ પણ તારીખના ઇવેન્ટ જુઓ."
+    },
+    "performance": {
+      "title": "IPO પર્ફોર્મન્સ — લિસ્ટેડ IPO ના ગેન અને લોસ",
+      "subtitle": "ઇશ્યૂ પ્રાઇસથી આજ સુધી — દરેક લિસ્ટેડ IPO નું પૂરું પર્ફોર્મન્સ."
+    },
+    "news": {
+      "title": "IPO ન્યૂઝ — તાજી સ્ટોરીઝ અને અપડેટ",
+      "subtitle": "IPO બજારની તાજી અપડેટ — ટૂંકી અને સરળ."
+    },
+    "podcast": {
+      "title": "IPO પોડકાસ્ટ — સાંભળીને સમજો",
+      "subtitle": "દરેક એપિસોડ ટૂંકો, સરળ અને ઉપયોગી — IPO ની દુનિયા સમજો."
+    },
+    "faq": {
+      "title": "IPO FAQ — પ્રશ્ન, સીધા ઉત્તર",
+      "subtitle": "IPO ના સામાન્ય પ્રશ્નોના સીધા ઉત્તર."
+    },
+    "glossary": {
+      "title": "IPO ગ્લોસરી — દરેક ટર્મની સરળ વ્યાખ્યા",
+      "subtitle": "IPO ની દુનિયાના મહત્વના ટર્મ્સ — સરળ ભાષામાં.",
+      "searchPlaceholder": "ટર્મ શોધો..."
+    },
+    "basics": {
+      "title": "IPO બેઝિક્સ — સ્ટેપ બાય સ્ટેપ ગાઇડ",
+      "subtitle": "IPO ની દુનિયામાં નવા છો? અહીંથી શરૂ કરો.",
+      "readArticle": "આર્ટિકલ વાંચો"
+    },
+    "about": {
+      "title": "MoneyNaama વિશે",
+      "subtitle": "દરેક IPO નું એક સાફ-સાફ પેજ — આ જ અમારું મિશન છે."
+    },
+    "contact": {
+      "title": "MoneyNaama નો સંપર્ક કરો",
+      "subtitle": "પ્રશ્ન, ફીડબેક અથવા સૂચન — અમને લખો."
+    },
+    "privacy": {
+      "title": "પ્રાઇવસી પોલિસી",
+      "subtitle": "તમારો ડેટા તમારો — અમારી પ્રાઇવસી પોલિસી વાંચો."
+    },
+    "terms": {
+      "title": "ઉપયોગની શરતો",
+      "subtitle": "MoneyNaama વાપરવાના નિયમો."
+    },
+    "notFound": {
+      "title": "પેજ મળ્યું નથી",
+      "subtitle": "જે પેજ શોધી રહ્યા છો તે અસ્તિત્વમાં નથી.",
+      "back": "હોમ પર પાછા જાવ"
+    }
+  },
+  "ipoDetail": {
+    "priceBand": "પ્રાઇસ બેન્ડ",
+    "lotSize": "લોટ સાઇઝ",
+    "issueSize": "ઇશ્યૂ સાઇઝ",
+    "openDate": "ખુલવાની તારીખ",
+    "closeDate": "બંધ થવાની તારીખ",
+    "allotmentDate": "એલોટમેન્ટ તારીખ",
+    "listingDate": "લિસ્ટિંગ તારીખ",
+    "category": "કેટેગરી",
+    "industry": "ઇન્ડસ્ટ્રી",
+    "registrar": "રજિસ્ટ્રાર",
+    "website": "વેબસાઇટ",
+    "about": "કંપની વિશે",
+    "subscription": "સબસ્ક્રિપ્શન",
+    "qib": "QIB",
+    "nii": "NII",
+    "rii": "RII",
+    "total": "કુલ",
+    "timeline": "એલોટમેન્ટ સફર",
+    "status": "સ્ટેટસ",
+    "notFound": "IPO મળ્યું નથી",
+    "back": "પાછા જાવ"
+  },
+  "header": {
+    "marketOpen": "બજાર ખુલ્લું"
+  },
+  "one": {
+    "liveLine": "લાઇવ — ફક્ત મેઇનબોર્ડ IPO",
+    "liveUpdated": "આજે અપડેટ થયું",
+    "badge": "ભારતનું મેઇનબોર્ડ IPO ટ્રેકર",
+    "h1l2": "એક જગ્યાએ.",
+    "h1l2b": "લાઇવ અપડેટ,",
+    "h1l3": "સબસ્ક્રિપ્શન અને એલોટમેન્ટ.",
+    "searchTitle": "IPO શોધો",
+    "searchPh": "IPO નું નામ લખો — જેમ કે Sharma Energy.",
+    "searchBtn": "IPO શોધો",
+    "listingPerf": "લિસ્ટિંગ પર્ફોર્મન્સ",
+    "trending": "ટ્રેન્ડિંગ:",
+    "highlight": "આજનું હાઇલાઇટ",
+    "viewFull": "પૂરી ડિટેઇલ જુઓ",
+    "allotWord": "એલોટમેન્ટ",
+    "listWord": "લિસ્ટિંગ",
+    "statOpen": "ઓપન",
+    "statOpenSub": "અત્યારે અરજી કરી શકો છો",
+    "statUpcoming": "આગામી",
+    "statUpSub": "આ મહિને ક્લોઝિંગ",
+    "statListed": "લિસ્ટેડ",
+    "statListedSub": "પર્ફોર્મન્સ જુઓ",
+    "statCr": "ઇશ્યૂ સાઇઝ",
+    "statCrSub": "આ મહિનાની કુલ ઇશ્યૂ સાઇઝ",
+    "statOpenNow": "અત્યારે ઓપન",
+    "statOpenNowSub": "અત્યારે અરજી કરી શકો છો",
+    "statTopSub": "ટોપ સબસ્ક્રિપ્શન",
+    "statTopSubSub": "સૌથી વધુ સબસ્ક્રાઇબ્ડ",
+    "statBestListing": "બેસ્ટ લિસ્ટિંગ",
+    "statBestListingSub": "સૌથી સરસ લિસ્ટિંગ ગેન",
+    "statLargestIssue": "સૌથી મોટો ઇશ્યૂ",
+    "statLargestIssueSub": "સૌથી મોટો ઇશ્યૂ સાઇઝ",
+    "s1t": "મેઇનબોર્ડ IPO યાદી",
+    "s1s": "ઓપન + આવનાર + બંધ — પૂરી યાદી",
+    "viewAll": "બધા IPO જુઓ",
+    "s2t": "ઓપન IPO",
+    "s2s": "અત્યારે અરજી કરી શકો છો, છેલ્લી તારીખ ન ચૂકો",
+    "allOpen": "બધા ઓપન IPO",
+    "s3t": "આવનાર IPO",
+    "s3s": "તારીખ નક્કી થઈ છે, કિંમત હજી જાહેર થવાની છે",
+    "allUpcoming": "બધા આવનાર",
+    "notify": "મને જણાવો",
+    "notified": "જણાવ્યું ✓",
+    "details": "વિગત",
+    "tba": "—",
+    "tbaFull": "જાહેર થવાનું બાકી",
+    "noRows": "કોઈ IPO મળ્યું નથી.",
+    "colName": "IPO નામ",
+    "colDates": "DATE",
+    "colPrice": "કિંમત બેન્ડ",
+    "colLot": "લોટ સાઇઝ",
+    "colIssue": "ઇશ્યૂ સાઇઝ",
+    "colSub": "સબસ્ક્રિપ્શન",
+    "colStatus": "સ્થિતિ",
+    "colIssuePrice": "ઇશ્યૂ કિંમત",
+    "colListingPrice": "લિસ્ટિંગ કિંમત",
+    "colListingGain": "લિસ્ટિંગ લાભ",
+    "colCurrent": "વર્તમાન કિંમત",
+    "colGainIssue": "ઇશ્યૂથી લાભ",
+    "s4t": "IPO સબસ્ક્રિપ્શન સ્થિતિ",
+    "s4s": "QIB / NII / RII અલગ-અલગ",
+    "liveSub": "લાઇવ સબસ્ક્રિપ્શન",
+    "total": "કુલ",
+    "notOpen": "અત્યારે ખુલ્લું નથી",
+    "subStarts": "સબસ્ક્રિપ્શન ટૂંક સમયે શરૂ થશે",
+    "s5t": "IPO એલોટમેન્ટ સ્થિતિ — એલોટમેન્ટ ચેક કરો",
+    "s5s": "રજિસ્ટ્રારની અધિકૃત સાઇટ પર એલોટમેન્ટ સ્થિતિ ચેક કરો",
+    "allAllotment": "બધા એલોટમેન્ટ",
+    "selectIpo": "IPO પસંદ કરો",
+    "panPh": "PAN / એપ્લિકેશન નંબર / ID",
+    "checkBtn": "એલોટમેન્ટ ચેક કરો",
+    "checkRegistrar": "રજિસ્ટ્રાર પર ચેક કરો",
+    "recentlyClosed": "તાજેતરમાં બંધ",
+    "s6t": "IPO કેલેન્ડર",
+    "s6s": "ઓપન • ક્લોઝ • એલોટમેન્ટ • લિસ્ટિંગ — એક કેલેન્ડરમાં",
+    "fullCal": "પૂરું કેલેન્ડર",
+    "s7t": "લિસ્ટેડ IPO પર્ફોર્મન્સ — લિસ્ટિંગ પછી શું થયું?",
+    "s7s": "ઇશ્યૂ કિંમત વિરુદ્ધ લિસ્ટિંગ વિરુદ્ધ વર્તમાન કિંમત",
+    "allListed": "બધા લિસ્ટેડ IPO",
+    "s8t": "IPO સમાચાર અને અપડેટ",
+    "s8s": "ઓપનિંગ, ક્લોઝિંગ, એલોટમેન્ટ, લિસ્ટિંગ — બધું અપડેટ",
+    "allNews": "બધા સમાચાર",
+    "readMin": "{n} મિનિટ વાંચો",
+    "s9t": "IPO પોડકાસ્ટ — MoneyNaama",
+    "s9s": "સાંભળીને સમજો, વાંચવાનો સમય ન હોય તો",
+    "allEps": "બધા એપિસોડ",
+    "viewAllEps": "બધા એપિસોડ જુઓ",
+    "closePlayer": "પ્લેયર બંધ કરો",
+    "noEps": "હાલ કોઈ એપિસોડ નથી.",
+    "play": "ચલાવો",
+    "pause": "થોભાવો",
+    "s10t": "IPO બેઝિક્સ + FAQ",
+    "s10s": "નવા લોકો માટે — IPO શું હોય છે?",
+    "basicsH": "IPO બેઝિક્સ",
+    "faqH": "FAQ",
+    "subStartsPre": "સબસ્ક્રિપ્શન",
+    "subStartsPost": "થી શરૂ થશે",
+    "colOpenClose": "ઓપન – ક્લોઝ"
+  }
+}

@@ -3,7 +3,6 @@
 import { useSectionText, useSettings } from "./SettingsContext";
 
 interface Props {
-  num?: string;
   /** settings override key base, e.g. "sec.home.s4" — title/sub/content/CTA DB se configurable */
   secKey?: string;
   title: string;
@@ -12,12 +11,12 @@ interface Props {
 }
 
 /**
- * IPOSURE1 numbered heading: red left bar + "N. Title" + chhota subtitle,
- * right side me section link. `secKey` diya ho to title/subtitle DB settings
- * (settings table, `sec.*` keys) se override ho sakte hain — admin → Settings.
- * Extra content line + CTA button sirf tab dikhte hain jab admin ne set kiye ho.
+ * IPOSURE1 section heading: red left bar + title + chhota subtitle, right side me section
+ * link. `secKey` diya ho to title/subtitle DB settings (settings table, `sec.*` keys) se
+ * override ho sakte hain — admin → Settings. Extra content line + CTA button sirf tab dikhte
+ * hain jab admin ne set kiye ho.
  */
-export default function SectionHeading({ num, secKey, title, subtitle, right }: Props) {
+export default function SectionHeading({ secKey, title, subtitle, right }: Props) {
   const s = useSettings();
   const finalTitle = useSectionText(secKey ? `${secKey}.title` : "\u0000none", title);
   const finalSub = useSectionText(secKey ? `${secKey}.sub` : "\u0000none", subtitle ?? "");
@@ -30,7 +29,7 @@ export default function SectionHeading({ num, secKey, title, subtitle, right }: 
     <div className="flex flex-wrap items-end justify-between gap-3">
       <div className="min-w-0 border-l-4 border-brand pl-3.5">
         <h2 className="text-[20px] font-extrabold tracking-tight text-ink break-words">
-          {num ? `${num}. ${finalTitle}` : finalTitle}
+          {finalTitle}
         </h2>
         {finalSub && <p className="mt-1 text-[11px] text-muted break-words">{finalSub}</p>}
         {finalContent && <p className="mt-1 text-xs text-ink/80 break-words">{finalContent}</p>}

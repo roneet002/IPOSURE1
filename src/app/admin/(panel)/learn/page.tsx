@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { apiFetch, useRole } from "@/lib/admin-client";
 import RichTextEditor from "@/components/admin/RichTextEditor";
+import SheetImport from "@/components/admin/SheetImport";
 
 interface Article {
   id: number;
@@ -74,6 +75,7 @@ export default function LearnAdminPage() {
       <h1 className="font-black text-xl text-ink">Learn Articles</h1>
       <p className="text-sm text-muted mt-1">IPO Basics ke articles.</p>
       {error && <p className="text-sm font-bold text-loss mt-3">{error}</p>}
+      <SheetImport resource="learn" label="IPO Basics" />
 
       <form onSubmit={save} className="bg-white border border-line rounded-xl p-5 mt-4 grid sm:grid-cols-2 gap-3">
         <p className="font-black text-sm text-ink sm:col-span-2">{editing === null ? "Add article" : `Editing #${editing}`}</p>

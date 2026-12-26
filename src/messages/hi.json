@@ -38,39 +38,39 @@
   },
   "sections": {
     "openIpos": {
-      "eyebrow": "01 — अभी खुले",
+      "eyebrow": "अभी खुले",
       "title": "ओपन IPO"
     },
     "allotment": {
-      "eyebrow": "02 — अलॉटमेंट ट्रैकर",
+      "eyebrow": "अलॉटमेंट ट्रैकर",
       "title": "IPO अलॉटमेंट स्टेटस"
     },
     "calendar": {
-      "eyebrow": "03 — मंथ व्यू",
+      "eyebrow": "मंथ व्यू",
       "title": "IPO कैलेंडर"
     },
     "performance": {
-      "eyebrow": "04 — लिस्टिंग के बाद",
+      "eyebrow": "लिस्टिंग के बाद",
       "title": "लिस्टेड IPO परफॉर्मेंस"
     },
     "news": {
-      "eyebrow": "05 — स्टोरीज़",
+      "eyebrow": "स्टोरीज़",
       "title": "IPO न्यूज़"
     },
     "podcast": {
-      "eyebrow": "06 — सुनो और सीखो",
+      "eyebrow": "सुनो और सीखो",
       "title": "IPO पॉडकास्ट"
     },
     "upcoming": {
-      "eyebrow": "07 — जल्द आ रहे",
+      "eyebrow": "जल्द आ रहे",
       "title": "अपकमिंग IPO"
     },
     "recentlyListed": {
-      "eyebrow": "08 — लिस्टिंग रिज़ल्ट",
+      "eyebrow": "लिस्टिंग रिज़ल्ट",
       "title": "हाल में लिस्टेड"
     },
     "faq": {
-      "eyebrow": "10 — सवाल-जवाब",
+      "eyebrow": "सवाल-जवाब",
       "title": "सवाल, सीधे जवाब"
     }
   },
@@ -407,6 +407,8 @@
     "s9t": "IPO पॉडकास्ट — MoneyNaama",
     "s9s": "सुन कर समझो, पढ़ने का समय न हो तो",
     "allEps": "सभी एपिसोड",
+    "viewAllEps": "सभी एपिसोड देखें",
+    "closePlayer": "प्लेयर बंद करें",
     "noEps": "अभी कोई एपिसोड नहीं है।",
     "play": "चलाएँ",
     "pause": "रोकें",

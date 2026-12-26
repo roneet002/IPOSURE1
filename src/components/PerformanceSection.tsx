@@ -24,7 +24,6 @@ export default function PerformanceSection({
   return (
     <section>
       <SectionHeading
-        num="7"
         secKey="sec.home.s7"
         title={t("s7t")}
         subtitle={t("s7s")}

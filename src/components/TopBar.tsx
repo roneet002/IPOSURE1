@@ -2,18 +2,18 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
-import { fmtDateShort } from "@/lib/format";
+import { APP_LOCALES, LOCALE_LABELS } from "@/lib/locales";
 
 /**
  * Patli maroon LIVE bar (design ke top par): left me live line,
- * right me language switcher + quick links.
+ * right me language switcher + quick links. `today` server par IST me compute
+ * hota hai (layout.tsx) taaki live par visitor ke timezone se date na badle.
  */
-export default function TopBar() {
+export default function TopBar({ today }: { today: string }) {
   const t = useTranslations();
   const locale = useLocale();
   const router = useRouter();
   const pathname = usePathname();
-  const today = fmtDateShort(new Date().toISOString(), locale);
 
   const switchLocale = (l: string) => router.replace(pathname, { locale: l });
 
@@ -24,22 +24,19 @@ export default function TopBar() {
           <span className="inline-block h-1.5 w-1.5 rounded-full bg-cta" aria-hidden />
           {t("one.liveLine")} • {today} • {t("one.liveUpdated")}
         </p>
-        <p className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => switchLocale("en")}
-            className={`cursor-pointer hover:underline ${locale === "en" ? "underline" : ""}`}
-          >
-            English
-          </button>
-          <span aria-hidden>|</span>
-          <button
-            type="button"
-            onClick={() => switchLocale("hi")}
-            className={`cursor-pointer hover:underline ${locale === "hi" ? "underline" : ""}`}
-          >
-            हिंदी
-          </button>
+        <p className="flex flex-wrap items-center gap-2">
+          {APP_LOCALES.map((l, i) => (
+            <span key={l} className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => switchLocale(l)}
+                className={`cursor-pointer hover:underline ${locale === l ? "underline" : ""}`}
+              >
+                {LOCALE_LABELS[l]}
+              </button>
+              {i < APP_LOCALES.length - 1 && <span aria-hidden>|</span>}
+            </span>
+          ))}
           <span aria-hidden>•</span>
           <Link href="/allotment" className="hover:underline">
             {t("nav.allotment")}

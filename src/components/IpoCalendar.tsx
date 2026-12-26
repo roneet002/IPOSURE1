@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { CalendarEvent, IpoStatus } from "@/lib/types";
-import { monthName, fmtDateShort, fmtPrice } from "@/lib/format";
+import { monthName, fmtDateShort, fmtPrice, localeTag } from "@/lib/format";
 import SectionHeading from "./SectionHeading";
 import { useSectionText } from "./SettingsContext";
 
@@ -75,7 +75,7 @@ export default function IpoCalendar({
   const startOffset = (firstDay.getDay() + 6) % 7; // Monday-first
   const daysInMonth = new Date(year, month, 0).getDate();
   const monthLabel = monthName(year, month, locale);
-  const monthShort = new Date(year, month - 1, 1).toLocaleDateString(locale === "hi" ? "hi-IN" : "en-IN", {
+  const monthShort = new Date(year, month - 1, 1).toLocaleDateString(localeTag(locale), {
     month: "short",
   });
 
@@ -107,7 +107,7 @@ export default function IpoCalendar({
   }
   const selectedLabel =
     picked !== null
-      ? new Date(year, month - 1, picked).toLocaleDateString(locale === "hi" ? "hi-IN" : "en-IN", {
+      ? new Date(year, month - 1, picked).toLocaleDateString(localeTag(locale), {
           weekday: "long",
           day: "numeric",
           month: "long",
@@ -118,7 +118,6 @@ export default function IpoCalendar({
   return (
     <section>
       <SectionHeading
-        num="6"
         title={`${s6t} — ${monthLabel}`}
         subtitle={s6s}
         right={

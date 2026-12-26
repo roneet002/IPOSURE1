@@ -49,7 +49,6 @@ export default function AllotmentChecker({ ipos, initialSlug }: { ipos: Ipo[]; i
   return (
     <section>
       <SectionHeading
-        num="5"
         secKey="sec.home.s5"
         title={t("s5t")}
         subtitle={t("s5s")}

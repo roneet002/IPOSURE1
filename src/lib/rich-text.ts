@@ -77,11 +77,22 @@ const OWN_IMAGE_SRC = /^(\/uploads\/|https:\/\/[a-z0-9-]+\.public\.blob\.vercel-
 export const RICH_TEXT_MAX_CHARS = 200_000;
 
 /**
- * Hosts that count as this site. `seo.ts` cannot be imported here — it imports this file — so this
- * list is kept in step with its `PRODUCTION_HOSTS` by hand. `localhost:3000` is included so a link
- * typed while editing on a laptop is still recognised as internal after deployment.
+ * Hosts that count as this site, derived from NEXT_PUBLIC_SITE_URL so an internal link stays
+ * internal on whatever domain the project is deployed to. The laptop ports are included so a link
+ * typed while editing locally is still recognised as internal after deployment.
  */
-const OWN_HOSTS = new Set(["aajkamarket.com", "www.aajkamarket.com", "localhost:3000"]);
+const OWN_HOSTS = (() => {
+  const hosts = new Set(["localhost:3001", "localhost:3000", "127.0.0.1:3001"]);
+  const base = process.env.NEXT_PUBLIC_SITE_URL;
+  if (base) {
+    try {
+      hosts.add(new URL(base).host.toLowerCase());
+    } catch {
+      /* an unusable site URL just leaves the localhost defaults */
+    }
+  }
+  return hosts;
+})();
 
 /** A root-relative path, a fragment, or an absolute URL that lands on our own domain. */
 function isOwnLinkHref(href: string): boolean {

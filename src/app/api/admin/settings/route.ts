@@ -2,8 +2,32 @@ import { NextRequest } from "next/server";
 import { fail, ok, readBody, requireAuth } from "@/lib/api-helpers";
 import { query } from "@/lib/db";
 import { SECTION_KEY_RE } from "@/lib/content-manifest";
+import { APP_LOCALES } from "@/lib/locales";
 
 export const dynamic = "force-dynamic";
+
+/** Localized settings bases — each is stored as `<base>.<locale>` for all 4 route locales. */
+const LOCALIZED_BASES = [
+  "hero_eyebrow", "hero_title", "hero_subtitle", "hero_cta_primary", "hero_cta_secondary",
+  "announcement_bar", "footer_about", "newsletter_title", "newsletter_subtitle", "disclaimer",
+  "seo_title", "seo_description",
+  // Footer column headings + link blocks + join-channels card
+  "footer.marketHeading", "footer.brokerHeading", "footer.companyHeading", "footer.guidesHeading",
+  "footer.toolsHeading", "footer.marketLinks", "footer.brokerLinks",
+  "footer.communityHeading", "footer.communityNote",
+  // Legal / disclaimer block
+  "legal.disclaimerTitle", "legal.disclaimer", "legal.sourcesTitle", "legal.sources",
+  "legal.riskTitle", "legal.risk", "legal.copyright",
+];
+
+/** Non-localized (single value) settings. `announcement_bar` bare kept for backward compat. */
+const BARE_KEYS = [
+  "site_name", "tagline", "contact_email", "contact_phone", "contact_address", "socials",
+  "announcement_bar",
+];
+
+const ALLOWED: Set<string> = new Set(BARE_KEYS);
+for (const base of LOCALIZED_BASES) for (const l of APP_LOCALES) ALLOWED.add(`${base}.${l}`);
 
 export async function GET() {
   const auth = await requireAuth({ minRole: "admin" });
@@ -23,21 +47,8 @@ export async function PUT(req: NextRequest) {
   } catch {
     return fail("Invalid JSON body");
   }
-  const allowed = [
-    "site_name", "tagline",
-    "hero_eyebrow.en", "hero_eyebrow.hi", "hero_title.en", "hero_title.hi",
-    "hero_subtitle.en", "hero_subtitle.hi",
-    "hero_cta_primary.en", "hero_cta_primary.hi",
-    "hero_cta_secondary.en", "hero_cta_secondary.hi",
-    "announcement_bar", "footer_about.en", "footer_about.hi",
-    "newsletter_title.en", "newsletter_title.hi",
-    "newsletter_subtitle.en", "newsletter_subtitle.hi",
-    "disclaimer.en", "disclaimer.hi",
-    "contact_email", "contact_phone", "contact_address", "socials",
-    "seo_title.en", "seo_title.hi", "seo_description.en", "seo_description.hi",
-  ];
   for (const key of Object.keys(body)) {
-    const allowedKey = allowed.includes(key) || SECTION_KEY_RE.test(key);
+    const allowedKey = ALLOWED.has(key) || SECTION_KEY_RE.test(key);
     if (allowedKey && body[key] !== undefined) {
       await query(
         `INSERT INTO settings (skey, sval) VALUES (:k,:v)

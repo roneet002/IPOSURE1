@@ -49,11 +49,18 @@ Future mobile app inhi endpoints ko use karegi — isliye koi bhi page-scrape na
 | GET/PUT | `/api/admin/timeline/[ipoId]` | editor+ | Timeline steps read / bulk update |
 | GET/POST | `/api/admin/news`, `/glossary`, `/faqs`, `/learn`, `/podcasts` | editor+ | List / create |
 | PUT/DELETE | `/api/admin/news/[id]` etc. | editor+ / admin+ | Update / delete |
-| GET/PUT | `/api/admin/settings` | admin+ | Settings read / bulk save |
+| GET/PUT | `/api/admin/settings` | admin+ | Settings read / bulk save (4-locale localized keys) |
 | GET | `/api/admin/stats` | admin+ | Dashboard counts |
 | GET | `/api/admin/subscribers` | admin+ | Newsletter subscribers |
+| DELETE | `/api/admin/subscribers/[id]` | admin+ | Subscriber delete |
+| GET | `/api/admin/sheet?resource=` | editor+ | Section ka live data .xlsx me download |
+| POST | `/api/admin/sheet` | editor+ | Excel import (multipart: `resource`, `mode=preview\|apply`, `file`) |
+| POST | `/api/upload` | editor+ | Rich-text editor image upload (multipart `file`) |
 | GET/POST | `/api/admin/users` | superadmin | Users list / create |
 | PUT/DELETE | `/api/admin/users/[id]` | superadmin | User update / delete |
+
+`resource` (Excel) = `ipos` / `news` / `podcasts` / `faqs` / `glossary` / `learn`. Import
+preview kuch save nahi karta; `apply` par created/updated/unchanged/failed report milta hai.
 
 Role gate: `editor` = sirf content data-entry (ipos/subs/perf/timeline/news/learn/faqs/
 glossary/podcasts); `admin` = editor + settings/stats/subscribers; `superadmin` = admin + users.

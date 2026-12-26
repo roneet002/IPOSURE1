@@ -13,12 +13,15 @@ export default async function PageHero({
   subtitle,
   secKey,
   locale,
+  parent,
 }: {
   eyebrow?: string;
   title: string;
   subtitle?: string;
   secKey?: string;
   locale?: string;
+  /** Optional middle crumb so detail pages show Home / Section / Title. */
+  parent?: { href: string; label: string };
 }) {
   let finalEyebrow = eyebrow;
   let finalTitle = title;
@@ -34,6 +37,12 @@ export default async function PageHero({
       <div className="container-site py-8 sm:py-10">
         <nav className="text-[11px] font-bold text-goldink mb-3" aria-label="Breadcrumb">
           <Link href="/" className="hover:text-brand">MoneyNaama</Link>
+          {parent && (
+            <>
+              <span className="mx-1.5">/</span>
+              <Link href={parent.href} className="hover:text-brand">{parent.label}</Link>
+            </>
+          )}
           <span className="mx-1.5">/</span>
           <span className="text-ink">{finalTitle}</span>
         </nav>

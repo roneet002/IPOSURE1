@@ -75,7 +75,7 @@ export default async function IpoDetailPage({
 
   return (
     <main>
-      <PageHero eyebrow={ipo.industry ?? "IPO"} title={`${ipo.name} IPO`} subtitle={ipo.about ? stripHtml(ipo.about) : undefined} />
+      <PageHero eyebrow={ipo.industry ?? "IPO"} title={`${ipo.name} IPO`} subtitle={ipo.about ? stripHtml(ipo.about) : undefined} parent={{ href: "/open-ipos", label: "IPOs" }} />
 
       <section className="bg-white py-8 border-b border-line">
         <div className="container-site">

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { buildMetadata } from "@/lib/seo";
+import { jsonLdLanguage } from "@/lib/locales";
 import { getLearnBySlug } from "@/lib/queries";
 import { safe } from "@/lib/safe";
 import PageHero from "@/components/PageHero";
@@ -42,13 +43,13 @@ export default async function BasicsArticlePage({
     "@context": "https://schema.org",
     "@type": "Article",
     headline: article.title,
-    inLanguage: locale === "hi" ? "hi" : "en-IN",
+    inLanguage: jsonLdLanguage(locale),
     publisher: { "@type": "Organization", name: "MoneyNaama" },
   };
 
   return (
     <main>
-      <PageHero eyebrow="LEARN • BASICS" title={article.title} subtitle={t("pages.basics.subtitle")} />
+      <PageHero eyebrow="LEARN • BASICS" title={article.title} subtitle={t("pages.basics.subtitle")} parent={{ href: "/basics", label: "IPO Basics" }} />
       <LearnArticleView article={article} backHref="/basics" backLabel={t("pages.basics.title")} />
       <JsonLd data={articleJsonLd} />
     </main>

@@ -39,7 +39,7 @@ export default async function PodcastPage({
       />
       <section className="bg-white py-10 sm:py-14 border-b border-line overflow-x-clip">
         <div className="container-site">
-          <PodcastSection youtube={podcasts.youtube} instagram={podcasts.instagram} />
+          <PodcastSection youtube={podcasts.youtube} instagram={podcasts.instagram} modal />
         </div>
       </section>
     </main>

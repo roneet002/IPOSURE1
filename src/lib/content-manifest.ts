@@ -19,7 +19,7 @@ export interface SectionGroup {
 
 const home = (n: number, name: string): SectionGroup => ({
   page: "Home",
-  section: `${n}. ${name}`,
+  section: name,
   fields: [
     { key: `sec.home.s${n}.title`, label: "Title" },
     { key: `sec.home.s${n}.sub`, label: "Subtitle" },
@@ -72,4 +72,4 @@ export const CONTENT_MANIFEST: SectionGroup[] = [
 
 /** API allowlist ke liye: valid `sec.*` override key pattern. */
 export const SECTION_KEY_RE =
-  /^sec\.(home\.s\d+|page\.[a-zA-Z]+)\.((title|sub|eyebrow|content|cta_label)\.(en|hi)|cta_href)$/;
+  /^sec\.(home\.s\d+|page\.[a-zA-Z]+)\.((title|sub|eyebrow|content|cta_label)\.(en|hi|gu|hinglish)|cta_href)$/;

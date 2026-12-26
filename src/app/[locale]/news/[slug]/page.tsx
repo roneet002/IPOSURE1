@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { buildMetadata } from "@/lib/seo";
+import { jsonLdLanguage } from "@/lib/locales";
 import { getNewsBySlug, getNews } from "@/lib/queries";
 import { safe } from "@/lib/safe";
 import { fmtDate } from "@/lib/format";
@@ -61,7 +62,7 @@ export default async function NewsDetailPage({
     headline: news.title,
     description: news.excerpt ?? "",
     datePublished: news.published_at,
-    inLanguage: locale === "hi" ? "hi" : "en-IN",
+    inLanguage: jsonLdLanguage(locale),
     publisher: { "@type": "Organization", name: "MoneyNaama" },
   };
 
@@ -71,6 +72,7 @@ export default async function NewsDetailPage({
         eyebrow={CATEGORY_LABELS[news.category] ?? "NEWS"}
         title={news.title}
         subtitle={news.excerpt ?? undefined}
+        parent={{ href: "/news", label: "News" }}
       />
       <article className="bg-white py-10 sm:py-14 border-b border-line">
         <div className="container-site max-w-3xl">

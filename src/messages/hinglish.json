@@ -1,0 +1,423 @@
+{
+  "brand": "MoneyNaama",
+  "nav": {
+    "openIpos": "Open IPO",
+    "upcoming": "Aane wale",
+    "recentlyListed": "Haal me listed",
+    "performance": "Performance",
+    "news": "News",
+    "checkAllotment": "Allotment dekho",
+    "menu": "Menu",
+    "faq": "Sawaal-jawaab",
+    "home": "Home",
+    "ipoList": "IPO list",
+    "upcomingIpo": "Aane wale IPO",
+    "allotment": "Allotment",
+    "calendar": "Calendar",
+    "liveIpo": "Live IPO",
+    "tools": "Tools"
+  },
+  "hero": {
+    "ctaPrimary": "Open IPO dekho",
+    "ctaSecondary": "Listing performance",
+    "statOpen": "Abhi khule",
+    "statTopSub": "Top subscription",
+    "statBestListing": "Best listing",
+    "subscription": "SUBSCRIPTION",
+    "activeIpos": "Active IPO",
+    "thisWeek": "Is hafte",
+    "topSubscription": "Top subscription",
+    "bestListingGain": "Best listing gain",
+    "largestIssue": "Sabse bada issue",
+    "priceLot": "Price {min} – {max} • Lot {lot}",
+    "activeListTitle": "SABSE ACTIVE IPO",
+    "gainListTitle": "SABSE ZYADA LISTING GAIN",
+    "pillOpen": "{n} abhi khule",
+    "pillSub": "{v} top subscription",
+    "pillGain": "{v} best listing"
+  },
+  "sections": {
+    "openIpos": {
+      "eyebrow": "ABHI KHULE",
+      "title": "Open IPO"
+    },
+    "allotment": {
+      "eyebrow": "ALLOTMENT TRACKER",
+      "title": "IPO allotment status"
+    },
+    "calendar": {
+      "eyebrow": "MONTH VIEW",
+      "title": "IPO calendar"
+    },
+    "performance": {
+      "eyebrow": "LISTING KE BAAD",
+      "title": "Listed IPO performance"
+    },
+    "news": {
+      "eyebrow": "STORIES",
+      "title": "IPO news"
+    },
+    "podcast": {
+      "eyebrow": "SUNO AUR SEEKHO",
+      "title": "IPO podcast"
+    },
+    "upcoming": {
+      "eyebrow": "JALD AA RAHE",
+      "title": "Aane wale IPO"
+    },
+    "recentlyListed": {
+      "eyebrow": "LISTING RESULT",
+      "title": "Haal me listed"
+    },
+    "faq": {
+      "eyebrow": "SAWAAL-JAWAAB",
+      "title": "Sawaal, seedhe jawaab"
+    }
+  },
+  "table": {
+    "company": "Company",
+    "price": "Price",
+    "lot": "Lot",
+    "dates": "Dates",
+    "subscription": "Subscription",
+    "action": "Action",
+    "viewDetails": "Detail dekho",
+    "search": "IPO khojo...",
+    "ipoName": "IPO ka naam",
+    "issuePrice": "Issue price",
+    "listingPrice": "Listing price",
+    "listingGain": "Listing gain %",
+    "currentPrice": "Current price",
+    "gainFromIssue": "Issue se gain %",
+    "gainLoss": "Gain / Loss",
+    "listedOn": "Listed",
+    "topGainers": "Top gainers",
+    "topLosers": "Top losers",
+    "all": "Sabhi",
+    "searchOpen": "Open IPO khojo…",
+    "searchListed": "Listed company khojo…"
+  },
+  "badges": {
+    "mainboard": "Mainboard",
+    "sme": "SME",
+    "hot": "Hot",
+    "new": "Naya",
+    "trending": "Trending",
+    "value": "Value",
+    "tech": "Tech",
+    "drhpFiled": "DRHP file hua",
+    "comingSoon": "Jald aa raha",
+    "watchlist": "Watchlist",
+    "open": "OPEN",
+    "upcoming": "AANE WALE",
+    "listed": "LISTED",
+    "closed": "BAND"
+  },
+  "allotment": {
+    "subtitle": "IPO chuno aur registrar ki official site par allotment status dekho.",
+    "demoBadge": "Registrar redirect • PAN save nahi hota",
+    "title": "Apna allotment dekho",
+    "privacyNote": "Hum PAN ya koi bhi detail apne server par save nahi karte — check registrar ki site par hota hai.",
+    "selectIpo": "IPO chuno",
+    "pan": "PAN / Application No",
+    "panPlaceholder": "PAN ya Application No",
+    "checkStatus": "Status dekho",
+    "checkRegistrar": "Registrar par check karo",
+    "tip": "Tip: Registrar ki official site par allotment status verify kiya ja sakta hai.",
+    "journey": "Allotment journey —",
+    "recentlyClosed": "Haal me band hue IPO",
+    "allotmentLabel": "Allotment:",
+    "listingLabel": "Listing:",
+    "resultAllotted": "Allot hua — {shares} shares (demo result)",
+    "resultNotAllotted": "Allot nahi hua (demo result)",
+    "resultDemoNote": "Demo result — koi real registrar data connect nahi hai."
+  },
+  "calendar": {
+    "subtitle": "Kisi date par tap karo, us din ke events dekho.",
+    "selectedDay": "CHUNA HUA DIN",
+    "open": "Khula",
+    "close": "Band",
+    "allotment": "Allotment",
+    "listing": "Listing",
+    "noEvents": "Is din koi event nahi hai.",
+    "prevMonth": "Pichhla mahina",
+    "nextMonth": "Agla mahina",
+    "weekNote": "Som – Ravi • Dummy dates",
+    "goFeatured": "{date} — featured din par jao",
+    "examplePrefix": "Example:",
+    "dayDetail": "Is din ke IPO — poori detail",
+    "priceBand": "Price band",
+    "lotSize": "Lot size",
+    "issueSize": "Issue size",
+    "openClose": "Open – Close",
+    "details": "Detail",
+    "mainboard": "Mainboard",
+    "sme": "SME"
+  },
+  "performance": {
+    "subtitle": "Issue price se lekar aaj tak — kaun aage, kaun peeche?",
+    "bestFromIssue": "ISSUE SE SABSE BEST",
+    "weakestFromIssue": "ISSUE SE SABSE KAMZOR",
+    "mostStableListing": "SABSE STABLE LISTING",
+    "note": "Dummy data • Hara = gain, Laal = loss • Current price sirf indicative."
+  },
+  "news": {
+    "subtitle": "Rules, market aur listing — chhoti, simple updates.",
+    "allStories": "Sabhi stories",
+    "readMore": "Aur padho",
+    "backToNews": "Sabhi stories",
+    "publishedOn": "Published"
+  },
+  "podcast": {
+    "subtitle": "Sun ke samjho — har episode chhota, simple aur preview ke saath.",
+    "subscribeYoutube": "Subscribe • YouTube",
+    "featured": "FEATURED • EP {no}",
+    "min": "min",
+    "play": "Chalao",
+    "moreEpisodes": "Aur episodes",
+    "visualNote": "Sirf visual • Is preview me real audio nahi.",
+    "bellNote": "Har hafte naya episode. Subscribe dabane se button ka state badlega — yeh preview me hi rahega."
+  },
+  "upcoming": {
+    "fullCalendar": "Poora calendar",
+    "setReminder": "Reminder set karo",
+    "shares": "shares",
+    "reminderSet": "Reminder set! Aapko date yaad rahegi."
+  },
+  "faq": {
+    "subtitle": "IPO ke common sawaal — UPI mandate se lekar allotment tak. Kisi bhi sawaal par tap karke jawaab dekho.",
+    "stillDoubt": "Abhi bhi doubt hai?",
+    "doubtHint": "IPO glossary aur allotment guide me step-by-step samjhaya gaya hai.",
+    "noFaqs": "Abhi koi FAQ nahi hai."
+  },
+  "footer": {
+    "about": "IPO, listing aur market ki simple, honest jaankari.",
+    "openIpos": "Open IPO",
+    "performance": "Listing performance",
+    "allotment": "Allotment",
+    "explore": "EXPLORE",
+    "upcomingIpos": "Aane wale IPO",
+    "recentlyListed": "Haal me listed",
+    "news": "News",
+    "learn": "SEEKHO",
+    "ipoBasics": "IPO basics",
+    "allotmentCheck": "Allotment check",
+    "glossary": "Glossary",
+    "newsletterTitle": "Rozana IPO alert chahiye?",
+    "newsletterSubtitle": "Har subah open IPO ka chhota summary — bina spam ke.",
+    "newsletterCta": "Daily summary pao",
+    "newsletterDone": "Subscribe ho gaya! Ab har subah summary aayega.",
+    "emailPlaceholder": "aap@email.com",
+    "copyright": "© {year} MoneyNaama",
+    "aboutLink": "Hamare baare me",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "contact": "Contact",
+    "disclaimer": "Disclaimer: Yeh investment advice nahi hai.",
+    "ipoList": "IPO list",
+    "calendar": "Calendar"
+  },
+  "common": {
+    "dummyNote": "Dummy data • Invest karne se pehle prospectus padho.",
+    "noData": "Abhi koi data nahi hai.",
+    "loading": "Load ho raha hai...",
+    "language": "Language",
+    "viewSite": "Site dekho",
+    "viewUpcoming": "Aane wale IPO dekho",
+    "fullCalendar": "Poora IPO calendar"
+  },
+  "pages": {
+    "openIpos": {
+      "title": "Open IPO — Live Mainboard aur SME Issue",
+      "subtitle": "Abhi khule sabhi IPO — price band, lot size aur subscription ke saath."
+    },
+    "upcoming": {
+      "title": "Aane wale IPO — DRHP File aur Jald Aane wale",
+      "subtitle": "Aane wale IPO ki poori list — dates, price band aur issue size ke saath."
+    },
+    "recentlyListed": {
+      "title": "Haal me Listed IPO — Listing Gain aur Loss",
+      "subtitle": "Haal ki listings ka performance — issue price se listing price tak."
+    },
+    "allotment": {
+      "title": "IPO Allotment Status — Online Check karo",
+      "subtitle": "PAN ya application number se allotment status check karo."
+    },
+    "calendar": {
+      "title": "IPO Calendar — Open, Close, Allotment aur Listing Dates",
+      "subtitle": "Mahine bhar ke IPO events ek jagah — kisi bhi date ke events dekho."
+    },
+    "performance": {
+      "title": "IPO Performance — Listed IPO Gain aur Loss",
+      "subtitle": "Issue price se aaj tak — har listed IPO ka poora performance."
+    },
+    "news": {
+      "title": "IPO News — Latest Stories aur Updates",
+      "subtitle": "IPO market ki latest updates — chhoti aur simple."
+    },
+    "podcast": {
+      "title": "IPO Podcast — Sun ke Samjho",
+      "subtitle": "Har episode chhota, simple aur useful — IPO ki duniya samjho."
+    },
+    "faq": {
+      "title": "IPO FAQ — Sawaal, Seedhe Jawaab",
+      "subtitle": "IPO ke common sawaalon ke seedhe jawaab."
+    },
+    "glossary": {
+      "title": "IPO Glossary — Har Term ki Aasaan Definition",
+      "subtitle": "IPO ki duniya ke important terms — aasaan bhasha me.",
+      "searchPlaceholder": "Terms khojo..."
+    },
+    "basics": {
+      "title": "IPO Basics — Step by Step Guide",
+      "subtitle": "IPO ki duniya me naye ho? Yahan se shuru karo.",
+      "readArticle": "Article padho"
+    },
+    "about": {
+      "title": "MoneyNaama ke baare me",
+      "subtitle": "Har IPO ka ek saaf-saaf page — yahi hamara mission hai."
+    },
+    "contact": {
+      "title": "MoneyNaama se contact karo",
+      "subtitle": "Sawaal, feedback ya suggestion — humein likho."
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "subtitle": "Aapka data aapka — hamari privacy policy padho."
+    },
+    "terms": {
+      "title": "Terms of Use",
+      "subtitle": "MoneyNaama use karne ke niyam."
+    },
+    "notFound": {
+      "title": "Page nahi mila",
+      "subtitle": "Jo page dhundh rahe ho woh exist nahi karta.",
+      "back": "Home par wapas jao"
+    }
+  },
+  "ipoDetail": {
+    "priceBand": "Price band",
+    "lotSize": "Lot size",
+    "issueSize": "Issue size",
+    "openDate": "Open date",
+    "closeDate": "Close date",
+    "allotmentDate": "Allotment date",
+    "listingDate": "Listing date",
+    "category": "Category",
+    "industry": "Industry",
+    "registrar": "Registrar",
+    "website": "Website",
+    "about": "Company ke baare me",
+    "subscription": "Subscription",
+    "qib": "QIB",
+    "nii": "NII",
+    "rii": "RII",
+    "total": "Total",
+    "timeline": "Allotment journey",
+    "status": "Status",
+    "notFound": "IPO nahi mila",
+    "back": "Wapas jao"
+  },
+  "header": {
+    "marketOpen": "Market khula"
+  },
+  "one": {
+    "liveLine": "LIVE — Sirf Mainboard IPO",
+    "liveUpdated": "Aaj update hua",
+    "badge": "BHARAT KA MAINBOARD IPO TRACKER",
+    "h1l2": "Ek Jagah.",
+    "h1l2b": "Live Updates,",
+    "h1l3": "Subscription aur Allotment.",
+    "searchTitle": "IPO Search Karo",
+    "searchPh": "IPO ka naam likho — jaise Sharma Energy.",
+    "searchBtn": "IPO Search Karo",
+    "listingPerf": "Listing Performance",
+    "trending": "Trending:",
+    "highlight": "Aaj Ka Highlight",
+    "viewFull": "Poori Detail Dekho",
+    "allotWord": "Allotment",
+    "listWord": "Listing",
+    "statOpen": "Open",
+    "statOpenSub": "Abhi apply kar sakte ho",
+    "statUpcoming": "Aane wale",
+    "statUpSub": "Is mahine closing",
+    "statListed": "Listed",
+    "statListedSub": "Performance dekho",
+    "statCr": "Issue Size",
+    "statCrSub": "Is mahine ka total issue size",
+    "statOpenNow": "Abhi Open",
+    "statOpenNowSub": "Abhi apply kar sakte ho",
+    "statTopSub": "Top Subscription",
+    "statTopSubSub": "Sabse zyada subscribed",
+    "statBestListing": "Best Listing",
+    "statBestListingSub": "Sabse accha listing gain",
+    "statLargestIssue": "Sabse Bada Issue",
+    "statLargestIssueSub": "Sabse bada issue",
+    "s1t": "Mainboard IPO List",
+    "s1s": "Open + Aane wale + Band — poori list",
+    "viewAll": "Sabhi IPO Dekho",
+    "s2t": "Open IPO",
+    "s2s": "Abhi apply kar sakte ho, last date miss mat karo",
+    "allOpen": "Sabhi Open IPO",
+    "s3t": "Aane wale IPO",
+    "s3s": "Date tay gayi hai, price abhi announce hona hai",
+    "allUpcoming": "Sabhi Aane wale",
+    "notify": "Notify Me",
+    "notified": "Notified ✓",
+    "details": "Detail",
+    "tba": "—",
+    "tbaFull": "Announce hona baaki",
+    "noRows": "Koi IPO nahi mila.",
+    "colName": "IPO Name",
+    "colDates": "DATE",
+    "colPrice": "Price Band",
+    "colLot": "Lot Size",
+    "colIssue": "Issue Size",
+    "colSub": "Subscription",
+    "colStatus": "Status",
+    "colIssuePrice": "Issue Price",
+    "colListingPrice": "Listing Price",
+    "colListingGain": "Listing Gain",
+    "colCurrent": "Current Price",
+    "colGainIssue": "Issue Se Gain",
+    "s4t": "IPO Subscription Status",
+    "s4s": "QIB / NII / RII alag-alag",
+    "liveSub": "Live Subscription",
+    "total": "Total",
+    "notOpen": "Abhi Khula Nahi",
+    "subStarts": "Subscription jald shuru hoga",
+    "s5t": "IPO Allotment Status — Allotment Check Karo",
+    "s5s": "Registrar ki official site par allotment status check karo",
+    "allAllotment": "Sabhi Allotment",
+    "selectIpo": "IPO Chuno",
+    "panPh": "PAN / Application No / ID",
+    "checkBtn": "Allotment Check Karo",
+    "checkRegistrar": "Registrar par check karo",
+    "recentlyClosed": "Haal me Band",
+    "s6t": "IPO Calendar",
+    "s6s": "Open • Close • Allotment • Listing — sab ek calendar me",
+    "fullCal": "Poora Calendar",
+    "s7t": "Listed IPO Performance — Listing Ke Baad Kya Hua?",
+    "s7s": "Issue Price vs Listing Price vs Current Price",
+    "allListed": "Sabhi Listed IPO",
+    "s8t": "IPO News aur Updates",
+    "s8s": "Opening, Closing, Allotment, Listing — sab update",
+    "allNews": "Sabhi News",
+    "readMin": "{n} min read",
+    "s9t": "IPO Podcast — MoneyNaama",
+    "s9s": "Sun ke samjho, padhne ka time na ho to",
+    "allEps": "Sabhi Episodes",
+    "viewAllEps": "Sabhi Episodes Dekho",
+    "closePlayer": "Player band karo",
+    "noEps": "Abhi koi episode nahi hai.",
+    "play": "Chalao",
+    "pause": "Roko",
+    "s10t": "IPO Basics + FAQ",
+    "s10s": "Naye logo ke liye — IPO kya hota hai?",
+    "basicsH": "IPO Basics",
+    "faqH": "FAQ",
+    "subStartsPre": "Subscription",
+    "subStartsPost": "se shuru hoga",
+    "colOpenClose": "Open – Close"
+  }
+}

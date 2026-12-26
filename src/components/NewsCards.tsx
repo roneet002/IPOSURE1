@@ -19,7 +19,6 @@ export default function NewsCards({ items, limit = 3 }: { items: NewsItem[]; lim
   return (
     <section>
       <SectionHeading
-        num="8"
         secKey="sec.home.s8"
         title={t("s8t")}
         subtitle={t("s8s")}

@@ -17,7 +17,6 @@ export default function SubscriptionSection({ ipos }: { ipos: Ipo[] }) {
   return (
     <section>
       <SectionHeading
-        num="4"
         secKey="sec.home.s4"
         title={t("s4t")}
         subtitle={t("s4s")}

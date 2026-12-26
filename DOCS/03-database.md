@@ -51,12 +51,15 @@ Allotment journey per IPO: `step_no`, `step_name`, `step_desc`,
 `step_status` ENUM(`done`,`pending`), `done_date`.
 
 ### settings
-Key/value (`skey` PK, `sval`). Localized keys suffix ke saath: `hero_title.en`, `hero_title.hi`,
-`seo_description.en`, ... Common keys: `site_name`, `tagline`, `announcement_bar`,
-`hero_eyebrow.*`, `hero_title.*`, `hero_subtitle.*`, `hero_cta_primary.*`, `hero_cta_secondary.*`,
-`newsletter_title.*`, `newsletter_subtitle.*`, `seo_title.*`, `seo_description.*`,
-`disclaimer.*`, `footer_about.*`, `contact_email`, `contact_phone`,
+Key/value (`skey` PK, `sval`). Localized keys suffix ke saath — ab **4 locales**: `.en`, `.hi`,
+`.gu`, `.hinglish` (e.g. `hero_title.en`, `hero_title.gu`, `announcement_bar.hinglish`).
+Common (non-localized) keys: `site_name`, `tagline`, `contact_email`, `contact_phone`,
 `contact_address`, `socials` (JSON string).
+Localized bases: `hero_eyebrow.*`, `hero_title.*`, `hero_subtitle.*`, `hero_cta_primary.*`,
+`hero_cta_secondary.*`, `announcement_bar.*` (page-top banner), `newsletter_title.*`,
+`newsletter_subtitle.*`, `seo_title.*`, `seo_description.*`, `disclaimer.*`, `footer_about.*`,
+`footer.*Heading`, `footer.*Links`, `footer.communityNote`, `legal.*` (disclaimer/sources/risk/
+copyright), aur `CONTENT_MANIFEST` ke home-section keys (`sec.*`, `section.*`).
 
 ### subscribers
 Newsletter: `email` (unique), `status`, `created_at`.
@@ -65,6 +68,7 @@ Newsletter: `email` (unique), `status`, `created_at`.
 
 - Saare child tables `ipos.id` par `ON DELETE CASCADE` rakhti hain.
 - `settings` me naya key add karna ho to seed ya admin Settings page se; code `pickLocale()`
-  se `.en`/`.hi` suffix resolve karta hai.
+  se `.en`/`.hi`/`.gu`/`.hinglish` suffix resolve karta hai (na milne par `.en` fallback).
+  Admin Settings API ka allowlist `LOCALIZED_BASES × APP_LOCALES` se auto-generate hota hai.
 - DB name schema.sql me hardcoded hai (`CREATE DATABASE ... USE iposure1`) — clone banate waqt
   yahi line sabse pehle badalni hoti hai.

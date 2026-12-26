@@ -28,6 +28,10 @@ export default async function Footer({ settings, locale }: { settings: Record<st
     socials = {};
   }
 
+  // Admin → Settings se localized override (rich text allowed); khaali ho to static CONTENT/dictionary default.
+  const ov = (key: string) => pickLocale(settings, key, locale);
+  const about = ov("footer_about") || translateText(loc, description);
+
   const toolLinks = tools.map((tool) => ({
     href: toolHref(tool),
     label: translateToolName(loc, tool.slug, tool.name),
@@ -52,7 +56,7 @@ export default async function Footer({ settings, locale }: { settings: Record<st
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-8">
           <div className="col-span-2">
             <h3 className="text-white font-bold text-lg mb-3">{siteName}</h3>
-            <p className="text-sm leading-relaxed">{translateText(loc, description)}</p>
+            <RichText as="div" inline={false} className="text-sm leading-relaxed" text={about} />
             {contactEmail && (
               <p className="text-sm mt-3">
                 <a
@@ -63,17 +67,17 @@ export default async function Footer({ settings, locale }: { settings: Record<st
                 </a>
               </p>
             )}
-            <JoinChannels social={socials} content={content} locale={loc} />
+            <JoinChannels social={socials} content={content} locale={loc} headingOverride={ov("footer.communityHeading")} noteOverride={ov("footer.communityNote")} />
           </div>
 
-          <FooterColumn heading={translateSiteLabel(loc, "footer.marketHeading", content["footer.marketHeading"])} links={contentLinks(content["footer.marketLinks"])} locale={loc} />
-          <FooterColumn heading={translateSiteLabel(loc, "footer.brokerHeading", content["footer.brokerHeading"])} links={contentLinks(content["footer.brokerLinks"])} locale={loc} />
-          <FooterColumn heading={translateSiteLabel(loc, "footer.companyHeading", content["footer.companyHeading"])} links={companyPages} locale={loc} />
-          <FooterColumn heading={translateSiteLabel(loc, "footer.guidesHeading", content["footer.guidesHeading"])} links={guidePages} locale={loc} />
+          <FooterColumn heading={ov("footer.marketHeading") || translateSiteLabel(loc, "footer.marketHeading", content["footer.marketHeading"])} links={contentLinks(ov("footer.marketLinks") || content["footer.marketLinks"])} locale={loc} />
+          <FooterColumn heading={ov("footer.brokerHeading") || translateSiteLabel(loc, "footer.brokerHeading", content["footer.brokerHeading"])} links={contentLinks(ov("footer.brokerLinks") || content["footer.brokerLinks"])} locale={loc} />
+          <FooterColumn heading={ov("footer.companyHeading") || translateSiteLabel(loc, "footer.companyHeading", content["footer.companyHeading"])} links={companyPages} locale={loc} />
+          <FooterColumn heading={ov("footer.guidesHeading") || translateSiteLabel(loc, "footer.guidesHeading", content["footer.guidesHeading"])} links={guidePages} locale={loc} />
         </div>
 
         <div className="border-t border-blue-800 mt-8 pt-6">
-          <h4 className="text-white font-semibold mb-3"><RichText text={translateSiteLabel(loc, "footer.toolsHeading", content["footer.toolsHeading"])} /></h4>
+          <h4 className="text-white font-semibold mb-3"><RichText text={ov("footer.toolsHeading") || translateSiteLabel(loc, "footer.toolsHeading", content["footer.toolsHeading"])} /></h4>
           <ul className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
             {[...toolLinks, { href: contentHref(content["footer.toolsAllHref"], "/tools"), label: translateSiteLabel(loc, "footer.toolsAllLabel", content["footer.toolsAllLabel"]) }].map((link) => (
               <li key={link.href}>
@@ -85,7 +89,7 @@ export default async function Footer({ settings, locale }: { settings: Record<st
           </ul>
         </div>
 
-        <FooterDisclaimer content={content} siteName={siteName} locale={loc} />
+        <FooterDisclaimer content={content} siteName={siteName} locale={loc} settings={settings} routeLocale={locale} />
       </div>
     </footer>
   );
@@ -137,7 +141,7 @@ const CHANNELS = {
 
 type ChannelKey = keyof typeof CHANNELS;
 
-function JoinChannels({ social, content, locale }: { social: Record<string, string>; content: SiteContent; locale: Locale }) {
+function JoinChannels({ social, content, locale, headingOverride, noteOverride }: { social: Record<string, string>; content: SiteContent; locale: Locale; headingOverride?: string; noteOverride?: string }) {
   const t = createTranslator(locale);
   const entries = Object.entries(social).flatMap(([platform, value]) => {
     const url = safeHref(value);
@@ -154,13 +158,13 @@ function JoinChannels({ social, content, locale }: { social: Record<string, stri
       <div className="lg:flex lg:items-center lg:gap-3">
         <div className="min-w-0 flex-1">
           <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-orange-300">
-            <RichText text={translateSiteLabel(locale, "footer.communityHeading", content["footer.communityHeading"])} />
+            <RichText text={headingOverride || translateSiteLabel(locale, "footer.communityHeading", content["footer.communityHeading"])} />
           </p>
           <RichText
             as="div"
             inline={false}
             className="mt-1 text-[11px] leading-snug text-blue-200/90 lg:text-[10px] lg:leading-relaxed"
-            text={translateText(locale, content["footer.communityNote"])}
+            text={noteOverride || translateText(locale, content["footer.communityNote"])}
           />
         </div>
         {channels.length > 0 && (
