@@ -13,6 +13,8 @@ export default function IpoLogo({ ipo, size = 40 }: { ipo: Ipo; size?: number })
         alt={`${ipo.name} logo`}
         width={size}
         height={size}
+        loading="lazy"
+        decoding="async"
         className="rounded-lg object-cover border border-line shrink-0"
       />
     );

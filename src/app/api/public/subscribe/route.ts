@@ -1,10 +1,11 @@
+import { withApi } from "@/lib/api-helpers";
 import { fail, ok } from "@/lib/api-helpers";
 import { query } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 
 // POST /api/public/subscribe { email } — daily summary newsletter
-export async function POST(req: Request) {
+async function POST_handler(req: Request) {
   let body: { email?: string };
   try {
     body = await req.json();
@@ -23,3 +24,4 @@ export async function POST(req: Request) {
   }
   return ok({ subscribed: true });
 }
+export const POST = (...args: Parameters<typeof POST_handler>) => withApi(args[0], "POST", () => POST_handler(...args));

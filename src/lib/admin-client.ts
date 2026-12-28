@@ -10,6 +10,8 @@ import { useEffect, useState } from "react";
 export async function apiFetch<T = unknown>(url: string, init?: RequestInit): Promise<T> {
   const res = await fetch(url, {
     ...init,
+    // Client-side timeout: a hung server must not hang the admin UI forever
+    signal: init?.signal ?? AbortSignal.timeout(20_000),
     headers: { "Content-Type": "application/json", ...(init?.headers ?? {}) },
   });
   if (res.status === 401) {

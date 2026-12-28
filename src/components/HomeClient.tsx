@@ -5,6 +5,7 @@ import { useTranslations, useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { Ipo } from "@/lib/types";
 import { fmtDateShort } from "@/lib/format";
+import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import SectionHeading from "./SectionHeading";
 import IpoTable from "./IpoTable";
 
@@ -32,11 +33,13 @@ export default function HomeClient({ heroTitle, heroSubtitle, stats, mainboard, 
   const t = useTranslations("one");
   const locale = useLocale();
   const [q, setQ] = useState("");
+  // Debounce: teeno tables har keystroke par re-filter na hon
+  const dq = useDebouncedValue(q, 200);
 
-  const filt = (rows: Ipo[]) => (q.trim() ? rows.filter((r) => r.name.toLowerCase().includes(q.trim().toLowerCase())) : rows);
-  const m = useMemo(() => filt(mainboard), [q, mainboard]); // eslint-disable-line react-hooks/exhaustive-deps
-  const o = useMemo(() => filt(open), [q, open]); // eslint-disable-line react-hooks/exhaustive-deps
-  const u = useMemo(() => filt(upcoming), [q, upcoming]); // eslint-disable-line react-hooks/exhaustive-deps
+  const filt = (rows: Ipo[]) => (dq.trim() ? rows.filter((r) => r.name.toLowerCase().includes(dq.trim().toLowerCase())) : rows);
+  const m = useMemo(() => filt(mainboard), [dq, mainboard]); // eslint-disable-line react-hooks/exhaustive-deps
+  const o = useMemo(() => filt(open), [dq, open]); // eslint-disable-line react-hooks/exhaustive-deps
+  const u = useMemo(() => filt(upcoming), [dq, upcoming]); // eslint-disable-line react-hooks/exhaustive-deps
   const d = (iso: string | null) => fmtDateShort(iso, locale);
 
   const s = stats;

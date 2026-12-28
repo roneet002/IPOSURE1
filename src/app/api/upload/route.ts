@@ -1,3 +1,4 @@
+import { withApi } from "@/lib/api-helpers";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { NextRequest } from "next/server";
@@ -77,7 +78,7 @@ function ascii(bytes: Uint8Array, from: number, to: number): string {
   return String.fromCharCode(...bytes.slice(from, to));
 }
 
-export async function POST(req: NextRequest): Promise<Response> {
+async function POST_handler(req: NextRequest): Promise<Response> {
   const auth = await requireAuth({});
   if (auth.error !== null) return fail(auth.error, auth.status);
 
@@ -125,3 +126,4 @@ export async function POST(req: NextRequest): Promise<Response> {
 
   return Response.json({ url: `/uploads/${folder}/${filename}`, storage: "local-public" });
 }
+export const POST = (...args: Parameters<typeof POST_handler>) => withApi(args[0], "POST", () => POST_handler(...args));

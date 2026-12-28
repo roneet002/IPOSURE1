@@ -45,3 +45,6 @@ next-env.d.ts
 .devserver.log
 tmp-dev.log
 tmp-*/
+
+# db backups (local dumps, never commit)
+/backups/

@@ -1,10 +1,11 @@
+import { withApi } from "@/lib/api-helpers";
 import { fail, ok } from "@/lib/api-helpers";
 import { requireAuth } from "@/lib/api-helpers";
 import { query } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 
-export async function GET() {
+async function GET_handler() {
   const auth = await requireAuth({});
   if (auth.error) return fail(auth.error, auth.status);
 
@@ -23,3 +24,4 @@ export async function GET() {
     subscribers: Number((subscribers[0] as { c: number }).c),
   });
 }
+export const GET = () => withApi(undefined, "GET", GET_handler);

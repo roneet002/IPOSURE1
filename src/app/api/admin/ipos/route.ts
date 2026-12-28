@@ -1,3 +1,4 @@
+import { withApi, idempotent } from "@/lib/api-helpers";
 import { NextRequest } from "next/server";
 import { fail, ok, readBody, requireAuth } from "@/lib/api-helpers";
 import { query, queryOne, execute } from "@/lib/db";
@@ -22,7 +23,7 @@ function numify(row: Record<string, unknown>): Record<string, unknown> {
   return out;
 }
 
-export async function GET() {
+async function GET_handler() {
   const auth = await requireAuth({});
   if (auth.error) return fail(auth.error, auth.status);
   const rows = await query(
@@ -39,7 +40,7 @@ export async function GET() {
   return ok(rows.map((r) => numify(r as Record<string, unknown>)));
 }
 
-export async function POST(req: NextRequest) {
+async function POST_handler(req: NextRequest) {
   const auth = await requireAuth({});
   if (auth.error) return fail(auth.error, auth.status);
 
@@ -104,3 +105,5 @@ export async function POST(req: NextRequest) {
   await ensureTimeline(id);
   return ok({ id, slug }, { status: 201 });
 }
+export const GET = () => withApi(undefined, "GET", GET_handler);
+export const POST = (...args: Parameters<typeof POST_handler>) => withApi(args[0], "POST", () => idempotent(args[0] as NextRequest, () => POST_handler(...args)));

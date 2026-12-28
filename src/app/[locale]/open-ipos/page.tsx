@@ -6,6 +6,9 @@ import { getOpenIpos, getHomeStats } from "@/lib/queries";
 import { safe } from "@/lib/safe";
 import PageHero from "@/components/PageHero";
 import OpenIposTable from "@/components/OpenIposTable";
+import Pager from "@/components/Pager";
+
+const PAGE_SIZE = 10;
 
 export async function generateMetadata({
   params,
@@ -19,10 +22,14 @@ export async function generateMetadata({
 
 export default async function OpenIposPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string }>;
+  searchParams: Promise<{ page?: string }>;
 }) {
   const { locale } = await params;
+  const sp = await searchParams;
+  const page = Math.max(1, Number(sp.page ?? 1) || 1);
   setRequestLocale(locale);
   const t = await getTranslations();
 
@@ -63,7 +70,12 @@ export default async function OpenIposPage({
               <p className="text-[11px] font-bold text-muted uppercase tracking-wide">{t("hero.largestIssue")}</p>
             </div>
           </div>
-          <OpenIposTable ipos={ipos} />
+          <OpenIposTable ipos={ipos.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)} />
+          <Pager
+            page={page}
+            pages={Math.max(1, Math.ceil(ipos.length / PAGE_SIZE))}
+            basePath={`/${locale}/open-ipos`}
+          />
           <div className="mt-6 text-center">
             <Link href="/upcoming-ipos" className="btn-ghost">{t("common.viewUpcoming")} →</Link>
           </div>

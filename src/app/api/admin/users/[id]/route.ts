@@ -1,12 +1,13 @@
+import { withApi } from "@/lib/api-helpers";
 import { NextRequest } from "next/server";
-import bcrypt from "bcryptjs";
+import { hashPassword } from "@/lib/password";
 import { fail, ok, readBody, requireAuth } from "@/lib/api-helpers";
 import { query, queryOne } from "@/lib/db";
 import { getSession } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 
-export async function PUT(req: NextRequest, ctx: { params: Promise<{ id: string }> }) {
+async function PUT_handler(req: NextRequest, ctx: { params: Promise<{ id: string }> }) {
   const auth = await requireAuth({ minRole: "superadmin" });
   if (auth.error) return fail(auth.error, auth.status);
   const { id } = await ctx.params;
@@ -40,13 +41,13 @@ export async function PUT(req: NextRequest, ctx: { params: Promise<{ id: string 
     }
   );
   if (body.password && String(body.password).length >= 8) {
-    const hash = await bcrypt.hash(String(body.password), 10);
+    const hash = await hashPassword(String(body.password));
     await query(`UPDATE users SET password_hash=:h WHERE id=:id`, { id: userId, h: hash });
   }
   return ok({ saved: true });
 }
 
-export async function DELETE(_req: NextRequest, ctx: { params: Promise<{ id: string }> }) {
+async function DELETE_handler(_req: NextRequest, ctx: { params: Promise<{ id: string }> }) {
   const auth = await requireAuth({ minRole: "superadmin" });
   if (auth.error) return fail(auth.error, auth.status);
   const { id } = await ctx.params;
@@ -56,3 +57,5 @@ export async function DELETE(_req: NextRequest, ctx: { params: Promise<{ id: str
   await query(`DELETE FROM users WHERE id=:id`, { id: userId });
   return ok({ deleted: true });
 }
+export const PUT = (...args: Parameters<typeof PUT_handler>) => withApi(args[0], "PUT", () => PUT_handler(...args));
+export const DELETE = (...args: Parameters<typeof DELETE_handler>) => withApi(args[0], "DELETE", () => DELETE_handler(...args));

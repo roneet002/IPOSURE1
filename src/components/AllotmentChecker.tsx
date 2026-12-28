@@ -6,6 +6,7 @@ import type { Ipo, TimelineStep } from "@/lib/types";
 import { fmtDateShort } from "@/lib/format";
 import { Link } from "@/i18n/navigation";
 import SectionHeading from "./SectionHeading";
+import { SkeletonCard } from "./Skeleton";
 
 /**
  * Section 6 — IPO Allotment Status (spec 6):
@@ -89,7 +90,9 @@ export default function AllotmentChecker({ ipos, initialSlug }: { ipos: Ipo[]; i
         <p className="mt-2 text-[10px] text-muted">{ta("privacyNote")}</p>
 
         <div className="mt-3 flex flex-wrap gap-2">
-          {steps && steps.length > 0 ? (
+          {steps === null ? (
+            <SkeletonCard lines={2} />
+          ) : steps.length > 0 ? (
             steps.map((s) =>
               s.step_status === "done" ? (
                 <span key={s.id} className="chip-green">
@@ -102,7 +105,9 @@ export default function AllotmentChecker({ ipos, initialSlug }: { ipos: Ipo[]; i
               )
             )
           ) : (
-            <span className="text-[10px] text-muted">{ta("privacyNote")}</span>
+            <span className="rounded-md border border-dashed border-[#d4d4d8] bg-white px-3 py-2 text-[11px] font-semibold text-muted">
+              No timeline steps recorded for this IPO yet — check back after the allotment date.
+            </span>
           )}
         </div>
 

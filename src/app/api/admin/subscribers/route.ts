@@ -1,3 +1,4 @@
+import { withApi, idempotent } from "@/lib/api-helpers";
 import { fail, ok } from "@/lib/api-helpers";
 import { requireAuth } from "@/lib/api-helpers";
 import { query } from "@/lib/db";
@@ -5,7 +6,7 @@ import { query } from "@/lib/db";
 export const dynamic = "force-dynamic";
 
 // admin+ — newsletter subscribers list
-export async function GET() {
+async function GET_handler() {
   const auth = await requireAuth({ minRole: "admin" });
   if (auth.error) return fail(auth.error, auth.status);
   const rows = await query(
@@ -13,3 +14,4 @@ export async function GET() {
   );
   return ok(rows);
 }
+export const GET = () => withApi(undefined, "GET", GET_handler);

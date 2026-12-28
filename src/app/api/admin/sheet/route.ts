@@ -1,3 +1,4 @@
+import { withApi } from "@/lib/api-helpers";
 import { NextRequest, NextResponse } from "next/server";
 import { fail, ok, requireAuth } from "@/lib/api-helpers";
 import { buildSheetFile, runSheetImport, getSheetResource, SheetError } from "@/lib/admin/sheet";
@@ -7,7 +8,7 @@ export const dynamic = "force-dynamic";
 const XLSX_MIME = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
 
 /** GET /api/admin/sheet?resource=ipos -> download the live rows as .xlsx */
-export async function GET(req: NextRequest) {
+async function GET_handler(req: NextRequest) {
   const auth = await requireAuth({});
   if (auth.error) return fail(auth.error, auth.status);
 
@@ -33,7 +34,7 @@ export async function GET(req: NextRequest) {
 }
 
 /** POST /api/admin/sheet (multipart: resource, mode=preview|apply, file) */
-export async function POST(req: NextRequest) {
+async function POST_handler(req: NextRequest) {
   const auth = await requireAuth({});
   if (auth.error) return fail(auth.error, auth.status);
 
@@ -62,3 +63,5 @@ export async function POST(req: NextRequest) {
     return fail(e instanceof SheetError ? e.message : "Import fail ho gaya", 500);
   }
 }
+export const GET = (...args: Parameters<typeof GET_handler>) => withApi(args[0], "GET", () => GET_handler(...args));
+export const POST = (...args: Parameters<typeof POST_handler>) => withApi(args[0], "POST", () => POST_handler(...args));

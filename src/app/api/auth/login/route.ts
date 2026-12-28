@@ -1,13 +1,15 @@
+import { withApi } from "@/lib/api-helpers";
 import { NextRequest } from "next/server";
-import bcrypt from "bcryptjs";
 import { fail, ok, readBody } from "@/lib/api-helpers";
-import { queryOne } from "@/lib/db";
+import { queryOne, execute } from "@/lib/db";
 import { signSession, authCookieOptions } from "@/lib/auth";
+import { verifyPassword, needsUpgrade, hashPassword } from "@/lib/password";
+import { logger } from "@/lib/logger";
 import type { Role } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 
-export async function POST(req: NextRequest) {
+async function POST_handler(req: NextRequest) {
   let body: { email?: string; password?: string };
   try {
     body = await readBody(req);
@@ -23,8 +25,24 @@ export async function POST(req: NextRequest) {
     { email }
   );
   if (!row || row.status !== 1) return fail("Invalid email or password", 401);
-  const match = await bcrypt.compare(password, row.password_hash);
-  if (!match) return fail("Invalid email or password", 401);
+  const match = await verifyPassword(password, row.password_hash);
+  if (!match) {
+    logger.warn("login failed", { email });
+    return fail("Invalid email or password", 401);
+  }
+
+  // Transparent upgrade: legacy bcrypt hashes become Argon2id on next login
+  if (needsUpgrade(row.password_hash)) {
+    try {
+      await execute(`UPDATE users SET password_hash=:hash WHERE id=:id`, {
+        hash: await hashPassword(password),
+        id: row.id,
+      });
+      logger.info("password hash upgraded to argon2id", { userId: row.id });
+    } catch {
+      /* upgrade is best-effort — login still succeeds */
+    }
+  }
 
   const user = { id: row.id, name: row.name, email: row.email, role: row.role };
   const token = await signSession(user);
@@ -33,3 +51,4 @@ export async function POST(req: NextRequest) {
   res.cookies.set("moneynaama_token", token, authCookieOptions());
   return res;
 }
+export const POST = (...args: Parameters<typeof POST_handler>) => withApi(args[0], "POST", () => POST_handler(...args));

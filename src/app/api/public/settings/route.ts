@@ -1,9 +1,10 @@
+import { withApi } from "@/lib/api-helpers";
 import { ok } from "@/lib/api-helpers";
 import { getSettings, pickLocale } from "@/lib/queries";
 
 export const dynamic = "force-dynamic";
 
-export async function GET(req: Request) {
+async function GET_handler(req: Request) {
   const locale = new URL(req.url).searchParams.get("locale") || "en";
   const s = await getSettings();
   return ok({
@@ -25,3 +26,4 @@ export async function GET(req: Request) {
     socials: JSON.parse(s["socials"] ?? "{}"),
   });
 }
+export const GET = (...args: Parameters<typeof GET_handler>) => withApi(args[0], "GET", () => GET_handler(...args));

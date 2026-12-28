@@ -1,4 +1,5 @@
 import { query, queryOne, toNum } from "./db";
+import { cached, TTL } from "./cache";
 import type { Ipo, NewsItem, Podcast, Faq, GlossaryTerm, LearnArticle, CalendarEvent, TimelineStep } from "./types";
 
 const IPO_SELECT = `
@@ -105,14 +106,18 @@ export function mapIpo(r: Record<string, unknown>): Ipo {
   };
 }
 
-export async function getOpenIpos(): Promise<Ipo[]> {
-  const rows = await query(`${IPO_SELECT} WHERE ${W_OPEN} ORDER BY i.open_date, i.name`);
-  return rows.map(mapIpo);
+export function getOpenIpos(): Promise<Ipo[]> {
+  return cached("list:open", TTL.list, async () => {
+    const rows = await query(`${IPO_SELECT} WHERE ${W_OPEN} ORDER BY i.open_date, i.name`);
+    return rows.map(mapIpo);
+  });
 }
 
-export async function getUpcomingIpos(): Promise<Ipo[]> {
-  const rows = await query(`${IPO_SELECT} WHERE ${W_UPCOMING} ORDER BY i.open_date, i.name`);
-  return rows.map(mapIpo);
+export function getUpcomingIpos(): Promise<Ipo[]> {
+  return cached("list:upcoming", TTL.list, async () => {
+    const rows = await query(`${IPO_SELECT} WHERE ${W_UPCOMING} ORDER BY i.open_date, i.name`);
+    return rows.map(mapIpo);
+  });
 }
 
 export async function getRecentlyClosed(limit = 3): Promise<Ipo[]> {
@@ -131,11 +136,13 @@ export async function getRecentlyListed(limit = 10): Promise<Ipo[]> {
   return rows.map(mapIpo);
 }
 
-export async function getPerformances(): Promise<Ipo[]> {
-  const rows = await query(
-    `${IPO_SELECT} WHERE ${W_LISTED} AND p.ipo_id IS NOT NULL ORDER BY p.listed_on DESC`
-  );
-  return rows.map(mapIpo);
+export function getPerformances(): Promise<Ipo[]> {
+  return cached("list:perf", TTL.list, async () => {
+    const rows = await query(
+      `${IPO_SELECT} WHERE ${W_LISTED} AND p.ipo_id IS NOT NULL ORDER BY p.listed_on DESC`
+    );
+    return rows.map(mapIpo);
+  });
 }
 
 export async function getPerformanceHighlights(): Promise<{
@@ -315,11 +322,13 @@ export async function getTimeline(ipoId: number): Promise<TimelineStep[]> {
   return rows as unknown as TimelineStep[];
 }
 
-export async function getSettings(): Promise<Record<string, string>> {
-  const rows = await query(`SELECT skey, sval FROM settings`);
-  const map: Record<string, string> = {};
-  for (const r of rows) map[String(r.skey)] = String(r.sval ?? "");
-  return map;
+export function getSettings(): Promise<Record<string, string>> {
+  return cached("settings", TTL.settings, async () => {
+    const rows = await query(`SELECT skey, sval FROM settings`);
+    const map: Record<string, string> = {};
+    for (const r of rows) map[String(r.skey)] = String(r.sval ?? "");
+    return map;
+  });
 }
 
 export function pickLocale(settings: Record<string, string>, key: string, locale: string): string {

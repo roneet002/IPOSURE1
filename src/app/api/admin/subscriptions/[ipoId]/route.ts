@@ -1,3 +1,4 @@
+import { withApi } from "@/lib/api-helpers";
 import { NextRequest } from "next/server";
 import { fail, ok, readBody, requireAuth } from "@/lib/api-helpers";
 import { query } from "@/lib/db";
@@ -5,7 +6,7 @@ import { query } from "@/lib/db";
 export const dynamic = "force-dynamic";
 
 // PUT /api/admin/subscriptions/[ipoId] { qib, nii, rii, total }
-export async function PUT(req: NextRequest, ctx: { params: Promise<{ ipoId: string }> }) {
+async function PUT_handler(req: NextRequest, ctx: { params: Promise<{ ipoId: string }> }) {
   const auth = await requireAuth({});
   if (auth.error) return fail(auth.error, auth.status);
   const { ipoId } = await ctx.params;
@@ -29,3 +30,4 @@ export async function PUT(req: NextRequest, ctx: { params: Promise<{ ipoId: stri
   );
   return ok({ saved: true });
 }
+export const PUT = (...args: Parameters<typeof PUT_handler>) => withApi(args[0], "PUT", () => PUT_handler(...args));

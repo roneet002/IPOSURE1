@@ -1,3 +1,4 @@
+import { withApi } from "@/lib/api-helpers";
 import { NextRequest } from "next/server";
 import { fail, ok, readBody, requireAuth } from "@/lib/api-helpers";
 import { query } from "@/lib/db";
@@ -29,7 +30,7 @@ const BARE_KEYS = [
 const ALLOWED: Set<string> = new Set(BARE_KEYS);
 for (const base of LOCALIZED_BASES) for (const l of APP_LOCALES) ALLOWED.add(`${base}.${l}`);
 
-export async function GET() {
+async function GET_handler() {
   const auth = await requireAuth({ minRole: "admin" });
   if (auth.error) return fail(auth.error, auth.status);
   const rows = await query(`SELECT skey, sval FROM settings`);
@@ -38,7 +39,7 @@ export async function GET() {
   return ok(map);
 }
 
-export async function PUT(req: NextRequest) {
+async function PUT_handler(req: NextRequest) {
   const auth = await requireAuth({ minRole: "admin" });
   if (auth.error) return fail(auth.error, auth.status);
   let body: Record<string, unknown>;
@@ -59,3 +60,5 @@ export async function PUT(req: NextRequest) {
   }
   return ok({ saved: true });
 }
+export const GET = () => withApi(undefined, "GET", GET_handler);
+export const PUT = (...args: Parameters<typeof PUT_handler>) => withApi(args[0], "PUT", () => PUT_handler(...args));

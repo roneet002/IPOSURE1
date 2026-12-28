@@ -109,6 +109,8 @@ export default function PodcastSection({
                     <img
                       src={`https://img.youtube.com/vi/${v.id}/hqdefault.jpg`}
                       alt={v.title}
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover"
                     />
                   ) : (

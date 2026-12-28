@@ -406,3 +406,40 @@ body {
   background: #f9fafb;
   font-weight: 700;
 }
+
+/* ---- skeleton loaders (shimmer) ---- */
+.skeleton {
+  border-radius: 4px;
+  background: linear-gradient(90deg, #ececec 25%, #f7f7f7 50%, #ececec 75%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.2s ease-in-out infinite;
+}
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* ---- smooth page transition (opacity/transform only: zero CLS) ---- */
+.page-fade {
+  animation: page-fade-in 0.28s ease-out;
+}
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-fade,
+  .skeleton {
+    animation: none;
+  }
+}

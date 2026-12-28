@@ -1,5 +1,6 @@
+import { withApi, idempotent } from "@/lib/api-helpers";
 import { NextRequest } from "next/server";
-import bcrypt from "bcryptjs";
+import { hashPassword } from "@/lib/password";
 import { fail, ok, readBody, requireAuth } from "@/lib/api-helpers";
 import { query, queryOne, execute } from "@/lib/db";
 import { getSession } from "@/lib/auth";
@@ -7,7 +8,7 @@ import { getSession } from "@/lib/auth";
 export const dynamic = "force-dynamic";
 
 // superadmin only — user management
-export async function GET() {
+async function GET_handler() {
   const auth = await requireAuth({ minRole: "superadmin" });
   if (auth.error) return fail(auth.error, auth.status);
   const rows = await query(
@@ -16,7 +17,7 @@ export async function GET() {
   return ok(rows);
 }
 
-export async function POST(req: NextRequest) {
+async function POST_handler(req: NextRequest) {
   const auth = await requireAuth({ minRole: "superadmin" });
   if (auth.error) return fail(auth.error, auth.status);
   let body: Record<string, unknown>;
@@ -36,10 +37,12 @@ export async function POST(req: NextRequest) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail("Enter a valid email");
   const exists = await queryOne(`SELECT id FROM users WHERE email=:e`, { e: email });
   if (exists) return fail("A user with this email already exists", 409);
-  const hash = await bcrypt.hash(password, 10);
+  const hash = await hashPassword(password);
   const res = await execute(
     `INSERT INTO users (name, email, password_hash, role) VALUES (:n,:e,:h,:r)`,
     { n: name, e: email, h: hash, r: role }
   );
   return ok({ id: Number(res.insertId) }, { status: 201 });
 }
+export const GET = () => withApi(undefined, "GET", GET_handler);
+export const POST = (...args: Parameters<typeof POST_handler>) => withApi(args[0], "POST", () => idempotent(args[0] as NextRequest, () => POST_handler(...args)));

@@ -1,3 +1,4 @@
+import { withApi } from "@/lib/api-helpers";
 import { NextRequest } from "next/server";
 import { fail, ok, readBody, requireAuth } from "@/lib/api-helpers";
 import { query, queryOne, execute } from "@/lib/db";
@@ -5,7 +6,7 @@ import { slugify, syncIpoEvents } from "@/lib/admin";
 
 export const dynamic = "force-dynamic";
 
-export async function PUT(req: NextRequest, ctx: { params: Promise<{ id: string }> }) {
+async function PUT_handler(req: NextRequest, ctx: { params: Promise<{ id: string }> }) {
   const auth = await requireAuth({});
   if (auth.error) return fail(auth.error, auth.status);
   const { id } = await ctx.params;
@@ -67,7 +68,7 @@ export async function PUT(req: NextRequest, ctx: { params: Promise<{ id: string 
   return ok({ id: ipoId, slug: slugify(String(body.slug ?? name)) });
 }
 
-export async function DELETE(_req: NextRequest, ctx: { params: Promise<{ id: string }> }) {
+async function DELETE_handler(_req: NextRequest, ctx: { params: Promise<{ id: string }> }) {
   const auth = await requireAuth({ delete: true });
   if (auth.error) return fail(auth.error, auth.status);
   const { id } = await ctx.params;
@@ -75,3 +76,5 @@ export async function DELETE(_req: NextRequest, ctx: { params: Promise<{ id: str
   if (Number(res.affectedRows) === 0) return fail("IPO not found", 404);
   return ok({ deleted: true });
 }
+export const PUT = (...args: Parameters<typeof PUT_handler>) => withApi(args[0], "PUT", () => PUT_handler(...args));
+export const DELETE = (...args: Parameters<typeof DELETE_handler>) => withApi(args[0], "DELETE", () => DELETE_handler(...args));

@@ -1,3 +1,4 @@
+import { withApi } from "@/lib/api-helpers";
 import { ok } from "@/lib/api-helpers";
 import {
   getHomeStats, getOpenIpos, getUpcomingIpos, getRecentlyClosed,
@@ -8,7 +9,7 @@ import {
 export const dynamic = "force-dynamic";
 
 // Aggregated payload for the home page (also usable by the future mobile app).
-export async function GET(req: Request) {
+async function GET_handler(req: Request) {
   const locale = new URL(req.url).searchParams.get("locale") || "en";
   const settings = await getSettings();
   const [
@@ -45,3 +46,4 @@ export async function GET(req: Request) {
     faqs,
   });
 }
+export const GET = (...args: Parameters<typeof GET_handler>) => withApi(args[0], "GET", () => GET_handler(...args));

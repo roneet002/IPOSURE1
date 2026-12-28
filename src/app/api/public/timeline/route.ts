@@ -1,3 +1,4 @@
+import { withApi } from "@/lib/api-helpers";
 import { fail, ok } from "@/lib/api-helpers";
 import { getIpoBySlug, getTimeline } from "@/lib/queries";
 
@@ -7,7 +8,7 @@ export const dynamic = "force-dynamic";
  * GET /api/public/timeline?slug=xyz
  * Public IPO timeline (allotment journey steps) for a single IPO.
  */
-export async function GET(req: Request) {
+async function GET_handler(req: Request) {
   const slug = new URL(req.url).searchParams.get("slug")?.trim() ?? "";
   if (!slug) return fail("slug is required", 400);
   const ipo = await getIpoBySlug(slug);
@@ -18,3 +19,4 @@ export async function GET(req: Request) {
     timeline,
   });
 }
+export const GET = (...args: Parameters<typeof GET_handler>) => withApi(args[0], "GET", () => GET_handler(...args));

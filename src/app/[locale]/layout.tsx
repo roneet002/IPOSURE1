@@ -16,6 +16,7 @@ import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import { SettingsProvider } from "@/components/SettingsContext";
 import I18nProvider from "@/components/I18nProvider";
+import PageFade from "@/components/PageFade";
 import { normalizeLocale } from "@/lib/i18n/config";
 import { APP_LOCALES, ogLocale, jsonLdLanguage, htmlLang } from "@/lib/locales";
 
@@ -122,7 +123,7 @@ export default async function LocaleLayout({
                   />
                 </div>
               )}
-              {children}
+              <PageFade>{children}</PageFade>
               <Footer settings={settings} locale={locale} />
               <ScrollTopButton />
             </SettingsProvider>
