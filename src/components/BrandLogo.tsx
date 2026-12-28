@@ -1,13 +1,12 @@
 /**
- * MoneyNaama brand logo — a red badge carrying an IPO "listing bell":
- * the white bell silhouette is the moment every mainboard IPO lists
- * (exchange bell ceremony), its clapper is a yellow up-arrow (listing
- * gain), and hidden inside the bell body is a red "MN" monogram — the
- * M drawn as a line-chart zigzag — visible when you look closely or
- * once someone points it out. Beside the badge sits the black+red
- * "MoneyNaama." wordmark. Inline SVG stays razor-sharp at any size and
- * inherits the page's Poppins webfont for the wordmark.
- * Backup of the previous monogram-only version: BrandLogoMonogram.tsx.
+ * MoneyNaama brand logo — a maroon-red badge with a gold rim carrying a
+ * white "MN" monogram; a gold growth arrow pierces the monogram diagonally
+ * (bottom-left to top-right, with a mid dip like a real chart) and four
+ * rising gold candlesticks sit at the base — the classic IPO/stock-market
+ * lockup language. Beside the badge sits the black+red "MoneyNaama."
+ * wordmark. Inline SVG stays razor-sharp at any size and inherits the
+ * page's Poppins webfont for the wordmark.
+ * Backups: BrandLogoMonogram.tsx (v2 monogram); v3 bell lives in git history.
  */
 export default function BrandLogo({ className = "h-10 w-auto" }: { className?: string }) {
   return (
@@ -18,39 +17,46 @@ export default function BrandLogo({ className = "h-10 w-auto" }: { className?: s
       aria-label="MoneyNaama"
       xmlns="http://www.w3.org/2000/svg"
     >
-      {/* Emblem: IPO listing bell with hidden MN monogram + up-arrow clapper */}
-      <rect x="0" y="2" width="44" height="44" rx="12" fill="#dc2626" />
+      {/* Emblem: maroon badge + gold rim, white MN, gold growth arrow, candles */}
       <g transform="translate(0,2)">
-        {/* bell handle */}
-        <path
-          d="M18.5,8 A3.5,3.5 0 0 1 25.5,8"
-          fill="none"
-          stroke="#ffffff"
-          strokeWidth="2.2"
-          strokeLinecap="round"
+        <rect
+          x="0.9"
+          y="0.9"
+          width="42.2"
+          height="42.2"
+          rx="11.5"
+          fill="#b91c1c"
+          stroke="#f6b51e"
+          strokeWidth="1.8"
         />
-        {/* bell body (dome + flared rim) */}
-        <path
-          d="M10,25 C10,13 15,8.5 22,8.5 C29,8.5 34,13 34,25 L36.5,28.5 L36.5,30.5 L7.5,30.5 L7.5,28.5 Z"
-          fill="#ffffff"
-        />
-        {/* hidden MN monogram knocked out of the bell (badge red shows through);
-            the M is a peak-valley-peak chart line */}
-        <g
+        {/* white MN monogram */}
+        <g fill="#ffffff">
+          <polygon points="6,28 6,10 9.4,10 13,17.5 16.6,10 20,10 20,28 16.6,28 16.6,16.5 13,23 9.4,16.5 9.4,28" />
+          <polygon points="24,28 24,10 27.6,10 34.2,21.5 34.2,10 37.8,10 37.8,28 34.2,28 27.6,16.5 27.6,28" />
+        </g>
+        {/* rising gold candlesticks at the base */}
+        <g stroke="#fbbf24" strokeWidth="1">
+          <line x1="13" y1="30.5" x2="13" y2="36.5" />
+          <line x1="17.5" y1="28.5" x2="17.5" y2="36.5" />
+          <line x1="22" y1="25.5" x2="22" y2="36.5" />
+          <line x1="26.5" y1="21.5" x2="26.5" y2="36.5" />
+        </g>
+        <g fill="#fbbf24">
+          <rect x="11.5" y="32.5" width="3" height="4" rx="0.6" />
+          <rect x="16" y="30.5" width="3" height="6" rx="0.6" />
+          <rect x="20.5" y="27.5" width="3" height="9" rx="0.6" />
+          <rect x="25" y="23.5" width="3" height="13" rx="0.6" />
+        </g>
+        {/* gold growth arrow piercing the monogram */}
+        <polyline
+          points="8,33 17,24 21,27 34.3,9"
           fill="none"
-          stroke="#dc2626"
-          strokeWidth="2.2"
+          stroke="#f6b51e"
+          strokeWidth="3.4"
           strokeLinecap="round"
           strokeLinejoin="round"
-        >
-          <polyline points="13,25.5 16,15 19,21.5 22,15 25,25.5" />
-          <polyline points="27,25.5 27,15 31.5,25.5 31.5,15" />
-        </g>
-        {/* clapper = yellow up-arrow (listing gain) */}
-        <g fill="none" stroke="#facc15" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-          <line x1="22" y1="36.5" x2="22" y2="33" />
-          <polyline points="18.8,35 22,31.8 25.2,35" />
-        </g>
+        />
+        <polygon points="37.5,4.5 37.05,10.97 31.55,7.03" fill="#f6b51e" />
       </g>
       {/* Wordmark */}
       <text
