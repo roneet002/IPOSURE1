@@ -46,6 +46,9 @@ export async function generateMetadata({
     title: { default: title, template: `%s | MoneyNaama` },
     description,
     metadataBase: new URL(base),
+    icons: {
+      icon: [{ url: "/logo.webp", type: "image/webp", sizes: "any" }],
+    },
     alternates: {
       canonical: `/${locale}`,
       languages,
