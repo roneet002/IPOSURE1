@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
+import BrandLogo from "./BrandLogo";
 
 const NAV = [
   { href: "/", key: "home" },
@@ -29,9 +30,7 @@ export default function Header(_props: { announcement?: string }) {
     <header className="sticky top-0 z-40 border-b-2 border-brand bg-white">
       <div className="container-site flex h-[72px] items-center justify-between gap-4">
         <Link href="/" className="leading-none">
-          <span className="text-[24px] font-extrabold tracking-tight text-ink">
-            Money<span className="text-brand">Naama.</span>
-          </span>
+          <BrandLogo className="block h-8 w-auto sm:h-10" />
           <span className="mt-1 block text-[9px] font-bold tracking-[0.22em] text-[#9a9a9a]">
             MAINBOARD IPO • INDIA • NEWS • ALLOTMENT
           </span>
