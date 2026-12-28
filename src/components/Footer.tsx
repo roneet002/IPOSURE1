@@ -10,8 +10,10 @@ import FooterDisclaimer from "./FooterDisclaimer";
 import { RichText } from "./Markdown";
 
 /**
- * MoneyNaama footer — same dark-blue columned layout as AajKaMarket: brand column with the
- * join-channels card, four link columns, the Free Tools strip and the legal disclaimer block.
+ * MoneyNaama footer — charcoal-black columned layout with a yellow brand
+ * accent and light-gray links (per user's footer reference): brand column
+ * with the join-channels card, four link columns, the Free Tools strip and
+ * the legal disclaimer block.
  */
 export default async function Footer({ settings, locale }: { settings: Record<string, string>; locale: string }) {
   const loc: Locale = normalizeLocale(locale) ?? "en";
@@ -51,17 +53,17 @@ export default async function Footer({ settings, locale }: { settings: Record<st
   ];
 
   return (
-    <footer className="bg-[#1a3a5c] text-blue-100 mt-auto">
+    <footer className="bg-[#1a1a1a] text-neutral-300 mt-auto">
       <div className="max-w-7xl mx-auto px-4 py-10">
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-8">
           <div className="col-span-2">
-            <h3 className="text-white font-bold text-lg mb-3">{siteName}</h3>
+            <h3 className="text-cta font-bold text-lg mb-3">{siteName}</h3>
             <RichText as="div" inline={false} className="text-sm leading-relaxed" text={about} />
             {contactEmail && (
               <p className="text-sm mt-3">
                 <a
                   href={`mailto:${contactEmail}`}
-                  className="hover:text-white underline underline-offset-2"
+                  className="hover:text-cta underline underline-offset-2"
                 >
                   {contactEmail}
                 </a>
@@ -76,12 +78,12 @@ export default async function Footer({ settings, locale }: { settings: Record<st
           <FooterColumn heading={ov("footer.guidesHeading") || translateSiteLabel(loc, "footer.guidesHeading", content["footer.guidesHeading"])} links={guidePages} locale={loc} />
         </div>
 
-        <div className="border-t border-blue-800 mt-8 pt-6">
+        <div className="border-t border-neutral-800 mt-8 pt-6">
           <h4 className="text-white font-semibold mb-3"><RichText text={ov("footer.toolsHeading") || translateSiteLabel(loc, "footer.toolsHeading", content["footer.toolsHeading"])} /></h4>
           <ul className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
             {[...toolLinks, { href: contentHref(content["footer.toolsAllHref"], "/tools"), label: translateSiteLabel(loc, "footer.toolsAllLabel", content["footer.toolsAllLabel"]) }].map((link) => (
               <li key={link.href}>
-                <Link href={link.href} className="hover:text-white">
+                <Link href={link.href} className="hover:text-cta">
                   {link.label}
                 </Link>
               </li>
@@ -110,7 +112,7 @@ function FooterColumn({
       <ul className="space-y-2 text-sm">
         {links.map((link) => (
           <li key={link.href}>
-            <Link href={link.href} className="hover:text-white">
+            <Link href={link.href} className="hover:text-cta">
               {translateNavLabel(locale, link.href, link.label)}
             </Link>
           </li>
@@ -154,16 +156,16 @@ function JoinChannels({ social, content, locale, headingOverride, noteOverride }
   if (entries.length === 0) return null;
 
   return (
-    <div className="mt-4 rounded-lg border border-blue-700/50 bg-[#16324f] p-3 lg:border-blue-600/70">
+    <div className="mt-4 rounded-lg border border-neutral-700/60 bg-[#242424] p-3 lg:border-neutral-600/70">
       <div className="lg:flex lg:items-center lg:gap-3">
         <div className="min-w-0 flex-1">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-orange-300">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-cta">
             <RichText text={headingOverride || translateSiteLabel(locale, "footer.communityHeading", content["footer.communityHeading"])} />
           </p>
           <RichText
             as="div"
             inline={false}
-            className="mt-1 text-[11px] leading-snug text-blue-200/90 lg:text-[10px] lg:leading-relaxed"
+            className="mt-1 text-[11px] leading-snug text-neutral-400 lg:text-[10px] lg:leading-relaxed"
             text={noteOverride || translateText(locale, content["footer.communityNote"])}
           />
         </div>
@@ -180,7 +182,7 @@ function JoinChannels({ social, content, locale, headingOverride, noteOverride }
                   target="_blank"
                   rel="noopener noreferrer nofollow"
                   style={{ "--brand": channel.color } as CSSProperties}
-                  className="group flex items-center justify-center gap-2 rounded-md border border-white/10 bg-white/5 px-2 py-2 transition hover:-translate-y-0.5 hover:bg-white/10 hover:[border-color:var(--brand)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-300 lg:w-14 lg:flex-col lg:gap-0.5 lg:bg-white/10 lg:px-0.5 lg:py-1.5 lg:hover:bg-white/15"
+                  className="group flex items-center justify-center gap-2 rounded-md border border-white/10 bg-white/5 px-2 py-2 transition hover:-translate-y-0.5 hover:bg-white/10 hover:[border-color:var(--brand)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cta lg:w-14 lg:flex-col lg:gap-0.5 lg:bg-white/10 lg:px-0.5 lg:py-1.5 lg:hover:bg-white/15"
                 >
                   <svg
                     viewBox="0 0 24 24"
@@ -209,7 +211,7 @@ function JoinChannels({ social, content, locale, headingOverride, noteOverride }
               href={url}
               target="_blank"
               rel="noopener noreferrer nofollow"
-              className="capitalize text-blue-200/90 underline-offset-2 hover:text-white hover:underline"
+              className="capitalize text-neutral-400 underline-offset-2 hover:text-cta hover:underline"
             >
               {platform}
             </a>
