@@ -9,14 +9,8 @@ const nextConfig: NextConfig = {
   // automatically by free CDNs — Vercel/Cloudflare — in front of the app)
   compress: true,
   poweredByHeader: false,
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
+  // Tailwind v4 ab postcss.config.mjs se chalta hai (dev + prod dono),
+  // isliye yahan alag turbopack CSS loader rule ki zaroorat nahi.
 };
 
 export default withNextIntl(nextConfig);
