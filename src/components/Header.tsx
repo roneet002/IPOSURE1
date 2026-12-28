@@ -30,7 +30,7 @@ export default function Header(_props: { announcement?: string }) {
     <header className="sticky top-0 z-40 border-b-2 border-brand bg-white">
       <div className="container-site flex h-[72px] items-center justify-between gap-4">
         <Link href="/" className="leading-none">
-          <BrandLogo className="block h-8 w-auto sm:h-10" />
+          <BrandLogo />
           <span className="mt-1 block text-[9px] font-bold tracking-[0.22em] text-[#9a9a9a]">
             MAINBOARD IPO • INDIA • NEWS • ALLOTMENT
           </span>
