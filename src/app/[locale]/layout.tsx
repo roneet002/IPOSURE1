@@ -20,6 +20,10 @@ import PageFade from "@/components/PageFade";
 import { normalizeLocale } from "@/lib/i18n/config";
 import { APP_LOCALES, ogLocale, jsonLdLanguage, htmlLang } from "@/lib/locales";
 
+// Production hosting par pages build-time par freeze na hon — har request par
+// server render hota hai (in-process TTL cache DB load sambhal leta hai).
+export const dynamic = "force-dynamic";
+
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }

@@ -11,7 +11,8 @@ import { richTextToText } from "@/lib/rich-text";
 import { normalizeLocale, type Locale } from "@/lib/i18n/config";
 import { translateCategory, translateText, translateToolName } from "@/lib/i18n/dictionaries";
 
-export const revalidate = 3600;
+// Layout-level force-dynamic applies here too; ISR override removed so the
+// tools page always reflects current admin settings.
 
 interface Props {
   params: Promise<{ locale: string }>;

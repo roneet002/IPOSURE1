@@ -27,6 +27,9 @@ const STATIC_PATHS = [
 
 const LOCALES = APP_LOCALES;
 
+// Regenerate hourly so new IPOs/news appear without a redeploy.
+export const revalidate = 3600;
+
 /** Alternate hreflang links for one path (all route locales). */
 const langsFor = (base: string, path: string): Record<string, string> => {
   const out: Record<string, string> = {};
