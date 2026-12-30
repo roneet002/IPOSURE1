@@ -103,8 +103,8 @@ export default function SipCalculator({
       </div>
 
       <div className="space-y-4">
-        <div className="bg-gradient-to-br from-[#102b46] to-[#1c3f66] text-white rounded-xl p-6 h-fit">
-          <p className="text-xs uppercase tracking-wide text-blue-200">{translateText(locale, "Estimated future value")}</p>
+        <div className="bg-gradient-to-br from-[#7f1d1d] to-[#b91c1c] text-white rounded-xl p-6 h-fit">
+          <p className="text-xs uppercase tracking-wide text-[#fde68a]">{translateText(locale, "Estimated future value")}</p>
           <p className="text-3xl font-bold tabular-nums mt-1">₹{inr.format(result.future)}</p>
           <dl className="mt-5 space-y-3 text-sm">
             <Row label={mode === "SIP" ? "Total invested" : "Amount invested"} value={`₹${inr.format(result.invested)}`} />
@@ -119,7 +119,7 @@ export default function SipCalculator({
               }
             />
           </dl>
-          <p className="text-[11px] text-blue-200/70 mt-5 leading-relaxed">
+          <p className="text-[11px] text-[#fde68a]/70 mt-5 leading-relaxed">
             {translateText(
               locale,
               "Calculations assume returns are reinvested and are not adjusted for inflation or tax. Mutual fund returns are market-linked — this is an illustration, not advice."
@@ -143,8 +143,8 @@ function Row({ label, value, accent }: { label: string; value: string; accent?: 
   const { locale } = useI18n();
   return (
     <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-2">
-      <dt className="text-blue-100/80">{translateText(locale, label)}</dt>
-      <dd className={`font-semibold tabular-nums ${accent ? "text-orange-300" : "text-white"}`}>{value}</dd>
+      <dt className="text-red-100/80">{translateText(locale, label)}</dt>
+      <dd className={`font-semibold tabular-nums ${accent ? "text-[#facc15]" : "text-white"}`}>{value}</dd>
     </div>
   );
 }

@@ -47,13 +47,13 @@ export default async function AllotmentPage({
           <AllotmentChecker ipos={recentlyClosed} initialSlug={initialIpoSlug} />
           {recentlyClosed.length > 0 && (
             <div className="mt-10">
-              <p className="font-black text-sm text-ink mb-3">{t("allotment.recentlyClosed")}</p>
+              <p className="font-bold text-sm text-ink mb-3">{t("allotment.recentlyClosed")}</p>
               <div className="grid sm:grid-cols-3 gap-3">
                 {recentlyClosed.map((ipo) => (
                   <div key={ipo.id} className="card p-4">
                     <div className="flex items-center gap-2.5">
                       <IpoLogo ipo={ipo} size={32} />
-                      <p className="font-extrabold text-sm text-ink">{ipo.name}</p>
+                      <p className="font-bold text-sm text-ink">{ipo.name}</p>
                     </div>
                     <p className="text-[11px] text-muted font-semibold mt-2">
                       {t("allotment.allotmentLabel")} {ipo.allotment_date ?? "—"}

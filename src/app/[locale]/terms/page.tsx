@@ -34,7 +34,7 @@ export default async function TermsPage({
       <section className="bg-white py-10 sm:py-14 border-b border-line">
         <div className="container-site space-y-6 text-[15px] leading-relaxed text-ink/90">
           <div>
-            <p className="font-black text-ink mb-1">Information only — not advice</p>
+            <p className="font-bold text-ink mb-1">Information only — not advice</p>
             <p>
               Everything on MoneyNaama — price bands, subscription numbers, calendar dates and listing
               performance — is provided for information only. It is not an offer, recommendation or
@@ -42,7 +42,7 @@ export default async function TermsPage({
             </p>
           </div>
           <div>
-            <p className="font-black text-ink mb-1">Accuracy</p>
+            <p className="font-bold text-ink mb-1">Accuracy</p>
             <p>
               We work hard to keep data accurate, but markets and numbers change fast. MoneyNaama does not
               guarantee that every figure is correct or current. Always verify with the exchange, registrar
@@ -50,14 +50,14 @@ export default async function TermsPage({
             </p>
           </div>
           <div>
-            <p className="font-black text-ink mb-1">Acceptable use</p>
+            <p className="font-bold text-ink mb-1">Acceptable use</p>
             <p>
               You may browse, share links and refer to our data with credit. You may not scrape, republish
               or resell our content at scale without written permission.
             </p>
           </div>
           <div>
-            <p className="font-black text-ink mb-1">Liability</p>
+            <p className="font-bold text-ink mb-1">Liability</p>
             <p>
               To the maximum extent permitted by law, MoneyNaama is not liable for any loss arising from use
               of this website or reliance on its content. Investment decisions are yours.

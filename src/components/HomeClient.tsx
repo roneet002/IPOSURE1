@@ -105,7 +105,7 @@ export default function HomeClient({ heroTitle, heroSubtitle, stats, mainboard, 
 
           {/* search card */}
           <div className="card-y !border-2 !border-cta p-4">
-            <p className="flex items-center gap-1.5 text-[14px] font-extrabold text-ink">
+            <p className="flex items-center gap-1.5 text-[14px] font-bold text-ink">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2f6fed" strokeWidth="2.4" strokeLinecap="round" aria-hidden>
                 <circle cx="11" cy="11" r="7" />
                 <path d="m20 20-3.5-3.5" />
@@ -136,7 +136,7 @@ export default function HomeClient({ heroTitle, heroSubtitle, stats, mainboard, 
             </p>
             {highlight && (
               <div className="mt-3 rounded-[10px] border border-cline bg-[#fefce8] p-3.5">
-                <p className="flex items-center gap-1.5 text-[13px] font-extrabold text-ink">
+                <p className="flex items-center gap-1.5 text-[13px] font-bold text-ink">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="#ca8a04" aria-hidden>
                     <path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" />
                   </svg>

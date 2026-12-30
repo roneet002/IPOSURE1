@@ -47,7 +47,7 @@ export default async function ContactPage({
       <section className="bg-soft py-10 sm:py-14 border-b border-line">
         <div className="container-site">
           <div className="card p-6">
-            <p className="font-black text-lg text-ink">Email us</p>
+            <p className="font-bold text-lg text-ink">Email us</p>
             <p className="text-sm text-muted mt-1">
               Sawaal, feedback ya correction — seedha email karein. Hum usually reply karte hain.
             </p>
@@ -59,7 +59,7 @@ export default async function ContactPage({
             </a>
           </div>
           <div className="card p-6 mt-4">
-            <p className="font-black text-lg text-ink">Follow us</p>
+            <p className="font-bold text-lg text-ink">Follow us</p>
             <div className="flex flex-wrap gap-3 mt-3">
               {Object.entries(socials).map(([name, url]) => (
                 <a

@@ -108,7 +108,7 @@ export default function XirrCalculator() {
             <button
               type="button"
               onClick={addRow}
-              className="rounded-lg bg-[#1a3a5c] px-3 py-2 text-sm font-medium text-white hover:bg-[#14304b]"
+              className="rounded-lg bg-brand px-3 py-2 text-sm font-medium text-white hover:bg-brand-dark"
             >
               + {translateText(locale, "Add a cash flow")}
             </button>

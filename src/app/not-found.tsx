@@ -10,7 +10,7 @@ export default function GlobalNotFound() {
           <p style={{ color: "#D32F2F", fontWeight: 800, letterSpacing: "0.1em", fontSize: "12px" }}>
             404
           </p>
-          <h1 style={{ fontSize: "clamp(1.8rem, 4vw, 2.6rem)", fontWeight: 900, margin: "0.5rem 0" }}>
+          <h1 style={{ fontSize: "clamp(1.8rem, 4vw, 2.6rem)", fontWeight: 900, lineHeight: 1.18, margin: "0.5rem 0" }}>
             Page not found
           </h1>
           <p style={{ color: "#555", marginBottom: "1.5rem" }}>

@@ -49,7 +49,7 @@ export default function OpenIpoCards({ ipos }: { ipos: Ipo[] }) {
               <div className="min-w-[11rem] flex-1">
                 <Link
                   href={`/ipo/${ipo.slug}`}
-                  className="text-[15px] font-extrabold leading-snug text-ink break-words hover:text-brand"
+                  className="text-[15px] font-bold leading-snug text-ink break-words hover:text-brand"
                 >
                   {ipo.name}
                 </Link>

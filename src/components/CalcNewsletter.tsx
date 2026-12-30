@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
 import SectionHeading from "./SectionHeading";
 
 type CalcKey = "lot" | "gain" | "be" | "chance";
@@ -10,16 +9,13 @@ type CalcKey = "lot" | "gain" | "be" | "chance";
 const inr = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 });
 
 /**
- * Home "IPO Calculators" compact widget + podcast promo card (reference screenshot 4
- * bottom). Left: 4 calculator chips, do-teen inputs, turant yellow answer box. Right:
- * dark podcast promo card (latest episode) with "Episode notes" CTA → /podcast.
+ * Home "IPO Calculators" compact widget + daily-summary newsletter card.
+ * Left: 4 calculator chips, do-teen inputs, turant yellow answer box. Right:
+ * dark subscribe card (email → POST /api/public/subscribe). Podcast upar
+ * already implemented hai, isliye yahan daily-summary signup dikhaya gaya hai.
  * Formulas simple education-grade hain; GMP-free brand rule follow kiya gaya he.
  */
-export default function CalcPodcast({
-  episode,
-}: {
-  episode: { episode_no: number; title: string; description: string | null } | null;
-}) {
+export default function CalcNewsletter() {
   const t = useTranslations("one");
   const [calc, setCalc] = useState<CalcKey>("lot");
   const [v, setV] = useState<Record<string, string>>({
@@ -101,6 +97,33 @@ export default function CalcPodcast({
     chance: [["sub", t("calcInSub")]],
   };
 
+  // ---- newsletter state ----
+  const [email, setEmail] = useState("");
+  const [status, setStatus] = useState<"idle" | "loading" | "done" | "error">("idle");
+
+  async function subscribe(e: React.FormEvent) {
+    e.preventDefault();
+    const value = email.trim();
+    if (!value) return;
+    setStatus("loading");
+    try {
+      const res = await fetch("/api/public/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: value }),
+      });
+      const data = await res.json().catch(() => null);
+      if (res.ok && data && data.subscribed) {
+        setStatus("done");
+        setEmail("");
+      } else {
+        setStatus("error");
+      }
+    } catch {
+      setStatus("error");
+    }
+  }
+
   return (
     <section>
       <SectionHeading secKey="sec.home.calc" newBadge title={t("calcTitle")} subtitle={t("calcSub")} />
@@ -150,30 +173,50 @@ export default function CalcPodcast({
           </div>
         </div>
 
-        {/* ---- podcast promo (dark card) ---- */}
+        {/* ---- daily summary subscribe (dark card) ---- */}
         <div className="flex flex-col rounded-2xl bg-[#241a12] p-6">
           <p className="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.14em] text-cta">
             <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-              <path d="M12 3a7 7 0 0 0-7 7v4a3 3 0 0 0 3 3h1v-6H7v-1a5 5 0 0 1 10 0v1h-2v6h1a3 3 0 0 0 3-3v-4a7 7 0 0 0-7-7z" />
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="m3 7 9 6 9-6" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-            {t("podEyebrow")}
+            {t("nlEyebrow")}
           </p>
-          <h3 className="mt-3 text-[21px] font-extrabold leading-snug text-white break-words">
-            {episode ? t("podEpTitle", { n: episode.episode_no, title: episode.title }) : "—"}
-          </h3>
-          <p className="mt-2 text-[12.5px] leading-relaxed text-neutral-300 break-words">
-            {episode?.description ? episode.description : "—"}
-          </p>
+          <h3 className="mt-3 text-[21px] font-bold leading-snug text-white break-words">{t("nlTitle")}</h3>
+          <p className="mt-2 text-[12.5px] leading-relaxed text-neutral-300 break-words">{t("nlDesc")}</p>
+
+          <form onSubmit={subscribe} className="mt-5">
+            <div className="flex flex-col gap-2 sm:flex-row">
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  if (status === "error") setStatus("idle");
+                }}
+                placeholder={t("nlPlaceholder")}
+                aria-label={t("nlPlaceholder")}
+                className="min-w-0 flex-1 rounded-full border border-white/15 bg-white/10 px-4 py-2.5 text-[13px] font-semibold text-white placeholder:text-neutral-400 outline-none focus:border-cta"
+              />
+              <button
+                type="submit"
+                disabled={status === "loading" || status === "done"}
+                className="shrink-0 cursor-pointer rounded-full bg-cta px-5 py-2.5 text-[12px] font-extrabold text-ink transition hover:brightness-105 disabled:cursor-default disabled:opacity-60"
+              >
+                {status === "loading" ? "…" : status === "done" ? "✓" : t("nlBtn")}
+              </button>
+            </div>
+            {status === "done" && (
+              <p className="mt-2 text-[12px] font-semibold text-[#86efac] break-words">{t("nlDone")}</p>
+            )}
+            {status === "error" && (
+              <p className="mt-2 text-[12px] font-semibold text-[#fca5a5] break-words">{t("nlErr")}</p>
+            )}
+          </form>
+
           <div className="mt-auto pt-5">
-            <Link
-              href="/podcast"
-              className="inline-flex items-center gap-2 rounded-full bg-cta px-5 py-2.5 text-[12px] font-extrabold text-ink transition hover:brightness-105"
-            >
-              <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="currentColor" aria-hidden>
-                <path d="M8 5v14l11-7z" />
-              </svg>
-              {t("podBtn")}
-            </Link>
+            <p className="text-[11px] leading-relaxed text-neutral-400 break-words">{t("nlNote")}</p>
           </div>
         </div>
       </div>

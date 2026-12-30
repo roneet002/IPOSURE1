@@ -279,7 +279,7 @@ function RegimeCard({
   return (
     <div
       className={`rounded-xl border p-5 ${
-        isBetter ? "border-emerald-300 bg-emerald-50/60" : "border-gray-200 bg-white"
+        isBetter ? "border-gain/30 bg-mint/60" : "border-gray-200 bg-white"
       }`}
     >
       <div className="flex items-center justify-between gap-2">
@@ -287,7 +287,7 @@ function RegimeCard({
         <button
           type="button"
           onClick={onSelect}
-          className="rounded-md border border-gray-200 bg-white px-2 py-1 text-xs font-medium text-gray-600 hover:border-orange-300 hover:text-gray-900"
+          className="rounded-md border border-gray-200 bg-white px-2 py-1 text-xs font-medium text-gray-600 hover:border-brand hover:text-gray-900"
         >
           {translateText(locale, "View breakdown")}
         </button>
@@ -300,7 +300,7 @@ function RegimeCard({
         })}
       </p>
       {isBetter ? (
-        <p className="mt-3 inline-block rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-emerald-800">
+        <p className="mt-3 inline-block rounded-full bg-mint px-2.5 py-1 text-xs font-semibold text-mint-ink">
           {translateText(locale, "Cheaper for you")}
         </p>
       ) : null}

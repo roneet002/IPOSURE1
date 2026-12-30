@@ -11,7 +11,7 @@ import { translateText } from "@/lib/i18n/dictionaries";
  */
 
 export const inputClass =
-  "w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 tabular-nums focus:border-orange-400 focus:outline-none";
+  "w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 tabular-nums focus:border-brand focus:outline-none";
 
 export function NumberField({
   label,
@@ -81,7 +81,7 @@ export function SliderField({
         onChange={(event) => onChange(Number(event.target.value))}
       />
       <input
-        className="mt-2 w-full accent-orange-600"
+        className="mt-2 w-full accent-brand"
         type="range"
         min={min}
         max={max}
@@ -144,7 +144,7 @@ export function Segmented<T extends string>({
           onClick={() => onChange(option.value)}
           aria-pressed={value === option.value}
           className={`rounded-md px-4 py-1.5 font-medium ${
-            value === option.value ? "bg-white text-[#1a3a5c] shadow-sm" : "text-gray-500 hover:text-gray-700"
+            value === option.value ? "bg-white text-brand shadow-sm" : "text-gray-500 hover:text-gray-700"
           }`}
         >
           {translateText(locale, option.label)}
@@ -170,12 +170,12 @@ export function Panel({
 }) {
   const { locale } = useI18n();
   return (
-    <div className="h-fit rounded-xl bg-gradient-to-br from-[#102b46] to-[#1c3f66] p-6 text-white">
-      <p className="text-xs uppercase tracking-wide text-blue-200">{translateText(locale, label)}</p>
+    <div className="h-fit rounded-xl bg-gradient-to-br from-[#7f1d1d] to-[#b91c1c] p-6 text-white">
+      <p className="text-xs uppercase tracking-wide text-[#fde68a]">{translateText(locale, label)}</p>
       <p className="mt-1 text-3xl font-bold tabular-nums">{value}</p>
-      {sub ? <p className="mt-1 text-sm text-blue-100/80">{translateText(locale, sub)}</p> : null}
+      {sub ? <p className="mt-1 text-sm text-red-100/80">{translateText(locale, sub)}</p> : null}
       {children ? <dl className="mt-5 space-y-3 text-sm">{children}</dl> : null}
-      {note ? <p className="mt-5 text-[11px] leading-relaxed text-blue-200/70">{translateText(locale, note)}</p> : null}
+      {note ? <p className="mt-5 text-[11px] leading-relaxed text-[#fde68a]/70">{translateText(locale, note)}</p> : null}
     </div>
   );
 }
@@ -184,8 +184,8 @@ export function Row({ label, value, accent }: { label: string; value: string; ac
   const { locale } = useI18n();
   return (
     <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-2">
-      <dt className="text-blue-100/80">{translateText(locale, label)}</dt>
-      <dd className={`text-right font-semibold tabular-nums ${accent ? "text-orange-300" : "text-white"}`}>{value}</dd>
+      <dt className="text-red-100/80">{translateText(locale, label)}</dt>
+      <dd className={`text-right font-semibold tabular-nums ${accent ? "text-[#facc15]" : "text-white"}`}>{value}</dd>
     </div>
   );
 }
@@ -196,7 +196,7 @@ export function PlainRow({ label, value, accent }: { label: string; value: strin
   return (
     <div className="flex items-center justify-between gap-3 border-b border-gray-100 pb-2">
       <dt className="text-gray-600">{translateText(locale, label)}</dt>
-      <dd className={`text-right font-semibold tabular-nums ${accent ? "text-emerald-700" : "text-gray-900"}`}>
+      <dd className={`text-right font-semibold tabular-nums ${accent ? "text-gain" : "text-gray-900"}`}>
         {value}
       </dd>
     </div>
@@ -230,7 +230,7 @@ export function ScheduleTable({
           </thead>
           <tbody className="divide-y divide-gray-100">
             {rows.map((row, index) => (
-              <tr key={index} className="hover:bg-orange-50/40">
+              <tr key={index} className="hover:bg-soft">
                 {row.map((cell, cellIndex) => (
                   <td
                     key={cellIndex}
@@ -252,12 +252,12 @@ export function ScheduleTable({
 
 export function InlineNote({ children }: { children: ReactNode }) {
   return (
-    <p className="mt-4 rounded-lg bg-orange-50 px-3 py-2 text-xs leading-relaxed text-orange-900">{children}</p>
+    <p className="mt-4 rounded-lg bg-soft px-3 py-2 text-xs leading-relaxed text-goldink">{children}</p>
   );
 }
 
-/** Donut palette: brand navy for money in, accent orange for interest/gains, emerald for extras. */
-export const DONUT_COLORS = { base: "#1a3a5c", accent: "#f97316", extra: "#10b981" };
+/** Donut palette: brand red for money in, accent yellow for interest/gains, green for extras. */
+export const DONUT_COLORS = { base: "#dc2626", accent: "#facc15", extra: "#15803d" };
 
 export interface DonutPart {
   label: string;
@@ -293,7 +293,7 @@ export function Donut({
       <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
         <div className="relative h-36 w-36 shrink-0">
           <svg viewBox="0 0 42 42" className="h-full w-full -rotate-90" role="img" aria-label={translateText(locale, "Split of the total")}>
-            <circle cx="21" cy="21" r="15.9155" fill="none" stroke="#eef2f7" strokeWidth="5.5" />
+            <circle cx="21" cy="21" r="15.9155" fill="none" stroke="#f5eded" strokeWidth="5.5" />
             {segments.map((segment) => (
               <circle
                 key={segment.label}

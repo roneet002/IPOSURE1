@@ -33,7 +33,7 @@ export default function NewsListing({ items }: { items: NewsItem[] }) {
             <span className={`self-start rounded-full px-3 py-1 text-[10px] font-extrabold tracking-wide ${fCat.cls}`}>
               {fCat.label}
             </span>
-            <h2 className="mt-3 text-[20px] font-extrabold leading-snug tracking-tight text-ink break-words sm:text-[24px]">
+            <h2 className="mt-3 text-[20px] font-bold leading-snug tracking-tight text-ink break-words sm:text-[24px]">
               <Link href={`/news/${featured.slug}`} className="hover:text-brand">
                 {featured.title}
               </Link>
@@ -63,7 +63,7 @@ export default function NewsListing({ items }: { items: NewsItem[] }) {
                     <span className={`self-start rounded-full px-2.5 py-0.5 text-[9px] font-extrabold tracking-wide ${cat.cls}`}>
                       {cat.label}
                     </span>
-                    <h3 className="mt-2 text-[13px] font-extrabold leading-snug text-ink break-words line-clamp-3">
+                    <h3 className="mt-2 text-[13px] font-bold leading-snug text-ink break-words line-clamp-3">
                       <Link href={`/news/${n.slug}`} className="hover:text-brand">
                         {n.title}
                       </Link>

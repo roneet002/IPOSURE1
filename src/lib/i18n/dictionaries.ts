@@ -44,7 +44,7 @@ const en = {
   "site.footer.guidesHeading": "Guides & Policies",
   "site.footer.toolsHeading": "Free Tools",
   "site.footer.toolsAllLabel": "All calculators",
-  "site.footer.communityHeading": "Join Aaj Ka Market",
+  "site.footer.communityHeading": "Join MoneyNaama",
   "site.footer.yearHeading": "IPO by Year",
   "site.footer.sectorHeading": "IPO by Sector",
   "site.footer.directoryAll": "All IPOs",
@@ -63,7 +63,7 @@ const en = {
   "nav./mutual-funds": "Mutual Funds",
   "nav./tools": "Tools",
   "nav./news": "Money & Finance News",
-  "nav./alerts": "Aaj Ka Market Recap",
+  "nav./alerts": "MoneyNaama Recap",
   "nav./brokers": "Brokers",
   "nav./brokers/compare": "Compare Brokers",
   "nav./search": "Search",
@@ -142,7 +142,7 @@ const hinglish = {
   "site.footer.guidesHeading": "Guides aur policies",
   "site.footer.toolsHeading": "Free tools",
   "site.footer.toolsAllLabel": "Saare calculators",
-  "site.footer.communityHeading": "Aaj Ka Market se judein",
+  "site.footer.communityHeading": "MoneyNaama se judein",
   "site.footer.yearHeading": "IPO by Year",
   "site.footer.sectorHeading": "IPO by Sector",
   "site.footer.directoryAll": "Saare IPOs",
@@ -161,7 +161,7 @@ const hinglish = {
   "nav./mutual-funds": "Mutual Funds",
   "nav./tools": "Tools",
   "nav./news": "Money & Finance News",
-  "nav./alerts": "Aaj Ka Market Recap",
+  "nav./alerts": "MoneyNaama Recap",
   "nav./brokers": "Brokers",
   "nav./brokers/compare": "Brokers compare karein",
   "nav./search": "Search",
@@ -249,8 +249,8 @@ const hinglish = {
   "text.Short daily updates on both channels: the market close, fund NAV moves and new calculators. Information only — no buy or sell calls.":
     "Dono channels par roz ki chhoti updates: market close, fund NAV ke badlav aur naye calculators. Sirf jaankari — koi buy ya sell call nahi.",
   "text.Statutory Disclaimer & Non-Advisory Notice:": "Statutory disclaimer aur non-advisory notice:",
-  "text.Aaj Ka Market is an independent educational and informational portal. We are not registered with SEBI as an Investment Adviser (IA) or Research Analyst (RA). Nothing on this platform constitutes financial advice, investment recommendation, or a solicitation to buy, sell, or subscribe to any securities, IPOs, or mutual funds.":
-    "Aaj Ka Market ek independent educational aur informational portal hai. Hum SEBI mein Investment Adviser (IA) ya Research Analyst (RA) ke roop mein registered nahi hain. Is platform par kuch bhi financial advice, investment recommendation, ya kisi securities, IPO ya mutual fund ko buy, sell ya subscribe karne ki request nahi hai.",
+  "text.MoneyNaama is an independent educational and informational portal. We are not registered with SEBI as an Investment Adviser (IA) or Research Analyst (RA). Nothing on this platform constitutes financial advice, investment recommendation, or a solicitation to buy, sell, or subscribe to any securities, IPOs, or mutual funds.":
+    "MoneyNaama ek independent educational aur informational portal hai. Hum SEBI mein Investment Adviser (IA) ya Research Analyst (RA) ke roop mein registered nahi hain. Is platform par kuch bhi financial advice, investment recommendation, ya kisi securities, IPO ya mutual fund ko buy, sell ya subscribe karne ki request nahi hai.",
   "text.Data Sources & Reliability:": "Data sources aur reliability:",
   "text.Mutual fund NAVs and scheme data are sourced from AMFI public records. Broker charges, product details and market news are compiled from publicly accessible exchange records (NSE/BSE), statutory filings (SEBI) and broker publications. All data is provided on an \"as is\" basis without warranty of any kind.":
     "Mutual fund NAVs aur scheme data AMFI ke public records se liya jata hai. Broker charges, product details aur market news publicly available exchange records (NSE/BSE), statutory filings (SEBI) aur broker publications se compile ki jati hain. Saara data \"as is\" basis par diya jata hai, bina kisi warranty ke.",
@@ -308,7 +308,7 @@ const hi = {
   "site.footer.guidesHeading": "गाइड और नीतियाँ",
   "site.footer.toolsHeading": "फ्री टूल्स",
   "site.footer.toolsAllLabel": "सभी कैलकुलेटर",
-  "site.footer.communityHeading": "आज का मार्केट से जुड़ें",
+  "site.footer.communityHeading": "मनीनामा से जुड़ें",
   "site.footer.yearHeading": "साल के हिसाब से IPO",
   "site.footer.sectorHeading": "सेक्टर के हिसाब से IPO",
   "site.footer.directoryAll": "सभी IPO",
@@ -327,7 +327,7 @@ const hi = {
   "nav./mutual-funds": "म्यूचुअल फंड",
   "nav./tools": "टूल्स",
   "nav./news": "मनी और फाइनेंस न्यूज़",
-  "nav./alerts": "आज का मार्केट रीकैप",
+  "nav./alerts": "मनीनामा रीकैप",
   "nav./brokers": "ब्रोकर",
   "nav./brokers/compare": "ब्रोकर तुलना करें",
   "nav./search": "खोजें",
@@ -415,8 +415,8 @@ const hi = {
   "text.Short daily updates on both channels: the market close, fund NAV moves and new calculators. Information only — no buy or sell calls.":
     "दोनों चैनल पर रोज़ की संक्षिप्त अपडेट: मार्केट क्लोज़, फंड NAV में बदलाव और नए कैलकुलेटर। केवल जानकारी — कोई खरीद या बिक्री सलाह नहीं।",
   "text.Statutory Disclaimer & Non-Advisory Notice:": "वैधानिक अस्वीकरण और गैर-सलाहकारी सूचना:",
-  "text.Aaj Ka Market is an independent educational and informational portal. We are not registered with SEBI as an Investment Adviser (IA) or Research Analyst (RA). Nothing on this platform constitutes financial advice, investment recommendation, or a solicitation to buy, sell, or subscribe to any securities, IPOs, or mutual funds.":
-    "आज का मार्केट एक स्वतंत्र शैक्षिक और सूचनात्मक पोर्टल है। हम SEBI में निवेश सलाहकार (IA) या रिसर्च एनालिस्ट (RA) के रूप में पंजीकृत नहीं हैं। इस प्लेटफ़ॉर्म पर कुछ भी वित्तीय सलाह, निवेश की अनुशंसा या किसी प्रतिभूति, IPO या म्यूचुअल फंड को खरीदने, बेचने या उसमें सब्सक्राइब करने का आग्रह नहीं है।",
+  "text.MoneyNaama is an independent educational and informational portal. We are not registered with SEBI as an Investment Adviser (IA) or Research Analyst (RA). Nothing on this platform constitutes financial advice, investment recommendation, or a solicitation to buy, sell, or subscribe to any securities, IPOs, or mutual funds.":
+    "मनीनामा एक स्वतंत्र शैक्षिक और सूचनात्मक पोर्टल है। हम SEBI में निवेश सलाहकार (IA) या रिसर्च एनालिस्ट (RA) के रूप में पंजीकृत नहीं हैं। इस प्लेटफ़ॉर्म पर कुछ भी वित्तीय सलाह, निवेश की अनुशंसा या किसी प्रतिभूति, IPO या म्यूचुअल फंड को खरीदने, बेचने या उसमें सब्सक्राइब करने का आग्रह नहीं है।",
   "text.Data Sources & Reliability:": "डेटा स्रोत और विश्वसनीयता:",
   "text.Mutual fund NAVs and scheme data are sourced from AMFI public records. Broker charges, product details and market news are compiled from publicly accessible exchange records (NSE/BSE), statutory filings (SEBI) and broker publications. All data is provided on an \"as is\" basis without warranty of any kind.":
     "म्यूचुअल फंड NAV और योजना डेटा AMFI के सार्वजनिक रिकॉर्ड से लिया जाता है। ब्रोकर शुल्क, उत्पाद विवरण और मार्केट समाचार सार्वजनिक रूप से उपलब्ध एक्सचेंज रिकॉर्ड (NSE/BSE), वैधानिक फ़ाइलिंग (SEBI) और ब्रोकर प्रकाशनों से संकलित किए जाते हैं। सभी डेटा बिना किसी वारंटी के \"as is\" आधार पर दिया जाता है।",

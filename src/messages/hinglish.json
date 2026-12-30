@@ -289,6 +289,10 @@
       "subtitle": "IPO ki duniya me naye ho? Yahan se shuru karo.",
       "readArticle": "Article padho"
     },
+    "applyGuide": {
+      "title": "IPO me apply kaise karein — poori step-by-step guide",
+      "subtitle": "Demat account kholne se allotment tak — har step detail me samjhaya gaya hai."
+    },
     "about": {
       "title": "MoneyNaama ke baare me",
       "subtitle": "Har IPO ka ek saaf-saaf page — yahi hamara mission hai."
@@ -344,8 +348,32 @@
     "total": "Total",
     "timeline": "Allotment journey",
     "status": "Status",
+    "valuationTitle": "Valuation & Key Metrics",
+    "financialsTitle": "Financials",
+    "strengthsRisksTitle": "Strengths vs Risks",
+    "ratingLabel": "MoneyNaama Rating",
     "notFound": "IPO nahi mila",
     "back": "Wapas jao"
+  },
+  "applyGuide": {
+    "eyebrow": "SEEKHO • APPLY",
+    "intro": "Aaj IPO me apply karna bilkul online ho gaya hai — UPI ya ASBA se kuch hi minute me bid lag jaati hai. Neeche har step detail me samjhaya gaya hai taaki pehli baar apply karne wale bhi confidently kar sakein.",
+    "beforeTitle": "Apply karne se pehle yeh ready rakhein",
+    "before1": "Ek active demat + trading account (KYC complete).",
+    "before2": "ASBA / UPI mandate ke liye linked bank account.",
+    "before3": "PAN card aur Aadhaar (KYC ke liye).",
+    "before4": "Mandate approve karne ke liye UPI ID ya net-banking.",
+    "before5": "IPO ka price band, lot size aur close date.",
+    "s1d": "Kisi bhi SEBI-registered broker (discount ya full-service) ke saath online account kholein. KYC me PAN, Aadhaar, bank proof aur signature/cancelled cheque lagta hai. Zyadatar discount broker ek hi din me account active kar dete hain.",
+    "s1tip": "Demat aur trading account ek hi broker ke paas hone se apply karna aur allotment track karna aasan hota hai.",
+    "s2d": "Aaj zyadatar IPO UPI mandate ke through hote hain. Bid lagate waqt aap apni UPI ID dete hain; paisa bank me hi rehta hai aur sirf mandate approve karne par block hota hai. Purane ASBA route me amount seedha bank account me block hota hai.",
+    "s2tip": "Mandate approve karna na bhoolein — bina approval ke application reject ho sakti hai.",
+    "s3d": "Broker app ke IPO section me jaakar company chunein. Kitne lot lene hain (lot size ke multiples me) aur price band ke andar apni bid price — ya retail ke liye cut-off — bharein. Close date se pehle submit karein.",
+    "s3tip": "Retail investors ke liye cut-off price chunna sabse aasan hai — final price jo bhi determine ho, usi par allotment milta hai.",
+    "s4d": "Subscription band hone ke baad basis of allotment tay hota hai. PAN/application number se registrar ki official site ya broker app par allotment status check karein. Allotted shares listing date se pehle demat account me aa jaate hain; na milne par blocked amount 1–2 working days me unblock ho jaata hai.",
+    "s4tip": "Allotment status hamesha registrar ki site par verify karein — yeh sabse reliable source hai.",
+    "noteTitle": "Zaroori baat",
+    "note": "Yeh guide sirf educational hai, investment advice nahi. Apply karne se pehle company ka RHP/prospectus zaroor padhein aur apne risk ke hisaab se faisla lein."
   },
   "header": {
     "marketOpen": "Market khula"
@@ -521,6 +549,19 @@
     "calcChanceNote": "Total subscription se rough andaaza — guarantee kabhi nahi.",
     "podEyebrow": "IPO Podcast",
     "podEpTitle": "Episode {n}: {title}",
-    "podBtn": "Episode notes dekhein"
+    "podBtn": "Episode notes dekhein",
+    "nlEyebrow": "DAILY SUMMARY",
+    "nlTitle": "Roz ka IPO update paayein",
+    "nlDesc": "Har subah open aur upcoming mainboard IPOs ka short summary — bina spam ke.",
+    "nlPlaceholder": "aap@email.com",
+    "nlBtn": "Free subscribe karein",
+    "nlDone": "Subscribed! Ab har subah summary aayegi.",
+    "nlErr": "Kuch gadbad hui — dubara try karein.",
+    "nlNote": "Kabhi bhi unsubscribe karein. Hum aapka data is list se aage save ya share nahi karte.",
+    "faqHomeTitle": "Sawaal, seedhe jawaab",
+    "faqHomeSub": "IPO ke common sawaal — kisi bhi sawaal par tap karke jawaab padhein.",
+    "faqHomeAll": "Saare FAQ dekhein",
+    "stepsFull": "Full details",
+    "guideCta2": "Aur padhein"
   }
 }

@@ -103,7 +103,7 @@ export default async function NewsDetailPage({
               {t("news.featured")}
             </span>
           </div>
-          <h1 className="mt-3 font-black tracking-tight text-[clamp(1.6rem,3.6vw,2.6rem)] text-[#111] break-words">
+          <h1 className="mt-3 font-black tracking-tight text-[clamp(1.6rem,3.6vw,2.6rem)] leading-[1.18] text-[#111] break-words">
             {news.title}
           </h1>
           <p className="mt-3 text-[12px] font-semibold text-muted break-words">
@@ -143,7 +143,7 @@ export default async function NewsDetailPage({
       {related.length > 0 && (
         <section className="bg-soft py-10 sm:py-14 border-b border-line">
           <div className="container-site">
-            <h2 className="mb-4 font-black text-lg text-ink break-words">
+            <h2 className="mb-4 font-bold text-lg text-ink break-words">
               {t("news.moreIn", { cat: cat.short })}
             </h2>
             <div className="grid gap-4 md:grid-cols-2">

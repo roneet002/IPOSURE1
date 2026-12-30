@@ -105,7 +105,7 @@ export default async function GlossaryPage({
                   <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-brand text-[12px] font-black text-white">
                     {gi + 1}
                   </span>
-                  <h2 className="min-w-0 text-[16px] font-extrabold tracking-tight text-ink break-words">{g.name}</h2>
+                  <h2 className="min-w-0 text-[16px] font-bold tracking-tight text-ink break-words">{g.name}</h2>
                   <span className="ml-auto shrink-0 text-[11px] font-bold text-muted">
                     {g.items.length} {t("pages.glossary.terms")}
                   </span>
@@ -113,7 +113,7 @@ export default async function GlossaryPage({
                 <div className="mt-3 grid gap-3 md:grid-cols-2">
                   {g.items.map((term) => (
                     <div key={term.id} className="card-y p-4">
-                      <h3 className="text-[13px] font-extrabold text-brand break-words">{term.term}</h3>
+                      <h3 className="text-[13px] font-bold text-brand break-words">{term.term}</h3>
                       <div className="mt-1.5">
                         <RichContent
                           html={term.definition}

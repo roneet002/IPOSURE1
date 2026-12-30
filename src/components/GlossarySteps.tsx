@@ -96,12 +96,21 @@ export default function GlossarySteps({ terms }: { terms: GlossaryTerm[] }) {
                 {i + 1}
               </span>
               <div className="min-w-0">
-                <p className="text-[13px] font-extrabold text-ink break-words">{title}</p>
+                <p className="text-[13px] font-bold text-ink break-words">{title}</p>
                 <p className="mt-0.5 text-[12px] leading-relaxed text-muted break-words">{desc}</p>
               </div>
             </div>
           ))}
         </div>
+        <Link
+          href="/apply-guide"
+          className="mt-4 inline-flex items-center gap-2 text-[12px] font-extrabold text-brand hover:underline"
+        >
+          {t("stepsFull")}
+          <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden>
+            <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </Link>
       </div>
     </section>
   );

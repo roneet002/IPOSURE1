@@ -188,7 +188,7 @@ export default function IpoCalendar({
                 <article key={ipo.ipo_id} className="min-w-0 rounded-md border border-cline bg-white p-3">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="truncate text-[13px] font-extrabold text-ink">{ipo.ipo_name}</p>
+                      <p className="truncate text-[13px] font-bold text-ink">{ipo.ipo_name}</p>
                       <p className="mt-0.5 truncate text-[10px] font-semibold text-muted">
                         {ipo.industry ?? "—"} • {ipo.category === "sme" ? t("calendar.sme") : t("calendar.mainboard")} • BSE/NSE
                       </p>

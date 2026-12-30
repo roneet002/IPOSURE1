@@ -14,7 +14,7 @@ import { useSyncExternalStore } from "react";
  * `useSyncExternalStore` is deliberate: during hydration React uses the server snapshot (null),
  * then re-renders with the real URL, so there is no mismatch against the cached HTML.
  */
-const URL_CHANGED = "aajkamarket:url-changed";
+const URL_CHANGED = "moneynaama:url-changed";
 
 function subscribeToUrl(onChange: () => void) {
   window.addEventListener("popstate", onChange);

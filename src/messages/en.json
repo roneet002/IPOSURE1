@@ -289,6 +289,10 @@
       "subtitle": "IPO ki duniya me naye ho? Yahan se shuru karein.",
       "readArticle": "Read article"
     },
+    "applyGuide": {
+      "title": "How to Apply for an IPO — Full Step-by-Step Guide",
+      "subtitle": "From opening a demat account to allotment — every step explained in detail."
+    },
     "about": {
       "title": "About MoneyNaama",
       "subtitle": "Har IPO ka ek saaf-saaf page — yahi hamara mission hai."
@@ -344,8 +348,32 @@
     "total": "Total",
     "timeline": "Allotment Journey",
     "status": "Status",
+    "valuationTitle": "Valuation & Key Metrics",
+    "financialsTitle": "Financials",
+    "strengthsRisksTitle": "Strengths vs Risks",
+    "ratingLabel": "MoneyNaama Rating",
     "notFound": "IPO nahi mila",
     "back": "Wapas jayein"
+  },
+  "applyGuide": {
+    "eyebrow": "LEARN • APPLY",
+    "intro": "Applying for an IPO is fully online today — through UPI or ASBA you can place a bid in a few minutes. Every step is explained in detail below so even a first-time applicant can proceed confidently.",
+    "beforeTitle": "Keep these ready before you apply",
+    "before1": "An active demat + trading account (KYC complete).",
+    "before2": "A bank account linked for the ASBA / UPI mandate.",
+    "before3": "PAN card and Aadhaar (for KYC).",
+    "before4": "Access to your UPI ID or net-banking to approve the mandate.",
+    "before5": "The IPO's price band, lot size and close date.",
+    "s1d": "Open an online account with any SEBI-registered broker (discount or full-service). KYC needs your PAN, Aadhaar, a bank proof and a signature / cancelled cheque. Most discount brokers activate the account within a day.",
+    "s1tip": "Keeping your demat and trading account with the same broker makes applying and tracking allotment easier.",
+    "s2d": "Most IPOs today run through a UPI mandate. While bidding you enter your UPI ID; the money stays in your bank and is blocked only when you approve the mandate. In the older ASBA route the amount is blocked directly in your bank account.",
+    "s2tip": "Do not forget to approve the mandate — without approval your application can be rejected.",
+    "s3d": "Go to the IPO section of your broker app and pick the company. Enter how many lots you want (in multiples of the lot size) and your bid price within the band — or the cut-off for retail. Submit before the close date.",
+    "s3tip": "For retail investors, choosing the cut-off price is simplest — you get allotment at whatever final price is determined.",
+    "s4d": "After subscription closes, the basis of allotment is decided. Check your allotment status on the registrar's official site or the broker app using your PAN / application number. Allotted shares reach your demat account before the listing date; if not allotted, the blocked amount is released within 1–2 working days.",
+    "s4tip": "Always verify allotment status on the registrar's site — it is the most reliable source.",
+    "noteTitle": "Important",
+    "note": "This guide is educational only, not investment advice. Read the company's RHP / prospectus before applying and decide according to your own risk appetite."
   },
   "header": {
     "marketOpen": "Market Open"
@@ -362,7 +390,7 @@
     "searchBtn": "Search IPO",
     "listingPerf": "Listing Performance",
     "trending": "Trending:",
-    "highlight": "Aaj Ka Highlight",
+    "highlight": "Today's Highlight",
     "viewFull": "View Full Details",
     "allotWord": "Allotment",
     "listWord": "Listing",
@@ -383,7 +411,7 @@
     "statLargestIssue": "Largest Issue",
     "statLargestIssueSub": "Sabse bada issue",
     "s1t": "Mainboard IPO List",
-    "s1s": "Open + Upcoming + Closed — Chittorgarh-style full list",
+    "s1s": "Open + Upcoming + Closed — the full IPO list",
     "viewAll": "View All IPO",
     "s2t": "Open IPO",
     "s2s": "Abhi apply kar sakte ho, last date miss mat karo",
@@ -521,6 +549,19 @@
     "calcChanceNote": "A rough read from total subscription — never a guarantee.",
     "podEyebrow": "IPO Podcast",
     "podEpTitle": "Episode {n}: {title}",
-    "podBtn": "See episode notes"
+    "podBtn": "See episode notes",
+    "nlEyebrow": "DAILY SUMMARY",
+    "nlTitle": "Get the daily IPO update",
+    "nlDesc": "Every morning a short summary of open and upcoming mainboard IPOs — no spam.",
+    "nlPlaceholder": "you@email.com",
+    "nlBtn": "Subscribe free",
+    "nlDone": "Subscribed! Your daily summary will start arriving.",
+    "nlErr": "Something went wrong — please try again.",
+    "nlNote": "Unsubscribe anytime. We never store or share your data beyond this list.",
+    "faqHomeTitle": "Questions, straight answers",
+    "faqHomeSub": "Common IPO questions — tap any question to read the answer.",
+    "faqHomeAll": "View all FAQs",
+    "stepsFull": "Full details",
+    "guideCta2": "Read more"
   }
 }

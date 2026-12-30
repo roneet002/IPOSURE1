@@ -139,22 +139,22 @@ User ne dobara mock bheja; desktop 1920px render ko mock se line-by-line match k
   SSR + 3 Instagram reels tab-click par (browser snapshot); admin login
   superadmin@moneynaama.com → set-cookie `moneynaama_token` 200.
 
-## 2026-12-26 — AajKaMarket tools section + footer ported (IPOSURE1)
+## 2026-12-26 — Tools section + footer ported from the reference project (IPOSURE1)
 
-User brief: aajkamarket.com ka poora Tools section as-is replicate + same footer (guidelines/
-legal sab kuch). AajKaMarket user ka apna project hai (source `D:\WORK\AajKaMarket1\frontend`),
-isliye scraping nahi — local source se verbatim port kiya.
+User brief: reference project ka poora Tools section as-is replicate + same footer (guidelines/
+legal sab kuch). Reference project user ka apna local project hai, isliye scraping nahi —
+local source se verbatim port kiya. (Brand name is doc se round 8 me hataaya gaya.)
 
-- **Tools lib layer** (AajKaMarket se `cp` verbatim): `src/lib/calc.ts` (602-line pure math),
+- **Tools lib layer** (reference project se `cp` verbatim): `src/lib/calc.ts` (602-line pure math),
   `safe-url.ts`, `rich-text.ts`, `dates.ts`, `use-url-param.ts`, `tools.ts` (registry — 15
   entries: 14 calculators + gold-silver-petrol-rates own-href; `ToolFaq` type use kiya),
   `src/lib/i18n/config.ts` + `dictionaries.ts` (1257 lines)
-- **NEW `src/lib/api.ts`** — static data shim: AajKaMarket ke admin-backed functions ke same
+- **NEW `src/lib/api.ts`** — static data shim: reference project ke admin-backed functions ke same
   signatures (`getSiteContent`, `getTools`, `getToolBySlug`, `getCalcSettings`, `getMarketRates`,
   `getRateBenchmarks`, `getCurrencyRates`, `contentLinks/contentHref/contentLines`,
   `BROKER_TARIFFS`, `formatDate/istYear` re-export) taaki 16 copied components bina edit ke
   chalein. Data dated snapshots se (har card apna `asOf` print karta hai) — admin-editable nahi.
-- **NEW `src/lib/utils.ts`** — `renderMarkdown` + `inline()` (AajKaMarket utils se verbatim)
+- **NEW `src/lib/utils.ts`** — `renderMarkdown` + `inline()` (reference project utils se verbatim)
 - **Components verbatim copied**: `I18nProvider.tsx`, `Markdown.tsx`, `FooterDisclaimer.tsx`,
   `components/tools/*.tsx` (16: calcUi + Sip/Swp/Xirr/Loan/Emi/Fd/Rd/Ppf/Ssy/Epf/IncomeTax/
   Gst/Brokerage/CurrencyConverter/RateBenchmarks/RateCards)
@@ -162,7 +162,7 @@ isliye scraping nahi — local source se verbatim port kiya.
   `[locale]/tools/[slug]/page.tsx` (generateStaticParams = 14 slugs × 2 locales; notFound +
   gold-href redirect; switch-based calculator body; 3 JSON-LD; how-to + FAQ + related nav),
   `[locale]/gold-silver-petrol-rates/page.tsx` (RateBenchmarks + city RateCards)
-- **Footer rewrite**: purana black centered footer → AajKaMarket-style dark-blue (`#1a3a5c`)
+- **Footer rewrite**: purana black centered footer → reference-style dark-blue (`#1a3a5c`)
   columned server component (brand + JoinChannels card, 4 FooterColumns, Free Tools strip,
   unconditional `FooterDisclaimer`). Legal text MoneyNaama branding ke saath ported; sources
   paragraph IPO data provenance (NSE/BSE, SEBI, registrar) par adapt kiya.
@@ -183,18 +183,18 @@ isliye scraping nahi — local source se verbatim port kiya.
   recalc → ₹58,08,477, totalsChanged true).
 - **Known deviations (is port me)**:
   - Tool data (rates, currencies, broker tariffs, calc settings, content strings) static
-    snapshots hain `api.ts` me — AajKaMarket jaisa admin-editable nahi (IPOSURE1 me tools ka
+    snapshots hain `api.ts` me — reference project jaisa admin-editable nahi (IPOSURE1 me tools ka
     koi admin backend nahi banaya).
   - `toolContents` admin layer skip — how-to/FAQ text registry (`tools.ts`) se aata hai.
   - Footer JoinChannels card (Telegram/WhatsApp) sirf tab dikhta hai jab Admin→Settings→socials
-    me URLs hon; abhi khaali hai isliye hidden. AajKaMarket ke channel URLs (t.me/aajkamarket_
-    official etc.) doosre brand ke hain — jaan-boojh kar MoneyNaama me link nahi kiye.
-  - Legal "sources" paragraph IPO data provenance par adapt kiya (AajKaMarket AMFI NAV wala tha).
-  - Gold page par AajKaMarket jaise FAQ/about sections nahi (wo admin content rows se aate the).
+    me URLs hon; abhi khaali hai isliye hidden. Reference project ke channel URLs doosre
+    brand ke the — jaan-boojh kar MoneyNaama me link nahi kiye.
+  - Legal "sources" paragraph IPO data provenance par adapt kiya (reference project AMFI NAV wala tha).
+  - Gold page par reference project jaise FAQ/about sections nahi (wo admin content rows se aate the).
 
 ## 2026-12-26 — Phase 3: 4 locales + admin content/Excel + UI cleanups (IPOSURE1)
 
-User brief: admin me har section ka content edit/delete, AajKaMarket wala rich-text editor,
+User brief: admin me har section ka content edit/delete, reference project wala rich-text editor,
 Excel bulk import, 4 languages (English/Hindi/Gujarati/Hinglish), Tools menu + Basics/FAQ ke
 upar, section heading numbers hatao, podcast home 3 + View All + page par modal, "All Episodes"
 button + "9" hatao, red-strip date live sahi (IST), har page ka subcontent + footer + page-top
@@ -216,7 +216,7 @@ banner admin-editable, sab pages par breadcrumbs.
   close par iframe 0. Note: `allEps` i18n key dictionary me bacha hai par render nahi hota.)
 - **Breadcrumbs (#47)**: sab public pages par `navigation "Breadcrumb"` (MoneyNaama / page).
   (Verified: /en/podcast + /en/faq snapshot/HTML me breadcrumb trail)
-- **Rich-text editor (#48)**: AajKaMarket wala Tiptap v3 toolbar ported (`RichTextEditor.tsx` +
+- **Rich-text editor (#48)**: reference project wala Tiptap v3 toolbar ported (`RichTextEditor.tsx` +
   `richtext.css`) + `/api/upload` image upload. Admin textareas ki jagah editor.
 - **4 locales (#49)**: `routing.ts` locales `["en","hi","gu","hinglish"]` (prefix always, default
   en). Naya `src/lib/locales.ts` (APP_LOCALES, LOCALE_LABELS, ogLocale, jsonLdLanguage, htmlLang)
@@ -242,7 +242,7 @@ banner admin-editable, sab pages par breadcrumbs.
   - `api/admin/subscribers/[id]/route.ts` (NEW, DELETE, `requireAuth({delete:true})`) +
     subscribers page par role-gated delete button.
   - (Verified prior: banner/legal/footer overrides render; test values restore/clear kiye)
-- **Excel bulk import (#51)**: AajKaMarket jaisa download → preview → import, IPOSURE1 ke
+- **Excel bulk import (#51)**: reference project jaisa download → preview → import, IPOSURE1 ke
   mysql2/REST architecture par native.
   - `src/lib/admin/sheet-types.ts` (NEW) — shared interfaces (client-safe, no Node imports).
   - `src/lib/admin/sheet.ts` (NEW) — fixed `SHEET_RESOURCES` (ipos/news/podcasts/faqs/glossary/learn),
@@ -367,10 +367,81 @@ social icons + "IPO by Year / IPO by Sector" columns.
   (5 icons + 2 naye columns), directory filtered view; hi locale HTML me Hindi strings present.
 - **Untested**: Hostinger prod par migration import + redeploy (neeche steps), real social handles.
 
+## 2026-12-30 — Round 8: home restructure (newsletter card, FAQ accordion, apply-guide page), theme/bold sweeps, full-width tables, detail-page deep-dive sections, MoneyNaama sweep (IPOSURE1)
+
+User brief: 9 numbered items (home podcast card hatao, broker-steps "Full details" + naya page,
+home se IPO Basics hatao + FAQ accordion Guides Hub ke niche, calculator card borders, card
+headings bold-only, Guides Hub heading color/size + tools-link color, /en/tools orange text +
+full-width content + 2-line heading line-height + detail-page blue/orange cards, open-ipos table
+full width + detail-page missing sections from reference screenshots, puri site par sirf
+MoneyNaama).
+
+- **Home right-card = newsletter (#79)**: `CalcPodcast.tsx` delete → `src/components/CalcNewsletter.tsx`.
+  Left 4-chip calculator same; right dark card ab **email subscribe** karta hai
+  (`POST /api/public/subscribe`, `{subscribed:true}` par green success). Podcast section upar
+  already hai isliye duplicate nahi. Keys `one.nl*` 4 locales.
+- **Broker apply-guide page (#80)**: naya route `/[locale]/apply-guide`
+  (`src/app/[locale]/apply-guide/page.tsx`) — intro, 5-point "before you apply" checklist,
+  4 step cards (detail + Tip box), dark note card. Home ke `GlossarySteps.tsx` me
+  **"Read full details →"** link (`one.stepsFull`). Namespace `applyGuide.*` +
+  `pages.applyGuide.*` 4 locales; `sitemap.ts` STATIC_PATHS me add.
+- **Home FAQ (#81)**: `BasicsFaq.tsx` delete (IPO Basics Guides Hub me already hai);
+  naya `src/components/FaqHome.tsx` — Guides Hub ke turant niche, accordion
+  (`FaqList`) me **sirf 5** questions + centered **"View all FAQs →"** `/faq`.
+  `/faq` ab 10 dikhata hai: `scripts/seed.mjs` me 5 naye GMP-free FAQs (demat zaroori?,
+  cut-off price?, ek application me kitna zyada?, allotment basis?, listing day bech sakte hain?),
+  local `iposure1` DB me inserted, aur Hostinger ke liye idempotent
+  `scripts/faq-migration.sql` (question-match par skip).
+- **Border + bold symmetry (#82, #83)**: calculator cards ka border `border-line`
+  (baaki `.card-y` jaisa); jitni bhi card headings thi `font-extrabold` → `font-bold`
+  (home sections, guides, glossary/steps, deep-dive, tables ke card titles) — sirf headings,
+  eyebrows/buttons untouched.
+- **Guides Hub + tools link (#84)**: guide card headings red → `text-[#111]` aur size baaki
+  cards jaisi (`text-[15px]`); "Saare tools dekhein →" link ka off-theme color → `text-brand`
+  hover underline.
+- **Tools/theme sweep (#85)**: `/en/tools` ka orange text theme tokens par (brand/goldink);
+  heading ke niche ka content `.container-site` full width me (aadhi width wala wrapper hataya);
+  2-line headings ki `leading-tight` → `leading-snug/relaxed` taaki lines chipkein nahi —
+  same pattern tools detail/listing/news/basics/glossary pages par; tools detail page ke
+  blue/orange cards, circles aur progress strips ab red-yellow-white theme (`bg-brand`,
+  `bg-cta`, `bg-cline`, `text-goldink`).
+- **Full-width tables (#86)**: `src/components/OpenIposTable.tsx` ka nested `container-site`
+  hataya (page already wrap karta hai → double padding ki wajah se table chhoti dikhti thi).
+  IpoTable ab poori content-width; ipo-directory/open-ipos dono par same.
+- **IPO detail page sections (#86)**: reference screenshots me se sirf woh sections add kiye
+  jinke liye DB me data hai (khaali screenshot sections skip): `ipo/[slug]/page.tsx` me
+  `bg-soft` section — **Valuation & Key Metrics** (8 Facts: P/E, promoter pre/post, rating,
+  fresh issue, OFS, issue size, price band), **Financials** (revenue, profit, margin,
+  issue size), **Strengths vs Risks** (2 ListBlock, green/red bullets, empty → dash).
+  Server-side helpers `pct()/cr()/margin()/ListBlock()`; keys `ipoDetail.valuationTitle`,
+  `financialsTitle`, `strengthsRisksTitle`, `ratingLabel` + `one.ddValNote/ddFinNote`.
+  Screenshot ke reservation-quota / peer-comparison / quarterly-P&L / shareholding / documents
+  sections **add nahi kiye** (DB me backing data nahi).
+- **MoneyNaama sweep (#87)**: visitor-facing reference-brand strings hataaye —
+  `lib/i18n/dictionaries.ts` (en/hi/hinglish `site.footer.communityHeading`, `nav./alerts`,
+  aur disclaimer KEY jo api.ts source string se match nahi karti thi → isliye hi/hinglish
+  translations dead thi, ab activate), `messages/en.json` (`highlight`, `s1s`),
+  `lib/use-url-param.ts` (event name `moneynaama:url-changed`). DB content tables scan → clean.
+  Round 8 me sweep ko **repo-wide literal** banaya gaya: developer code comments
+  (`lib/sheet.ts`, `RichTextEditor.tsx`, `globals.css`, `lib/api.ts` ×2, `FaqSection.tsx`,
+  `lib/types.ts`, `ToolsSection.tsx`) aur DOCS (`01-overview.md`, `06-i18n-seo.md`,
+  `08-ui-design.md`, `README.md`, is changelog ki historical entries) — sab neutral
+  "reference project" wording par. Repo me ab brand ka **zero** occurrence hai
+  (audit grep: `aaj ?ka ?market|aajkamarket|chittorgarh`, node_modules/.next/tmp-ui excluded).
+  Gujarati "આજ/આજે" (= "today") legitimate language hai, brand nahi.
+- **Verified**: `tsc --noEmit` clean; `npm test` 6/6; `next build --webpack` exit 0;
+  lint = sirf 3 pre-existing errors; curl 200 `/en`, `/en/apply-guide`, `/en/faq`,
+  `/en/open-ipos`; detail-page HTML me 4 naye headings; `/en/faq` = 10 `aria-expanded`,
+  home = 5; headless Chrome screenshots — apply-guide page, detail-page sections,
+  home FAQ + newsletter row, footer "JOIN MONEYNAAMA".
+- **Untested**: Hostinger prod par `scripts/faq-migration.sql` import + redeploy (neeche steps).
+
 ### Hostinger deploy steps (user ke liye)
 
-1. phpMyAdmin → DB `u638110600_moneynaama` → Import: `scripts/ipo-deepdive-migration.sql`
-   (agar pichhle round ka `scripts/glossary-migration.sql` abhi import nahi hua to woh bhi).
+1. phpMyAdmin → DB `u638110600_moneynaama` → Import: `scripts/faq-migration.sql`
+   (5 naye FAQs; idempotent hai). Agar pichhle rounds ke
+   `scripts/ipo-deepdive-migration.sql` / `scripts/glossary-migration.sql` abhi import nahi hue
+   to woh bhi.
 2. Hostinger panel → Redeploy (build `next build --webpack` hi use hota hai).
 3. Admin → Settings → socials me placeholder URLs ki jagah apne real handles daalein.
 

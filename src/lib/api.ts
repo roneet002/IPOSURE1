@@ -1,5 +1,5 @@
 /**
- * Static data layer for the ported AajKaMarket tools section and footer.
+ * Static data layer for the ported tools section and footer.
  *
  * MoneyNaama has no admin CRUD for calculators or content blocks, so everything the
  * components and pages read lives here as a snapshot: site content strings and the
@@ -119,8 +119,8 @@ export async function getToolBySlug(slug: string): Promise<ToolDefinition | null
 // ------------------------------------------------- Calculators & market rates
 
 /**
- * Rate card for the government-scheme and tax calculators. Snapshot of the values
- * maintained in AajKaMarket's Admin → Calculator settings.
+ * Rate card for the government-scheme and tax calculators. Snapshot of the published
+ * government rates (MoneyNaama has no Admin → Calculator settings screen for these).
  */
 const DEFAULT_CALC = {
   epfRate: 8.25,

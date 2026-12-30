@@ -47,7 +47,7 @@ export default async function CalendarPage({
       />
       <section className="bg-soft py-10 sm:py-14 border-b border-line">
         <div className="container-site">
-          <p className="font-black text-lg text-ink mb-4">
+          <p className="font-bold text-lg text-ink mb-4">
             {monthName(year, month, locale)}
           </p>
           <IpoCalendar initialYear={year} initialMonth={month} initialDays={calendarR.data.days} />

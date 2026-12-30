@@ -42,7 +42,7 @@ export default function GuidesHub({ articles }: { articles: LearnArticle[] }) {
                 <span className="font-serif text-[26px] font-bold leading-none text-[#eab308]" aria-hidden>
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <h3 className="text-[16px] font-extrabold leading-snug text-brand break-words">{a.title}</h3>
+                <h3 className="text-[15px] font-bold leading-snug text-ink break-words">{a.title}</h3>
                 <p className="line-clamp-2 text-[12px] leading-relaxed text-muted break-words">
                   {excerpt ? `${excerpt.slice(0, 150)}${excerpt.length > 150 ? "…" : ""}` : "—"}
                 </p>

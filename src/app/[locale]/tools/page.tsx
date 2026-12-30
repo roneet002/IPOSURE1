@@ -87,7 +87,7 @@ export default async function ToolsPage({ params }: Props) {
               <a
                 key={group.category}
                 href={`#${group.category.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
-                className="rounded-full border border-gray-200 bg-white px-3 py-1 text-xs font-medium text-gray-600 hover:border-orange-300 hover:text-gray-900"
+                className="rounded-full border border-gray-200 bg-white px-3 py-1 text-xs font-medium text-gray-600 hover:border-brand hover:text-gray-900"
               >
                 {translateCategory(locale, group.category)}
               </a>
@@ -114,7 +114,7 @@ export default async function ToolsPage({ params }: Props) {
                       </span>
                       <div>
                         <h3 className="font-semibold text-lg text-gray-900">{translateToolName(locale, tool.slug, tool.name)}</h3>
-                        <p className="text-sm text-orange-600 mt-0.5">{tool.short}</p>
+                        <p className="text-sm text-brand font-medium mt-0.5">{tool.short}</p>
                         <p className="text-sm text-gray-500 mt-2 leading-relaxed">
                           <RichText text={tool.description} allowLinks={false} />
                         </p>

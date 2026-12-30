@@ -5,7 +5,7 @@ import type { Locale } from "@/lib/i18n/config";
 import { translateCategory, translateSiteLabel, translateToolName } from "@/lib/i18n/dictionaries";
 import { RichText } from "@/components/Markdown";
 
-/** The "all tools" grid — shown on the MoneyNaama home page (ported from AajKaMarket). */
+/** The "all tools" grid — shown on the MoneyNaama home page. */
 export default async function ToolsSection({
   locale,
   heading,
@@ -28,7 +28,7 @@ export default async function ToolsSection({
         </h2>
         <Link
           href={contentHref(content["tools.section.ctaHref"], "/tools")}
-          className="shrink-0 whitespace-nowrap text-orange-600 hover:underline text-sm font-medium flex items-center gap-1"
+          className="shrink-0 whitespace-nowrap text-brand hover:underline text-sm font-medium flex items-center gap-1"
         >
           {translateSiteLabel(locale, "tools.section.cta", content["tools.section.cta"])} <span aria-hidden="true">→</span>
         </Link>
@@ -42,7 +42,7 @@ export default async function ToolsSection({
               <Link
                 key={tool.slug}
                 href={toolHref(tool)}
-                className="bg-white rounded-2xl border border-gray-100 p-5 hover:shadow-md hover:border-orange-200 transition"
+                className="bg-white rounded-2xl border border-cline p-5 hover:shadow-md hover:border-brand transition"
               >
                 <span className="text-2xl" aria-hidden="true">
                   {tool.icon}

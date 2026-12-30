@@ -13,11 +13,11 @@ import IpoCalendar from "@/components/IpoCalendar";
 import PerformanceSection from "@/components/PerformanceSection";
 import NewsCards from "@/components/NewsCards";
 import PodcastSection from "@/components/PodcastSection";
-import BasicsFaq from "@/components/BasicsFaq";
 import ToolsSection from "@/components/ToolsSection";
 import GuidesHub from "@/components/GuidesHub";
+import FaqHome from "@/components/FaqHome";
 import GlossarySteps from "@/components/GlossarySteps";
-import CalcPodcast from "@/components/CalcPodcast";
+import CalcNewsletter from "@/components/CalcNewsletter";
 import { normalizeLocale } from "@/lib/i18n/config";
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
@@ -98,10 +98,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <NewsCards items={newsR.data} />
         <PodcastSection youtube={podR.data.youtube} instagram={podR.data.instagram} limit={3} />
         <ToolsSection locale={normalizeLocale(locale) ?? "en"} />
-        <BasicsFaq basics={learnR.data} faqs={faqR.data} />
         <GuidesHub articles={learnR.data} />
+        <FaqHome faqs={faqR.data} />
         <GlossarySteps terms={glossR.data} />
-        <CalcPodcast episode={podR.data.youtube[0] ?? podR.data.instagram[0] ?? null} />
+        <CalcNewsletter />
       </div>
     </main>
   );

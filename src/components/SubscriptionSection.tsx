@@ -29,7 +29,7 @@ export default function SubscriptionSection({ ipos }: { ipos: Ipo[] }) {
       <div className="mt-4 grid gap-4 md:grid-cols-3">
         {withSub.map((ipo) => (
           <div key={ipo.id} className="card-y p-4">
-            <p className="text-[14px] font-extrabold text-ink break-words">
+            <p className="text-[14px] font-bold text-ink break-words">
               {ipo.name} — {t("total")} {ipo.sub_total?.toFixed(2)}x
             </p>
             <p className="mt-1.5 text-[11px] font-bold text-gain">
@@ -42,7 +42,7 @@ export default function SubscriptionSection({ ipos }: { ipos: Ipo[] }) {
         ))}
         {notOpen && (
           <div key={notOpen.id} className="card-y p-4">
-            <p className="text-[14px] font-extrabold text-ink break-words">
+            <p className="text-[14px] font-bold text-ink break-words">
               {notOpen.name} — {t("notOpen")}
             </p>
             <p className="mt-1.5 text-[11px] font-semibold text-muted">

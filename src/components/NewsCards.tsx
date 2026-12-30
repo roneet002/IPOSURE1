@@ -24,7 +24,7 @@ export function NewsCard({ n }: { n: NewsItem }) {
         <span className={`self-start rounded-full px-3 py-1 text-[10px] font-extrabold tracking-wide ${cat.cls}`}>
           {cat.label}
         </span>
-        <h3 className="mt-3 text-[15px] font-extrabold leading-snug text-ink break-words">
+        <h3 className="mt-3 text-[15px] font-bold leading-snug text-ink break-words">
           <Link href={`/news/${n.slug}`} className="hover:text-brand">
             {n.title}
           </Link>
@@ -49,7 +49,7 @@ export function NewsCardCompact({ n }: { n: NewsItem }) {
         <NewsThumb item={n} className="aspect-[16/9] w-32 rounded-md sm:w-44" />
       </Link>
       <div className="min-w-0 py-1">
-        <h3 className="text-[13px] font-extrabold leading-snug text-ink break-words line-clamp-3">
+        <h3 className="text-[13px] font-bold leading-snug text-ink break-words line-clamp-3">
           <Link href={`/news/${n.slug}`} className="hover:text-brand">
             {n.title}
           </Link>

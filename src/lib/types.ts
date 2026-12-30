@@ -149,7 +149,7 @@ export interface AdminUser {
   created_at: string;
 }
 
-// ------------------------------------------------------------- Tools (AajKaMarket port)
+// ------------------------------------------------------------- Tools (ported suite)
 
 /** One FAQ row attached to a calculator in the tools registry. */
 export interface ToolFaq {

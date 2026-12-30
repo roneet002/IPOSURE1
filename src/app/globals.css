@@ -60,7 +60,7 @@ body {
 }
 
 .section-heading {
-  @apply font-extrabold tracking-tight mt-2 text-[clamp(1.8rem,3.4vw,2.5rem)] leading-[1.05] text-[#101010];
+  @apply font-extrabold tracking-tight mt-2 text-[clamp(1.8rem,3.4vw,2.5rem)] leading-[1.15] text-[#101010];
 }
 
 .container-site {
@@ -307,7 +307,7 @@ body {
 
 /*
  * Article typography for the ported tools pages — the Markdown renderer and RichText both
- * use this class (same rules as AajKaMarket, with literal colors instead of its CSS vars).
+ * use this class (ported ruleset, with literal colors instead of the source project's CSS vars).
  * Tailwind's preflight strips list markers and heading sizes, hence every rule here.
  */
 .prose-market > * + * {

@@ -39,7 +39,7 @@ export default async function PrivacyPage({
       <section className="bg-white py-10 sm:py-14 border-b border-line">
         <div className="container-site space-y-6 text-[15px] leading-relaxed text-ink/90">
           <div>
-            <p className="font-black text-ink mb-1">What we collect</p>
+            <p className="font-bold text-ink mb-1">What we collect</p>
             <p>
               MoneyNaama is a read-first website. We do not ask you to create an account to browse IPO data.
               The only personal data we collect is what you choose to give us — for example your email
@@ -48,21 +48,21 @@ export default async function PrivacyPage({
             </p>
           </div>
           <div>
-            <p className="font-black text-ink mb-1">How we use it</p>
+            <p className="font-bold text-ink mb-1">How we use it</p>
             <p>
               We use your email only to send the newsletter you asked for. We never sell or rent your data
               to anyone. Aggregate, non-personal usage stats may be used to improve the website.
             </p>
           </div>
           <div>
-            <p className="font-black text-ink mb-1">Cookies and storage</p>
+            <p className="font-bold text-ink mb-1">Cookies and storage</p>
             <p>
               We use minimal cookies needed for the site to work — for example language preference and
               admin login sessions. We do not run advertising trackers on this website.
             </p>
           </div>
           <div>
-            <p className="font-black text-ink mb-1">Your rights</p>
+            <p className="font-bold text-ink mb-1">Your rights</p>
             <p>
               You can unsubscribe from the newsletter at any time using the link in every email, and you can
               request deletion of your data by writing to {email}. We respond to such requests within [7]
@@ -70,7 +70,7 @@ export default async function PrivacyPage({
             </p>
           </div>
           <div>
-            <p className="font-black text-ink mb-1">Changes</p>
+            <p className="font-bold text-ink mb-1">Changes</p>
             <p>
               If this policy changes, we will update this page and mention the change date. Last updated:
               [December 2026].

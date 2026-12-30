@@ -16,7 +16,7 @@ import type { SheetField, SheetResource, SheetReport, SheetRowResult } from "./s
  * the backtick-wrapped identifiers below are injection-safe and every value is
  * passed as a bound parameter.
  *
- * One deliberate rule, borrowed from AajKaMarket: an EMPTY CELL means "this
+ * One deliberate rule, inherited from the ported importer: an EMPTY CELL means "this
  * column is not part of this upload" and leaves the stored value untouched,
  * while a filled cell updates it. That way a sheet carrying only dates never
  * wipes every description on the site. To create a brand-new row the identity

@@ -39,6 +39,42 @@ function Fact({ label, value }: { label: string; value: string }) {
   );
 }
 
+/** Deep-dive value formatters (null par dash — slot kabhi khaali nahi chhodte). */
+function pct(v: number | null): string {
+  return v !== null ? `${parseFloat(v.toFixed(1))}%` : "—";
+}
+function cr(v: number | null): string {
+  return v !== null ? `₹${parseFloat(v.toFixed(1))} Cr` : "—";
+}
+function margin(rev: number | null, prof: number | null): string {
+  return rev !== null && prof !== null && rev > 0 ? `${((prof / rev) * 100).toFixed(1)}%` : "—";
+}
+
+/** Strengths / Risks newline-separated list block (Screener-style analysis). */
+function ListBlock({ title, text, tone }: { title: string; text: string | null; tone: "good" | "bad" }) {
+  const lines = (text ?? "").split("\n").map((s) => s.trim()).filter(Boolean);
+  return (
+    <div className="card p-5 min-w-0">
+      <p className="text-[13px] font-bold uppercase tracking-wide text-ink">{title}</p>
+      <ul className="mt-3 space-y-2">
+        {lines.length === 0 ? (
+          <li className="text-[12.5px] text-muted">—</li>
+        ) : (
+          lines.map((line, i) => (
+            <li key={i} className="flex items-start gap-2 text-[12.5px] leading-relaxed text-[#525252]">
+              <span
+                aria-hidden
+                className={`mt-1.5 size-1.5 shrink-0 rounded-full ${tone === "good" ? "bg-[#16a34a]" : "bg-brand"}`}
+              />
+              <span className="min-w-0 break-words">{line}</span>
+            </li>
+          ))
+        )}
+      </ul>
+    </div>
+  );
+}
+
 export default async function IpoDetailPage({
   params,
 }: {
@@ -138,7 +174,7 @@ export default async function IpoDetailPage({
 
           {/* performance (listed) */}
           <div className="card p-5 sm:p-6">
-            <p className="eyebrow text-[#FF6D00]">{td("listingDate")} • PERFORMANCE</p>
+            <p className="eyebrow text-brand">{td("listingDate")} • PERFORMANCE</p>
             {ipo.perf_issue_price !== null ? (
               <div className="grid grid-cols-2 gap-3 mt-3">
                 <div>
@@ -171,7 +207,7 @@ export default async function IpoDetailPage({
       <section className="bg-white py-8 border-b border-line">
         <div className="container-site grid lg:grid-cols-[1fr_1fr] gap-8">
           <div>
-            <p className="font-black text-lg text-ink">{td("about")}</p>
+            <p className="font-bold text-lg text-ink">{td("about")}</p>
             <RichContent html={ipo.about} className="text-sm leading-relaxed text-ink/85 mt-2" />
             <div className="grid grid-cols-2 gap-3 mt-5">
               <Fact label={td("industry")} value={ipo.industry ?? "—"} />
@@ -195,7 +231,7 @@ export default async function IpoDetailPage({
           </div>
 
           <div>
-            <p className="font-black text-lg text-ink">{td("timeline")}</p>
+            <p className="font-bold text-lg text-ink">{td("timeline")}</p>
             <ol className="mt-4">
               {timeline.length > 0
                 ? timeline.map((step, idx) => (
@@ -213,7 +249,7 @@ export default async function IpoDetailPage({
                         {idx < timeline.length - 1 && <span className="w-px h-8 bg-line" aria-hidden />}
                       </div>
                       <div className="pb-5">
-                        <p className="font-extrabold text-sm text-ink">{step.step_name}</p>
+                        <p className="font-bold text-sm text-ink">{step.step_name}</p>
                         <p className="text-xs text-muted mt-0.5">{step.step_desc}</p>
                         {step.done_date && (
                           <p className="text-[11px] font-bold text-gain mt-1">{fmtDate(step.done_date, locale)}</p>
@@ -231,18 +267,74 @@ export default async function IpoDetailPage({
         </div>
       </section>
 
+      {/* valuation + financials + strengths/risks (data-rich, Screener-style analysis) */}
+      <section className="bg-soft py-8 border-b border-line">
+        <div className="container-site space-y-8">
+          {/* ---- Valuation & Key Metrics ---- */}
+          <div>
+            <p className="font-bold text-lg text-ink">{td("valuationTitle")}</p>
+            <div className="mt-4 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <Fact label={t("one.ddPe")} value={ipo.pe_ratio !== null ? `${parseFloat(ipo.pe_ratio.toFixed(1))}x` : "—"} />
+              <Fact label={t("one.ddPromoterPre")} value={pct(ipo.promoter_pre)} />
+              <Fact label={t("one.ddPromoterPost")} value={pct(ipo.promoter_post)} />
+              <Fact label={td("ratingLabel")} value={ipo.rating !== null ? `${parseFloat(ipo.rating.toFixed(1))}/5` : "—"} />
+              <Fact label={t("one.ddFresh")} value={cr(ipo.fresh_issue_cr)} />
+              <Fact label={t("one.ddOfs")} value={cr(ipo.ofs_cr)} />
+              <Fact label={t("one.ddIssueSize")} value={cr(ipo.issue_size_cr)} />
+              <Fact
+                label={t("one.ddPriceBand")}
+                value={ipo.price_min !== null ? `${fmtPrice(ipo.price_min)} – ${fmtPrice(ipo.price_max)}` : "—"}
+              />
+            </div>
+            <p className="mt-3 text-[12.5px] leading-relaxed text-muted break-words">
+              {t("one.ddValNote", {
+                pe: ipo.pe_ratio !== null ? `${parseFloat(ipo.pe_ratio.toFixed(1))}x` : "—",
+                band: ipo.price_min !== null ? `${fmtPrice(ipo.price_min)}–${fmtPrice(ipo.price_max)}` : "—",
+              })}
+            </p>
+          </div>
+
+          {/* ---- Financials ---- */}
+          <div>
+            <p className="font-bold text-lg text-ink">{td("financialsTitle")}</p>
+            <div className="mt-4 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <Fact label={t("one.ddRevenue")} value={cr(ipo.revenue_cr)} />
+              <Fact label={t("one.ddProfit")} value={cr(ipo.profit_cr)} />
+              <Fact label={t("one.ddMargin")} value={margin(ipo.revenue_cr, ipo.profit_cr)} />
+              <Fact label={t("one.ddIssueSize")} value={cr(ipo.issue_size_cr)} />
+            </div>
+            <p className="mt-3 text-[12.5px] leading-relaxed text-muted break-words">
+              {t("one.ddFinNote", {
+                revenue: cr(ipo.revenue_cr),
+                profit: cr(ipo.profit_cr),
+                margin: margin(ipo.revenue_cr, ipo.profit_cr),
+              })}
+            </p>
+          </div>
+
+          {/* ---- Strengths vs Risks ---- */}
+          <div>
+            <p className="font-bold text-lg text-ink">{td("strengthsRisksTitle")}</p>
+            <div className="mt-4 grid md:grid-cols-2 gap-4">
+              <ListBlock title={t("one.ddStrengths")} text={ipo.strengths} tone="good" />
+              <ListBlock title={t("one.ddRisks")} text={ipo.risks} tone="bad" />
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* related */}
       {related.length > 0 && (
         <section className="bg-soft py-10 border-b border-line">
           <div className="container-site">
-            <p className="font-black text-lg text-ink mb-4">Related IPOs</p>
+            <p className="font-bold text-lg text-ink mb-4">Related IPOs</p>
             <div className="grid sm:grid-cols-3 gap-3">
               {related.map((r) => (
                 <Link key={r.id} href={`/ipo/${r.slug}`} className="card p-4 hover:border-brand/40 transition-colors">
                   <div className="flex items-center gap-2.5">
                     <IpoLogo ipo={r} size={32} />
                     <div>
-                      <p className="font-extrabold text-sm text-ink">{r.name}</p>
+                      <p className="font-bold text-sm text-ink">{r.name}</p>
                       <p className="text-[11px] text-muted font-semibold">
                         {r.price_min !== null && r.price_max !== null
                           ? `${fmtPrice(r.price_min)} – ${fmtPrice(r.price_max)}`

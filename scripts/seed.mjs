@@ -334,6 +334,16 @@ const faqs = [
     "Basis of allotment ke baad, non-allotted applicants ka amount 1-2 working days ke andar unblock/refund ho jaata hai. Timeline har IPO ke RHP me mention hota hai."],
   ["Mainboard aur SME IPO me kya farak hai?",
     "Mainboard IPO NSE/BSE ke main segment me list hote hain aur minimum lot size generally ₹10,000–₹15,000 ka hota hai. SME IPO chhoti companies ke liye hote hain jinka minimum investment ₹1 lakh+ hota hai aur risk bhi zyada hota hai."],
+  ["IPO ke liye demat account zaroori hai kya?",
+    "Haan. Shares electronic form me allot hote hain, isliye ek demat + trading account hona zaroori hai. Apply karne se pehle account ka KYC complete hona chahiye, warna application reject ho sakti hai."],
+  ["Cut-off price ka matlab kya hota hai?",
+    "Retail investors ke liye cut-off ka matlab hai ki aap price band ke andar jo bhi final price determine ho, usi par allotment lene ko taiyaar hain. Cut-off chunne par alag se bid price bharna nahi padta."],
+  ["Ek application me kitna zyada apply kar sakte hain?",
+    "Retail category me ek application me aam taur par ₹2,00,000 tak hi apply kar sakte hain, woh bhi lot ke multiples me. Isse zyada rakhm ke liye alag category (NII/HNI) hoti hai."],
+  ["IPO allotment ka basis kya hota hai?",
+    "Jab demand issue se zyada ho toh allotment computerised draw ya proportionate basis par hota hai, jo SEBI ke rules ke hisaab se tay hota hai. Basis of allotment har IPO ke RHP me describe kiya jaata hai."],
+  ["Listing wale din shares bech sakte hain kya?",
+    "Haan. Listing date par allotted shares aapke demat account me aa jaate hain aur aap unhe exchange par trade kar sakte hain. Pehle din price me kaafi volatility ho sakti hai."],
 ];
 let order = 0;
 for (const [q, a] of faqs) {
@@ -342,7 +352,7 @@ for (const [q, a] of faqs) {
     [q, a, order++]
   );
 }
-console.log("faqs: 5 seeded");
+console.log("faqs: 10 seeded");
 
 // ---- glossary (100+ grouped terms — single source: scripts/glossary-terms.mjs) ----
 const { glossaryRows } = await import("./glossary-terms.mjs");

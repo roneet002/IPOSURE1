@@ -18,7 +18,7 @@
   key, locale)` resolve karta hai (`.gu`/`.hinglish` key na bhari ho to `.en` par graceful fallback)
 - Messages me naya key add karo to **charo** json files me add karna zaroori hai
 
-## Tools section ka i18n layer (AajKaMarket se ported)
+## Tools section ka i18n layer (legacy dictionary system)
 
 - Tools/calculators apna khud ka dictionary system use karte hain: `src/lib/i18n/config.ts`
   (locales `en` / `hinglish` / `hi`, `Locale` type, `normalizeLocale`) +

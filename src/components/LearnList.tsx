@@ -18,7 +18,7 @@ export default function LearnList({
           <p className="text-[11px] font-extrabold tracking-widest text-brand">
             {String(a.sort_order).padStart(2, "0")}
           </p>
-          <p className="font-black text-[15px] text-ink mt-2 leading-snug group-hover:text-brand transition-colors">
+          <p className="font-bold text-[15px] text-ink mt-2 leading-snug group-hover:text-brand transition-colors">
             {a.title}
           </p>
           <p className="text-xs font-bold text-muted mt-3 group-hover:text-brand transition-colors">

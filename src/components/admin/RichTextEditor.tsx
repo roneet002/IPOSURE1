@@ -12,8 +12,8 @@ import { Table, TableCell, TableHeader, TableRow } from "@tiptap/extension-table
 import "./richtext.css";
 
 /**
- * The Tiptap article editor an admin/editor sees in place of a plain textarea (ported from
- * AajKaMarket, adapted to this app's controlled `{ value, onChange }` form fields).
+ * The Tiptap article editor an admin/editor sees in place of a plain textarea (ported and
+ * adapted to this app's controlled `{ value, onChange }` form fields).
  *
  * It emits an HTML string on every change, so the existing admin forms, the REST save routes and
  * RichContent's `.prose` render are unchanged — only the box in front of the writer is different.

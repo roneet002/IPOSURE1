@@ -61,7 +61,7 @@ Yeh file project **IPOSURE1** ki hai → dev port **3001**, DB **`iposure1`**, U
 - Dashboard stats
 - Page-wise CRUD: IPOs, Subscriptions, Performance, News, Podcasts, FAQs, Glossary,
   Learn (basics), Timeline, Settings, Subscribers, Users (sirf superadmin)
-- **Rich-text editor** (Tiptap v3, AajKaMarket-style toolbar + image upload `/api/upload`)
+- **Rich-text editor** (Tiptap v3, MoneyNaama toolbar + image upload `/api/upload`)
   har text/content field par
 - **Excel bulk import** (6 sections: IPOs, News, Podcasts, FAQs, Glossary, Learn) —
   Download .xlsx → Preview (kuch save nahi) → Import; empty cell = column skip. `SheetImport.tsx`
@@ -80,7 +80,7 @@ src/app/admin/           — admin panel pages (locale ke bahar)
 src/app/api/             — REST APIs (public + admin + auth + /api/admin/sheet + /api/upload)
 src/components/          — UI components (Header, Footer, tables, sections, ScrollTopButton, Breadcrumbs)
 src/components/admin/     — RichTextEditor (Tiptap) + SheetImport (Excel) admin components
-src/components/tools/    — 12 calculator components + calcUi (AajKaMarket se ported)
+src/components/tools/    — 12 calculator components + calcUi (ported calculator suite)
 src/lib/                 — db.ts, queries.ts, auth.ts, safe.ts, types.ts, fonts.ts, locales.ts,
                            tools.ts (registry), calc.ts (math), api.ts (static tool data shim),
                            admin.ts, admin-client.ts, admin/sheet.ts + admin/sheet-types.ts (Excel),

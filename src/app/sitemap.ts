@@ -16,6 +16,7 @@ const STATIC_PATHS = [
   "/faq",
   "/glossary",
   "/basics",
+  "/apply-guide",
   "/about",
   "/contact",
   "/privacy",

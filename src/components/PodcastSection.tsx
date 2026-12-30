@@ -122,7 +122,7 @@ export default function PodcastSection({
                     </span>
                   </span>
                 </span>
-                <span className="mt-2 block text-[13px] font-extrabold text-ink break-words">{v.title}</span>
+                <span className="mt-2 block text-[13px] font-bold text-ink break-words">{v.title}</span>
               </button>
             ) : (
               <div key={v.key} className="card-y overflow-hidden p-3">
@@ -151,7 +151,7 @@ export default function PodcastSection({
                     —
                   </div>
                 )}
-                <p className="mt-2 text-[13px] font-extrabold text-ink break-words">{v.title}</p>
+                <p className="mt-2 text-[13px] font-bold text-ink break-words">{v.title}</p>
               </div>
             )
           )}

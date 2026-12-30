@@ -44,7 +44,7 @@ export default function SectionHeading({ secKey, title, subtitle, right, newBadg
   return (
     <div className="flex flex-wrap items-end justify-between gap-3">
       <div className="min-w-0 border-l-4 border-brand pl-3.5">
-        <h2 className="text-[20px] font-extrabold tracking-tight text-ink break-words">
+        <h2 className="text-[20px] font-extrabold leading-snug tracking-tight text-ink break-words">
           {finalTitle}
           {newBadge && (
             <>

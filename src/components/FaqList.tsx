@@ -24,7 +24,7 @@ export default function FaqList({ faqs }: { faqs: Faq[] }) {
               className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left cursor-pointer"
               aria-expanded={isOpen}
             >
-              <span className="font-extrabold text-[14px] text-[#111]">{f.question}</span>
+              <span className="font-bold text-[14px] text-[#111]">{f.question}</span>
               <span
                 className={`shrink-0 w-8 h-8 rounded-full bg-[#fff6dd] flex items-center justify-center text-goldink transition-transform ${
                   isOpen ? "rotate-180" : ""

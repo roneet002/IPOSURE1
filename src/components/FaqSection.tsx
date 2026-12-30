@@ -1,7 +1,7 @@
 import type { ToolFaq } from "@/lib/types";
 
 /**
- * The FAQ accordion used by the rates and calculator pages (ported from AajKaMarket).
+ * The FAQ accordion used by the rates and calculator pages (part of the ported tools suite).
  * A caller that already owns a heading row passes it in; the rest fall back to the default.
  */
 export default function FaqSection({ faqs, heading }: { faqs: ToolFaq[]; heading?: string }) {

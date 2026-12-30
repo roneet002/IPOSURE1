@@ -2,7 +2,7 @@
 
 Yeh project IPOSURE ka functional clone hai (saari functionality same), sirf UI alag hai:
 attached mock ke mutabiq **maroon topbar + white header + cream hero + sections (number-free
-headings) + tools grid**, aur neeche **AajKaMarket-style dark-blue columned footer** (brand +
+headings) + tools grid**, aur neeche **dark columned footer** (brand +
 join-channels card, 4 link columns, Free Tools strip, legal disclaimer blocks, copyright).
 
 ## Design tokens (`src/app/globals.css` `@theme`)
@@ -44,7 +44,8 @@ join-channels card, 4 link columns, Free Tools strip, legal disclaimer blocks, c
 10. `ToolsSection` — free-tools grid: category-wise headings + rounded-2xl tool cards
     (icon + name + short + description), "All calculators →" CTA. **Ab Basics+FAQ ke UPAR**
     (brief ke mutabiq). `/tools` page isi ka full version hai.
-11. `BasicsFaq` — IPO Basics + FAQ do cards (heading number-free)
+11. ~~`BasicsFaq`~~ — **round 8 me hataya** (IPO Basics Guides Hub me already tha); iski jagah
+    `FaqHome` ab Guides Hub ke niche aata hai (neeche dekhein)
 
 ### Home ke naye reference sections (2026-12-30 round)
 
@@ -59,12 +60,31 @@ join-channels card, 4 link columns, Free Tools strip, legal disclaimer blocks, c
   title, markdown-clean 2-line excerpt, "X min read" + "Read ↗" → `/basics/[slug]`.
 - `GlossarySteps` — 2-column row: left "IPO Glossary — A to Z" term chips + click par
   definition box + "Full glossary →"; right "Apply Through Your Broker — 4 Steps" numbered cards.
-- `CalcPodcast` — 2-column row: left compact IPO calculator (Lot Amount / Listing Gain /
-  Break-even / Allotment Chance chips + inputs + yellow answer box); right dark podcast promo
-  card (eyebrow, episode title, description, yellow "See episode notes" → `/podcast`).
+- `CalcNewsletter` (round 8 tak `CalcPodcast`) — 2-column row: left compact IPO calculator
+  (Lot Amount / Listing Gain / Break-even / Allotment Chance chips + inputs + yellow answer box,
+  card border `border-line` = baaki cards jaisa); right **dark newsletter card**
+  (eyebrow, title, description, email input + yellow submit → `POST /api/public/subscribe`,
+  success/error inline). Podcast card isliye hataya kyunki podcast section upar already hai.
 - Har naye section heading par yellow **NEW** chip (`SectionHeading newBadge` / `NewChip`).
 
-12. `Footer` (charcoal `#1a1a1a`, AajKaMarket-style): brand column + **social icon row**
+### Round 8 (2026-12-30) — home restructure + symmetry sweep
+
+- `FaqHome` — Guides Hub ke turant niche, `FaqList` accordion me **sirf 5** FAQs + centered
+  **"View all FAQs →"** `/faq` (jahan 10 hain). IPO Basics home se gaya.
+- `GlossarySteps` ke steps ke niche **"Read full details →"** → naya page `/apply-guide`
+  (intro + 5-point checklist + 4 detail step cards with Tip boxes + dark note card).
+- Card headings `font-extrabold` → `font-bold` (sirf headings; eyebrows/buttons untouched).
+- `GuidesHub` card headings red → `text-[#111]` + size baaki cards jaisi; "Saare tools dekhein →"
+  link `text-brand`.
+- Tables full content-width: `OpenIposTable` ka nested `.container-site` hataya (page already
+  wrap karta hai) → double padding khatam.
+- Tools pages: orange text theme tokens par, content `.container-site` full width, 2-line
+  headings `leading-snug/relaxed` (chipakna band), detail page ke blue/orange cards + circles +
+  progress strips red-yellow-white theme par.
+- IPO detail page: `bg-soft` section — Valuation & Key Metrics (8 facts) / Financials (4 facts) /
+  Strengths vs Risks (2 bullet blocks); sirf woh sections jinke liye DB me data hai.
+
+12. `Footer` (charcoal `#1a1a1a`): brand column + **social icon row**
     (X/YouTube/Instagram/Facebook/LinkedIn — `socials` JSON ke keys se, circular chips) +
     join-channels card (Telegram/WhatsApp — sirf tab dikhta hai jab Admin→Settings→socials me
     URLs hon), 6 link columns (Market Data / Brokers & Accounts / **IPO by Year** /
@@ -95,6 +115,6 @@ dono se numbers strip.
 | Top bar | nahi | maroon TopBar |
 | Sections | blocks bina number | number-free headings + tools grid (Tools, Basics+FAQ ke upar) |
 | Language switch | header pills | TopBar 4 buttons (en/hi/gu/hinglish) |
-| Footer | dark columns | dark-blue AajKaMarket-style columns + legal blocks |
+| Footer | dark columns | charcoal dark columns + legal blocks |
 
 Functionality (APIs, admin, i18n, SEO, DB schema) bilkul same — sirf DB name/port alag.

@@ -47,10 +47,10 @@ export default async function PageHero({
           <span className="text-ink">{finalTitle}</span>
         </nav>
         {finalEyebrow && <p className="eyebrow text-brand">{finalEyebrow}</p>}
-        <h1 className="font-black tracking-tight text-[clamp(1.8rem,4vw,2.8rem)] text-[#111] mt-1 break-words">
+        <h1 className="font-black tracking-tight text-[clamp(1.8rem,4vw,2.8rem)] leading-[1.18] text-[#111] mt-1 break-words">
           {finalTitle}
         </h1>
-        {finalSubtitle && <p className="text-sm sm:text-base text-muted mt-2 max-w-2xl break-words">{finalSubtitle}</p>}
+        {finalSubtitle && <p className="text-sm sm:text-base text-muted mt-2.5 leading-relaxed break-words">{finalSubtitle}</p>}
       </div>
     </section>
   );
