@@ -1,11 +1,29 @@
 import type { NewsItem } from "./types";
 
 /** Category pill labels + pill colors, shared by home cards, listing and detail. */
-export const NEWS_CAT: Record<NewsItem["category"], { label: string; short: string; cls: string }> = {
+export type NewsCats = Record<NewsItem["category"], { label: string; short: string; cls: string }>;
+
+export const NEWS_CAT: NewsCats = {
   ipo: { label: "IPO NEWS", short: "IPO", cls: "bg-[#fee2e2] text-[#991b1b]" },
   finance: { label: "FINANCE NEWS", short: "Finance", cls: "bg-[#fef3c7] text-[#854d0e]" },
   market: { label: "MARKET NEWS", short: "Market", cls: "bg-[#fee2e2] text-[#991b1b]" },
 };
+
+/**
+ * News pill labels admin se badalte hain: Settings → Site copy → "News category labels"
+ * (`news.cat.ipo`, `news.short.ipo` …). `getSiteContent(locale)` ka map pass karo;
+ * khaali value ho to neeche ka default hi chalta rahega.
+ */
+export function newsCats(content: Record<string, string>): NewsCats {
+  const out = {} as NewsCats;
+  for (const key of Object.keys(NEWS_CAT) as NewsItem["category"][]) {
+    const base = NEWS_CAT[key];
+    const label = String(content[`news.cat.${key}`] ?? "").trim();
+    const short = String(content[`news.short.${key}`] ?? "").trim();
+    out[key] = { cls: base.cls, label: label || base.label, short: short || base.short };
+  }
+  return out;
+}
 
 /** HTML se plain text (word-count / topics nikaalne ke liye). */
 export function stripHtml(html: string | null | undefined): string {

@@ -5,6 +5,10 @@ import {
   getCalendarMonth, getHomeStats, getGlossary,
 } from "@/lib/queries";
 import { safe } from "@/lib/safe";
+import { visibleOn } from "@/lib/surfaces";
+import { isOff } from "@/lib/switches";
+import { siteContentFrom } from "@/lib/api";
+import { newsCats } from "@/lib/news";
 import { todayISTKey } from "@/lib/format";
 import HomeClient from "@/components/HomeClient";
 import SubscriptionSection from "@/components/SubscriptionSection";
@@ -39,7 +43,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       safe(getPodcasts, { youtube: [], instagram: [] }),
       safe(getFaqs, []),
       safe(() => getLearnArticles("basics"), []),
-      safe(() => getCalendarMonth(year, month), { events: [], days: {} }),
+      safe(() => getCalendarMonth(year, month, "home"), { events: [], days: {} }),
       safe(getHomeStats, {
         openCount: 0,
         topSubscription: { value: null, ipo: null },
@@ -67,6 +71,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const highlight =
     [...openIpos].filter((i) => i.issue_size_cr !== null).sort((a, b) => (b.issue_size_cr ?? 0) - (a.issue_size_cr ?? 0))[0] ?? null;
 
+  // Admin → Settings → Page Sections: `sec.home.<id>.show` = 0 likhne par wo section home par nahi dikhega.
+  const off = (id: string) => isOff(pickLocale(settings, `sec.home.${id}.show`, locale));
+  // News pill labels — Admin → Settings → "News category labels" (`news.cat.*`).
+  const cats = newsCats(siteContentFrom(settings, locale));
+
   return (
     <main>
       <HomeClient
@@ -91,17 +100,17 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       />
 
       <div className="container-site space-y-10 pb-12">
-        <SubscriptionSection ipos={mainboard} />
-        <AllotmentChecker ipos={closedR.data} />
-        <IpoCalendar initialYear={year} initialMonth={month} initialDays={calR.data.days} />
-        <PerformanceSection ipos={performances} />
-        <NewsCards items={newsR.data} />
-        <PodcastSection youtube={podR.data.youtube} instagram={podR.data.instagram} limit={3} />
-        <ToolsSection locale={normalizeLocale(locale) ?? "en"} />
-        <GuidesHub articles={learnR.data} />
-        <FaqHome faqs={faqR.data} />
-        <GlossarySteps terms={glossR.data} />
-        <CalcNewsletter />
+        {!off("s4") && <SubscriptionSection ipos={visibleOn(mainboard, "home", "subscription")} />}
+        {!off("s5") && <AllotmentChecker ipos={visibleOn(closedR.data, "home", "allotment")} />}
+        {!off("s6") && <IpoCalendar initialYear={year} initialMonth={month} initialDays={calR.data.days} />}
+        {!off("s7") && <PerformanceSection ipos={visibleOn(performances, "home", "performance")} />}
+        {!off("s8") && <NewsCards items={newsR.data} cats={cats} />}
+        {!off("s9") && <PodcastSection youtube={podR.data.youtube} instagram={podR.data.instagram} limit={3} />}
+        {!off("tools") && <ToolsSection locale={normalizeLocale(locale) ?? "en"} />}
+        {!off("guides") && <GuidesHub articles={learnR.data} />}
+        {!off("faq") && <FaqHome faqs={faqR.data} />}
+        {!off("glossary") && <GlossarySteps terms={glossR.data} />}
+        {!off("calc") && <CalcNewsletter />}
       </div>
     </main>
   );

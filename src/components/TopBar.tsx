@@ -24,31 +24,39 @@ export default function TopBar({ today }: { today: string }) {
           <span className="inline-block h-1.5 w-1.5 rounded-full bg-cta" aria-hidden />
           {t("one.liveLine")} • {today} • {t("one.liveUpdated")}
         </p>
-        <p className="flex flex-wrap items-center gap-2">
-          {APP_LOCALES.map((l, i) => (
-            <span key={l} className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => switchLocale(l)}
-                className={`cursor-pointer hover:underline ${locale === l ? "underline" : ""}`}
-              >
-                {LOCALE_LABELS[l]}
-              </button>
-              {i < APP_LOCALES.length - 1 && <span aria-hidden>|</span>}
-            </span>
-          ))}
-          <span aria-hidden>•</span>
-          <Link href="/allotment" className="hover:underline">
-            {t("nav.allotment")}
-          </Link>
-          <span aria-hidden>•</span>
-          <Link href="/performance" className="hover:underline">
-            {t("nav.performance")}
-          </Link>
-          <span aria-hidden>•</span>
-          <Link href="/calendar" className="hover:underline">
-            {t("nav.calendar")}
-          </Link>
+        <p className="flex flex-wrap items-center justify-end gap-x-2 gap-y-1">
+          {/* Round 11 (mobile): language group ko ek nowrap unit banaya, warna 4 locales
+              3 lines me bhatke aur separator bullets line ke end me latak gate. */}
+          <span className="flex flex-nowrap items-center gap-2">
+            {APP_LOCALES.map((l, i) => (
+              <span key={l} className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => switchLocale(l)}
+                  className={`cursor-pointer whitespace-nowrap hover:underline ${locale === l ? "underline" : ""}`}
+                >
+                  {LOCALE_LABELS[l]}
+                </button>
+                {i < APP_LOCALES.length - 1 && <span aria-hidden>|</span>}
+              </span>
+            ))}
+          </span>
+          {/* Quick links sirf `sm` se upar — phone par yahi teeno links header ke
+              hamburger menu me already maujood hain. */}
+          <span className="hidden flex-nowrap items-center gap-2 sm:flex">
+            <span aria-hidden>•</span>
+            <Link href="/allotment" className="whitespace-nowrap hover:underline">
+              {t("nav.allotment")}
+            </Link>
+            <span aria-hidden>•</span>
+            <Link href="/performance" className="whitespace-nowrap hover:underline">
+              {t("nav.performance")}
+            </Link>
+            <span aria-hidden>•</span>
+            <Link href="/calendar" className="whitespace-nowrap hover:underline">
+              {t("nav.calendar")}
+            </Link>
+          </span>
         </p>
       </div>
     </div>

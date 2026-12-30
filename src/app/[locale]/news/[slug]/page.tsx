@@ -7,7 +7,8 @@ import { jsonLdLanguage } from "@/lib/locales";
 import { getNewsBySlug, getNews } from "@/lib/queries";
 import { safe } from "@/lib/safe";
 import { fmtDate, fmtDateTime } from "@/lib/format";
-import { NEWS_CAT, readMinutes, extractTopics } from "@/lib/news";
+import { newsCats, readMinutes, extractTopics } from "@/lib/news";
+import { getSiteContent } from "@/lib/api";
 import NewsThumb from "@/components/NewsThumb";
 import ShareRow from "@/components/ShareRow";
 import { NewsCardCompact } from "@/components/NewsCards";
@@ -56,7 +57,8 @@ export default async function NewsDetailPage({
   const news = newsR.data;
   if (!news) notFound();
 
-  const cat = NEWS_CAT[news.category];
+  // Category pill label — Admin → Settings ("News labels") se override hota he.
+  const cat = newsCats(await getSiteContent(locale))[news.category];
   const others = allR.data.filter((n) => n.slug !== slug);
   const related = [
     ...others.filter((n) => n.category === news.category),

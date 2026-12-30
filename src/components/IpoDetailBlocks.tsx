@@ -1,9 +1,11 @@
 import type { Ipo, IpoDetail } from "@/lib/types";
+import { hiddenIds } from "@/lib/surfaces";
 import { fmtDate, fmtPrice } from "@/lib/format";
 import FaqList from "./FaqList";
 import IpoLogo from "./IpoLogo";
 import { CategoryBadge, StatusBadge, TagBadge, UpcomingBadge } from "./Badges";
 import RichContent from "./RichContent";
+import TableSwipeHint from "./TableSwipeHint";
 
 /**
  * IPO detail page ke reference-screenshot blocks (MoneyNaama theme me adapt kiye hue).
@@ -152,7 +154,7 @@ export function IssueCard({ ipo, locale, td, today }: { ipo: Ipo; locale: string
         </div>
       </div>
 
-      <div className="mt-5 grid gap-3 border-y border-line py-4 sm:grid-cols-3 lg:grid-cols-6">
+      <div className="mt-5 grid grid-cols-2 gap-3 border-y border-line py-4 sm:grid-cols-3 lg:grid-cols-6">
         {meta.map(([icon, label, value], i) => (
           <div key={`${label}-${i}`} className="min-w-0">
             <p className="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.1em] text-brand">
@@ -164,8 +166,12 @@ export function IssueCard({ ipo, locale, td, today }: { ipo: Ipo; locale: string
         ))}
       </div>
 
-      {/* horizontal lifecycle stepper */}
-      <ol className="mt-5 grid gap-4 sm:grid-cols-4">
+      {/*
+        horizontal lifecycle stepper.
+        Round 11 (mobile): phone par 2×2 grid + connector line bandh — 1 column me
+        line container ke right edge tak khinch kar "toota hua" lagti thi.
+      */}
+      <ol className="mt-5 grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-4">
         {nodes.map(([label, date], i) => {
           const done = date ? String(date).slice(0, 10) <= today : false;
           return (
@@ -179,7 +185,10 @@ export function IssueCard({ ipo, locale, td, today }: { ipo: Ipo; locale: string
                   <Ico name={i === 0 ? "calendar" : i === 3 ? "pin" : "users"} className="h-3.5 w-3.5" />
                 </span>
                 {i < nodes.length - 1 && (
-                  <span aria-hidden className={`h-0.5 flex-1 rounded ${done ? "bg-brand/60" : "bg-line"}`} />
+                  <span
+                    aria-hidden
+                    className={`hidden h-0.5 flex-1 rounded sm:block ${done ? "bg-brand/60" : "bg-line"}`}
+                  />
                 )}
               </div>
               <p className="mt-2 text-[12.5px] font-bold text-ink">{date ? fmtDate(date, locale) : "—"}</p>
@@ -250,10 +259,10 @@ export function SubscriptionDetails({
           return (
             <div key={r.category} className="min-w-0">
               <div className="flex items-baseline justify-between gap-3">
-                <p className={`text-[12.5px] leading-snug break-words ${isTotal ? "font-bold text-ink" : "font-semibold text-[#525252]"}`}>
+                <p className={`min-w-0 flex-1 text-[12.5px] leading-snug break-words ${isTotal ? "font-bold text-ink" : "font-semibold text-[#525252]"}`}>
                   {r.category}
                 </p>
-                <p className={`shrink-0 text-[13px] font-bold ${isTotal ? "text-brand" : "text-ink"}`}>{r.times}</p>
+                <p className={`shrink-0 max-w-[40%] text-[13px] font-bold break-words ${isTotal ? "text-brand" : "text-ink"}`}>{r.times}</p>
               </div>
               <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-cline/60">
                 <div
@@ -290,9 +299,9 @@ export function IpoKeyValues({ detail, name, td }: { detail: IpoDetail; name: st
       </p>
       <dl className="mt-4">
         {rows.map((r) => (
-          <div key={r.label} className="flex items-baseline justify-between gap-5 border-b border-dashed border-line py-2.5 last:border-0">
-            <dt className="min-w-0 text-[12px] font-semibold text-muted break-words">{r.label}</dt>
-            <dd className="shrink-0 text-right text-[12.5px] font-bold text-ink break-words">{r.value}</dd>
+          <div key={r.label} className="kv-row">
+            <dt className="kv-k text-[12px] font-semibold text-muted">{r.label}</dt>
+            <dd className="kv-v text-[12.5px] font-bold text-ink">{r.value}</dd>
           </div>
         ))}
       </dl>
@@ -493,6 +502,20 @@ export function SubscriptionStatusCard({ detail, name, td }: { detail: IpoDetail
   const days = detail.statusDays ?? [];
   if (!days.length) return null;
   const apps = detail.applications;
+  type Day = (typeof days)[number];
+  /**
+   * Ek hi column-list se desktop table aur mobile card dono bante hain, taaki
+   * headers kabhi do jagah alag na ho.
+   */
+  const cols: { h: string; get: (r: Day) => string; tone: "muted" | "ink" | "brand" }[] = [
+    { h: "QIB", get: (r) => r.qib, tone: "muted" },
+    { h: "NII", get: (r) => r.nii, tone: "ink" },
+    { h: "bHNI", get: (r) => r.bhni, tone: "muted" },
+    { h: "sHNI", get: (r) => r.shni, tone: "muted" },
+    { h: td("colRetail"), get: (r) => r.retail, tone: "muted" },
+    { h: td("colTotal"), get: (r) => r.total, tone: "brand" },
+  ];
+  const toneCls = { muted: "text-[#525252]", ink: "text-ink", brand: "text-brand" } as const;
   return (
     <Block
       id="status"
@@ -500,17 +523,44 @@ export function SubscriptionStatusCard({ detail, name, td }: { detail: IpoDetail
       title={td("statusTitle", { name })}
       sub={detail.statusIntro ?? td("statusSub", { name })}
     >
-      <div className="overflow-x-auto">
+      {/*
+        Round 11 (mobile): 7-column table 370px me fit nahi hota tha (values beech me
+        kat rahe the) — phone par din-prati card, `sm` se upar wahi table.
+      */}
+      <div className="space-y-3 sm:hidden">
+        {days.map((r) => (
+          <div key={r.day} className="rounded-xl border border-line bg-soft p-3">
+            <div className="flex flex-wrap items-center gap-2 border-b border-line pb-2">
+              <span className="rounded-full border border-line bg-white px-2 py-0.5 text-[10px] font-extrabold uppercase text-brand">
+                {r.day}
+              </span>
+              <span className="min-w-0 break-words text-[12px] font-semibold text-ink">{r.asOn}</span>
+            </div>
+            <dl className="mt-2.5 grid grid-cols-3 gap-x-3 gap-y-2.5">
+              {cols.map((c) => (
+                <div key={c.h} className="min-w-0">
+                  <dt className="text-[9.5px] font-extrabold uppercase tracking-wide text-goldink">{c.h}</dt>
+                  <dd className={`mt-0.5 break-words text-[12.5px] font-bold ${toneCls[c.tone]}`}>{c.get(r)}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        ))}
+      </div>
+
+      <div className="hidden overflow-x-auto sm:block">
         <table className="tbl-y">
           <thead>
             <tr>
               <th className="text-left text-[11px] font-bold uppercase tracking-wide text-goldink">{td("colAsOn")}</th>
-              <th className="text-[11px] font-bold uppercase tracking-wide text-goldink">QIB</th>
-              <th className="text-[11px] font-bold uppercase tracking-wide text-goldink">NII</th>
-              <th className="text-[11px] font-bold uppercase tracking-wide text-goldink">bHNI</th>
-              <th className="text-[11px] font-bold uppercase tracking-wide text-goldink">sHNI</th>
-              <th className="text-[11px] font-bold uppercase tracking-wide text-goldink">{td("colRetail")}</th>
-              <th className="text-right text-[11px] font-bold uppercase tracking-wide text-goldink">{td("colTotal")}</th>
+              {cols.map((c) => (
+                <th
+                  key={c.h}
+                  className={`text-[11px] font-bold uppercase tracking-wide text-goldink ${c.tone === "brand" ? "text-right" : "text-center"}`}
+                >
+                  {c.h}
+                </th>
+              ))}
             </tr>
           </thead>
           <tbody>
@@ -522,12 +572,14 @@ export function SubscriptionStatusCard({ detail, name, td }: { detail: IpoDetail
                   </span>
                   <span className="text-[12px] font-semibold text-ink whitespace-nowrap">{r.asOn}</span>
                 </td>
-                <td className="py-2.5 text-center text-[12.5px] text-[#525252]">{r.qib}</td>
-                <td className="py-2.5 text-center text-[12.5px] font-bold text-ink">{r.nii}</td>
-                <td className="py-2.5 text-center text-[12px] text-muted">{r.bhni}</td>
-                <td className="py-2.5 text-center text-[12px] text-muted">{r.shni}</td>
-                <td className="py-2.5 text-center text-[12.5px] text-[#525252]">{r.retail}</td>
-                <td className="py-2.5 text-right text-[12.5px] font-bold text-brand">{r.total}</td>
+                {cols.map((c) => (
+                  <td
+                    key={c.h}
+                    className={`py-2.5 text-[12.5px] ${c.tone === "brand" ? "text-right font-bold" : "text-center"} ${toneCls[c.tone]}`}
+                  >
+                    {c.get(r)}
+                  </td>
+                ))}
               </tr>
             ))}
           </tbody>
@@ -536,14 +588,14 @@ export function SubscriptionStatusCard({ detail, name, td }: { detail: IpoDetail
       {apps ? (
         <div className="mt-5 rounded-xl border border-line bg-soft p-4">
           <p className="text-[11px] font-extrabold uppercase tracking-wide text-goldink">{td("appsTitle")}</p>
-          <div className="mt-3 grid gap-3 sm:grid-cols-4">
+          <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {[
               [td("appsTotal"), apps.total],
               ["bHNI", apps.bhni],
               ["sHNI", apps.shni],
               [td("colRetail"), apps.retail],
             ].map(([label, value]) => (
-              <div key={label} className="rounded-lg border border-line bg-white px-3 py-2.5">
+              <div key={label} className="min-w-0 rounded-lg border border-line bg-white px-3 py-2.5">
                 <p className="text-[10.5px] font-extrabold uppercase tracking-wide text-muted">{label}</p>
                 <p className="mt-0.5 text-[13px] font-bold text-ink break-words">{value || "—"}</p>
               </div>
@@ -584,12 +636,9 @@ export function ValuationsCard({ detail, name, td }: { detail: IpoDetail; name: 
                 <p className="text-[12.5px] text-muted">—</p>
               ) : (
                 rows.map((r) => (
-                  <div
-                    key={r.label}
-                    className="flex items-baseline justify-between gap-4 border-b border-dashed border-line py-2 last:border-0"
-                  >
-                    <span className="min-w-0 text-[12px] font-semibold text-muted break-words">{r.label}</span>
-                    <span className="shrink-0 text-[12.5px] font-bold text-ink">{r.value}</span>
+                  <div key={r.label} className="kv-row">
+                    <span className="kv-k text-[12px] font-semibold text-muted">{r.label}</span>
+                    <span className="kv-v text-[12.5px] font-bold text-ink">{r.value}</span>
                   </div>
                 ))
               )}
@@ -690,6 +739,7 @@ export function FinancialsCard({ detail, name, td }: { detail: IpoDetail; name: 
         ))}
       </ul>
       <GroupedBars rows={rows} />
+      <TableSwipeHint label={td("swipeHint")} />
       {detail.financialsNote ? (
         <p className="mt-4 border-t border-line pt-3 text-[11.5px] leading-relaxed text-muted break-words">
           {detail.financialsNote}
@@ -715,14 +765,14 @@ export function PromoterObjectivesCard({ detail, name, td }: { detail: IpoDetail
               ["pie", td("promPost"), detail.promoterPost],
             ] as [string, string, string | undefined][]
           ).map(([icon, label, value]) => (
-            <div key={label} className="flex items-center justify-between gap-3 rounded-xl border border-line bg-soft px-4 py-3">
-              <span className="flex items-center gap-2 text-[11.5px] font-semibold text-muted">
+            <div key={label} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl border border-line bg-soft px-4 py-3">
+              <span className="flex min-w-0 flex-1 items-center gap-2 text-[11.5px] font-semibold text-muted">
                 <span className="text-brand">
                   <Ico name={icon} className="h-3.5 w-3.5" />
                 </span>
-                {label}
+                <span className="min-w-0 break-words">{label}</span>
               </span>
-              <span className="text-[14px] font-bold text-ink">
+              <span className="shrink-0 text-[14px] font-bold text-ink">
                 <Dash v={value} />
               </span>
             </div>
@@ -774,7 +824,7 @@ export function PeersCard({ detail, name, td }: { detail: IpoDetail; name: strin
           </thead>
           <tbody>
             <tr className="border-t border-line bg-soft">
-              <td className="py-2.5 pr-3 text-[12.5px] font-bold text-ink break-words">{name}</td>
+              <td className="min-w-[96px] py-2.5 pr-3 text-[12.5px] font-bold text-ink break-words">{name}</td>
               {[...self, find("fundamentals", "Market Cap")].map((v, i) => (
                 <td key={i} className="py-2.5 text-right text-[12.5px] font-bold text-ink">
                   {v}
@@ -793,6 +843,7 @@ export function PeersCard({ detail, name, td }: { detail: IpoDetail; name: strin
           </tbody>
         </table>
       </div>
+      <TableSwipeHint label={td("swipeHint")} />
       <p className="mt-3 text-[11px] leading-relaxed text-muted break-words">{td("peersNote")}</p>
     </Block>
   );
@@ -893,5 +944,7 @@ export function availableSections(detail: IpoDetail | null): string[] {
   if (detail.peers?.length) out.push("peers");
   if (detail.companyContact || detail.registrarContact) out.push("contacts");
   if (detail.faqs?.length) out.push("faqs");
-  return out;
+  // Admin block 0 ("Kahan dikhega") ne jo detail-page block off kiya, uska tab bhi nahi chahiye.
+  const hidden = hiddenIds(detail, "detail");
+  return out.filter((id) => !hidden.includes(id));
 }

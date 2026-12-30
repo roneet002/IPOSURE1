@@ -50,7 +50,7 @@ export default async function CalendarPage({
           <p className="font-bold text-lg text-ink mb-4">
             {monthName(year, month, locale)}
           </p>
-          <IpoCalendar initialYear={year} initialMonth={month} initialDays={calendarR.data.days} />
+          <IpoCalendar surface="table" initialYear={year} initialMonth={month} initialDays={calendarR.data.days} />
         </div>
       </section>
     </main>

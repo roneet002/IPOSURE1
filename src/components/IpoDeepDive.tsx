@@ -8,6 +8,7 @@ import { fmtDateShort, fmtPrice } from "@/lib/format";
 import SectionHeading from "./SectionHeading";
 import RichContent from "./RichContent";
 import { Pie } from "./IpoDetailBlocks";
+import TableSwipeHint from "./TableSwipeHint";
 
 /**
  * Home "IPO Deep-Dive" section (reference screenshot 2): open IPO selector pills
@@ -152,7 +153,7 @@ export default function IpoDeepDive({ ipos, today }: { ipos: Ipo[]; today: strin
                       <RichContent html={ipo.about} />
                     </div>
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <Kv label={t("ddPromoterPre")} value={pct(ipo.promoter_pre)} />
                     <Kv label={t("ddPromoterPost")} value={pct(ipo.promoter_post)} />
                     <Kv label={t("ddFresh")} value={cr(ipo.fresh_issue_cr)} />
@@ -173,7 +174,7 @@ export default function IpoDeepDive({ ipos, today }: { ipos: Ipo[]; today: strin
                       </p>
                     ) : null}
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-[11px] font-extrabold uppercase tracking-wide text-ink">{t("ddStatusHead")}</p>
                     <div className="mt-1">
                       <Kv label={t("subHead")} value={x(ipo.sub_total)} />
@@ -200,7 +201,7 @@ export default function IpoDeepDive({ ipos, today }: { ipos: Ipo[]; today: strin
                     </p>
                     <FinTable rows={(detail?.financials ?? []).slice(-3)} td={td} />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <Kv label={t("ddRevenue")} value={cr(ipo.revenue_cr)} />
                     <Kv label={t("ddProfit")} value={cr(ipo.profit_cr)} />
                     <Kv label={t("ddMargin")} value={pctOf(ipo.revenue_cr, ipo.profit_cr)} />
@@ -252,7 +253,7 @@ export default function IpoDeepDive({ ipos, today }: { ipos: Ipo[]; today: strin
                     </div>
                     {/* Lot ladder yahan se hataya (round 10) — detail page ka #reservation/#lots poora table he. */}
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     {detail?.reservation?.length ? (
                       <Pie
                         td={td}
@@ -273,7 +274,7 @@ export default function IpoDeepDive({ ipos, today }: { ipos: Ipo[]; today: strin
                     <p className="text-[11px] font-extrabold uppercase tracking-wide text-ink">{t("ddPeersHead")}</p>
                     <PeersTable rows={(detail?.peers ?? []).slice(0, 3)} td={td} />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <Kv label={t("ddRegistrar")} value={ipo.registrar ?? "—"} />
                     <Kv label={t("ddIndustry")} value={ipo.industry ?? "—"} />
                     <Kv label={t("ddListing")} value={ipo.listing_date ? d(ipo.listing_date) : "—"} />
@@ -360,9 +361,9 @@ function kvValue(detail: IpoDetail | null, label: string): string | undefined {
 
 function Kv({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex items-baseline justify-between gap-4 border-b border-dashed border-line py-2.5 last:border-0">
-      <span className="min-w-0 text-[12px] font-semibold text-muted break-words">{label}</span>
-      <span className="shrink-0 text-right text-[13px] font-extrabold text-ink break-words">{value}</span>
+    <div className="kv-row">
+      <span className="kv-k text-[12px] font-semibold text-muted">{label}</span>
+      <span className="kv-v text-[13px] font-extrabold text-ink">{value}</span>
     </div>
   );
 }
@@ -379,10 +380,10 @@ function SubBars({ rows }: { rows: { category: string; times: string }[] }) {
         return (
           <li key={r.category} className="min-w-0">
             <div className="flex items-baseline justify-between gap-3 text-[12px]">
-              <span className={`break-words ${isTotal ? "font-extrabold text-ink" : "font-semibold text-muted"}`}>
+              <span className={`min-w-0 flex-1 break-words ${isTotal ? "font-extrabold text-ink" : "font-semibold text-muted"}`}>
                 {r.category}
               </span>
-              <span className={`shrink-0 font-extrabold ${isTotal ? "text-brand" : "text-ink"}`}>{r.times}</span>
+              <span className={`shrink-0 max-w-[40%] break-words font-extrabold ${isTotal ? "text-brand" : "text-ink"}`}>{r.times}</span>
             </div>
             <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-soft">
               <div
@@ -443,6 +444,7 @@ function FinTable({
           ))}
         </tbody>
       </table>
+      <TableSwipeHint label={td("swipeHint")} />
     </div>
   );
 }
@@ -498,6 +500,7 @@ function PeersTable({
           ))}
         </tbody>
       </table>
+      <TableSwipeHint label={td("swipeHint")} />
     </div>
   );
 }

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { buildMetadata } from "@/lib/seo";
 import { getNews } from "@/lib/queries";
+import { getSiteContent } from "@/lib/api";
+import { newsCats } from "@/lib/news";
 import { safe } from "@/lib/safe";
 import PageHero from "@/components/PageHero";
 import NewsListing from "@/components/NewsListing";
@@ -25,7 +27,7 @@ export default async function NewsPage({
   setRequestLocale(locale);
   const t = await getTranslations();
 
-  const newsR = await safe(() => getNews(100), []);
+  const [newsR, content] = await Promise.all([safe(() => getNews(100), []), getSiteContent(locale)]);
   const news = newsR.data;
 
   return (
@@ -42,7 +44,7 @@ export default async function NewsPage({
           {news.length === 0 ? (
             <p className="text-muted font-semibold text-sm">{t("common.noData")}</p>
           ) : (
-            <NewsListing items={news} />
+            <NewsListing items={news} cats={newsCats(content)} />
           )}
         </div>
       </section>

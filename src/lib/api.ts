@@ -1,9 +1,10 @@
 /**
- * Static data layer for the ported tools section and footer.
+ * Data layer for the ported tools section and footer.
  *
- * MoneyNaama has no admin CRUD for calculators or content blocks, so everything the
- * components and pages read lives here as a snapshot: site content strings and the
- * government rate card / tax slabs.
+ * Site copy (`getSiteContent`) and the calculator rate card / tax slabs
+ * (`getCalcSettings`) start from the snapshots below and then get overridden by
+ * Admin → Settings rows — see src/lib/content-manifest.ts (SITE_COPY_GROUPS) for the
+ * keys the admin UI exposes. Nothing here needs a deploy to change wording or a rate.
  * The exported function names match the ones the copied components import, so the
  * calculator components work unchanged.
  */
@@ -11,6 +12,9 @@
 import type { CalcSettings, TaxSlab } from "@/lib/types";
 import { TOOLS, type ToolDefinition } from "@/lib/tools";
 import { safeHref } from "@/lib/safe-url";
+import { getSettings } from "@/lib/queries";
+import { CONTENT_KEY_RE } from "@/lib/content-manifest";
+import { APP_LOCALES } from "@/lib/locales";
 
 export { formatDate, istYear } from "@/lib/dates";
 
@@ -28,7 +32,10 @@ const CONTENT: SiteContent = {
   "footer.brokerLinks":
     "Check Allotment | /allotment\nIPO Podcast | /podcast\nMoney & Finance News | /news",
   "footer.companyHeading": "Company",
+  "footer.companyLinks": "About Us | /about\nContact Us | /contact",
   "footer.guidesHeading": "Guides & Policies",
+  "footer.guidesLinks":
+    "IPO Basics | /basics\nGlossary | /glossary\nFAQ | /faq\nPrivacy Policy | /privacy\nTerms of Use | /terms",
   "footer.yearHeading": "IPO by Year",
   "footer.sectorHeading": "IPO by Sector",
   "footer.directoryAll": "All IPOs",
@@ -68,13 +75,89 @@ const CONTENT: SiteContent = {
   "tools.page.sourcesBody":
     "Interest rates and tax slabs are maintained by our team, and every calculator runs entirely in your browser. A rate change never needs a code deploy, and an upstream site blocking bots can never break the calculators.",
   "tools.detail.howHeading": "How to use this calculator",
+  /** Khaali = /tools page ka built-in keyword list. */
+  "tools.page.keywords": "",
 
   // --------------------------------------------------------------------- Other
   "faq.defaultHeading": "Frequently asked questions",
+
+  // ------------------------------------------------------- Header nav + tagline
+  "nav.tagline": "MAINBOARD IPO • INDIA • NEWS • ALLOTMENT",
+  /** Khaali = built-in 8-item menu (translated labels). Bhara ho to yahi menu use hota he. */
+  "nav.links": "",
+  /** Khaali = messages JSON ka `nav.liveIpo`. */
+  "nav.cta": "",
+
+  // ------------------------------------------------------------ News + badges
+  "news.cat.ipo": "IPO NEWS",
+  "news.cat.finance": "FINANCE NEWS",
+  "news.cat.market": "MARKET NEWS",
+  "news.short.ipo": "IPO",
+  "news.short.finance": "Finance",
+  "news.short.market": "Market",
+
+  // ----------------------------------------- Home glossary chips + calc samples
+  "glossary.curated":
+    "allotment,anchor-investor,asba,book-building-process,cut-off-price,drhp,lot-size,qib,nii,rii,registrar-to-an-issue,red-herring-prospectus,subscription",
+  "calc.sample.price": "163",
+  "calc.sample.lotSize": "90",
+  "calc.sample.lots": "1",
+  "calc.sample.issue": "163",
+  "calc.sample.listing": "248",
+  "calc.sample.charges": "0.5",
+  "calc.sample.sub": "3.6",
+
+  // ---------------------------------------------------------------- Misc strings
+  "misc.notFound": "",
+  "misc.notFoundSub": "",
+  "misc.allotmentEmpty": "",
+  /** Breadcrumb ka pehla crumb — khaali ho to settings ka site_name. */
+  "misc.pageHeroHome": "",
 };
 
-export async function getSiteContent(): Promise<SiteContent> {
-  return CONTENT;
+/**
+ * `settings` rows ko code defaults ke upar chadha deta he.
+ * Key shapes: `footer.yearHeading` (har bhasha same) ya `footer.yearHeading.hi` (per locale).
+ * Sirf CONTENT_KEY_RE namespaces hi allow hote hain — baaki settings keys copy nahi bante.
+ */
+function mergeSettings(out: SiteContent, settings: Record<string, string>, locale?: string): void {
+  const wanted = locale && (APP_LOCALES as readonly string[]).includes(locale) ? locale : "en";
+  const byBase = new Map<string, Record<string, string>>();
+  for (const [key, raw] of Object.entries(settings)) {
+    const value = typeof raw === "string" ? raw.trim() : "";
+    if (!value) continue;
+    const m = key.match(/^(.+)\.(en|hi|gu|hinglish)$/);
+    const base = m ? m[1] : key;
+    if (!CONTENT_KEY_RE.test(base)) continue;
+    const bag = byBase.get(base) ?? {};
+    bag[m ? m[2] : ""] = value;
+    byBase.set(base, bag);
+  }
+  for (const [base, bag] of byBase) {
+    const value = bag[wanted] ?? bag.en ?? bag[""];
+    if (value) out[base] = value;
+  }
+}
+
+/**
+ * Site copy: `CONTENT` defaults + admin → Settings overrides (`getSiteContent(locale)`
+ * mangne par us bhasha ka override bhi milta he). DB fail ho to code defaults chalte hain.
+ */
+export async function getSiteContent(locale?: string): Promise<SiteContent> {
+  const out: SiteContent = { ...CONTENT };
+  try {
+    mergeSettings(out, await getSettings(), locale);
+  } catch {
+    // DB unavailable — static snapshot is the fallback by design.
+  }
+  return out;
+}
+
+/** Non-awaiting helper for already-loaded settings maps (Footer etc.). */
+export function siteContentFrom(settings: Record<string, string>, locale?: string): SiteContent {
+  const out: SiteContent = { ...CONTENT };
+  mergeSettings(out, settings, locale);
+  return out;
 }
 
 export interface ContentLink {
@@ -97,6 +180,26 @@ export function contentLinks(value: string | null | undefined): ContentLink[] {
 /** A link stored in a free-text content block; unusable values fall back to the built-in route. */
 export function contentHref(value: string | null | undefined, fallback: string): string {
   return safeHref(value) ?? fallback;
+}
+
+export interface ContentBlock {
+  heading: string;
+  body: string;
+}
+
+/**
+ * "Heading | Body text" paragraph list (About / Privacy / Terms / Contact page bodies).
+ * Ek line = ek block; `|` ke bagal ka hissa body. Sirf heading bhi chalega.
+ */
+export function contentBlocks(value: string | null | undefined): ContentBlock[] {
+  return contentLines(value)
+    .map((line) => {
+      const [heading, ...rest] = line.split("|");
+      const h = (heading ?? "").trim();
+      const b = rest.join("|").trim();
+      return h || b ? { heading: h, body: b } : null;
+    })
+    .filter((x): x is ContentBlock => x !== null && (x.heading !== "" || x.body !== ""));
 }
 
 export function contentLines(value: string | null | undefined): string[] {
@@ -183,10 +286,38 @@ function parseSlabs(lines: unknown, fallback: string[]): TaxSlab[] {
   return parsed;
 }
 
+/**
+ * Calculator rate card + tax slabs.
+ * Admin → Settings → "Calculator rate card" (`calc.*` keys) se override hota he:
+ * scalar fields plain values (`calc.ppfRate` = 8.2), slabs newline lines me
+ * (`calc.slabs.new` = "1000000 | 30" — pehla number upper limit, doosra rate %).
+ * Kuch na bhara ho to code ka DEFAULT_CALC/SEED_CALC snapshot chalta he.
+ */
 export async function getCalcSettings(): Promise<CalcSettings> {
   const row = { ...DEFAULT_CALC, ...SEED_CALC } as Record<string, unknown>;
+  let settings: Record<string, string> = {};
+  try {
+    settings = await getSettings();
+  } catch {
+    settings = {};
+  }
+  const SLAB_KEYS: Record<string, string> = {
+    "slabs.new": "newSlabs",
+    "slabs.old": "oldSlabs",
+    "surcharge.new": "newSurcharge",
+    "surcharge.old": "oldSurcharge",
+  };
+  for (const [key, raw] of Object.entries(settings)) {
+    if (!key.startsWith("calc.")) continue;
+    const value = typeof raw === "string" ? raw.trim() : "";
+    if (!value) continue;
+    const field = key.slice("calc.".length).replace(/\.(en|hi|gu|hinglish)$/, "");
+    const slabField = SLAB_KEYS[field];
+    if (slabField) row[slabField] = value.split(/\r?\n/);
+    else if (/^[a-zA-Z0-9_.-]{1,40}$/.test(field)) row[field] = value;
+  }
   const text = (key: string, fallback: string): string =>
-    typeof row[key] === "string" && String(row[key]).trim() ? String(row[key]) : fallback;
+    typeof row[key] === "string" && String(row[key]).trim() ? String(row[key]).trim() : fallback;
 
   return {
     id: "calc",
@@ -218,10 +349,10 @@ export async function getCalcSettings(): Promise<CalcSettings> {
     deduction80C: num(row.deduction80C, DEFAULT_CALC.deduction80C),
     deduction80CCD1B: num(row.deduction80CCD1B, DEFAULT_CALC.deduction80CCD1B),
     deduction80D: num(row.deduction80D, DEFAULT_CALC.deduction80D),
-    taxNote: "",
-    rateNote: "",
-    rateSource: "",
-    updatedAt: null,
+    taxNote: text("taxNote", ""),
+    rateNote: text("rateNote", ""),
+    rateSource: text("rateSource", ""),
+    updatedAt: typeof row.updatedAt === "string" && row.updatedAt.trim() ? row.updatedAt.trim() : null,
   };
 }
 

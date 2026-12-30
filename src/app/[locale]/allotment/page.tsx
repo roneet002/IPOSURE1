@@ -4,6 +4,7 @@ import { Link } from "@/i18n/navigation";
 import { buildMetadata } from "@/lib/seo";
 import { getRecentlyClosed } from "@/lib/queries";
 import { safe } from "@/lib/safe";
+import { visibleOn } from "@/lib/surfaces";
 import PageHero from "@/components/PageHero";
 import AllotmentChecker from "@/components/AllotmentChecker";
 import IpoLogo from "@/components/IpoLogo";
@@ -31,7 +32,8 @@ export default async function AllotmentPage({
   const { ipo: initialIpoSlug } = await searchParams;
 
   const recentlyClosedR = await safe(getRecentlyClosed, []);
-  const recentlyClosed = recentlyClosedR.data;
+  // Admin → IPOs → Edit block 0: /allotment checker + recently-closed cards dono se filter.
+  const recentlyClosed = visibleOn(recentlyClosedR.data, "table", "allotment");
 
   return (
     <main>

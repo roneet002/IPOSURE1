@@ -3,10 +3,22 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import SectionHeading from "./SectionHeading";
+import { useSettings } from "./SettingsContext";
 
 type CalcKey = "lot" | "gain" | "be" | "chance";
 
 const inr = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 });
+
+/** Sample input figures — Admin → Settings → "calculator sample figures" (`calc.sample.*`). */
+const SAMPLE: [key: string, fallback: string][] = [
+  ["price", "163"],
+  ["lotSize", "90"],
+  ["lots", "1"],
+  ["issue", "163"],
+  ["listing", "248"],
+  ["charges", "0.5"],
+  ["sub", "3.6"],
+];
 
 /**
  * Home "IPO Calculators" compact widget + daily-summary newsletter card.
@@ -17,15 +29,15 @@ const inr = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 });
  */
 export default function CalcNewsletter() {
   const t = useTranslations("one");
+  const settings = useSettings();
   const [calc, setCalc] = useState<CalcKey>("lot");
-  const [v, setV] = useState<Record<string, string>>({
-    price: "163",
-    lotSize: "90",
-    lots: "1",
-    issue: "163",
-    listing: "248",
-    charges: "0.5",
-    sub: "3.6",
+  const [v, setV] = useState<Record<string, string>>(() => {
+    const out: Record<string, string> = {};
+    for (const [key, fallback] of SAMPLE) {
+      const admin = String(settings[`calc.sample.${key}`] ?? "").trim();
+      out[key] = admin || fallback;
+    }
+    return out;
   });
   const num = (k: string) => {
     const n = parseFloat(v[k] ?? "");

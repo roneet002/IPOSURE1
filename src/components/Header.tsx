@@ -4,7 +4,10 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import BrandLogo from "./BrandLogo";
+import { useSettings, useSiteText } from "./SettingsContext";
+import { parseLinkLines } from "@/lib/switches";
 
+/** Built-in menu (labels messages JSON `nav.*` se — admin `msg.nav.<key>` se badal sakta he). */
 const NAV = [
   { href: "/", key: "home" },
   { href: "/open-ipos", key: "ipoList" },
@@ -17,12 +20,20 @@ const NAV = [
 ];
 
 /**
- * IPOSURE1 white header: black+red wordmark, 7-item nav, red "Live IPO" pill.
+ * IPOSURE1 white header: black+red wordmark, nav, red "Live IPO" pill.
+ * Admin → Settings → Site copy: `nav.tagline` (logo ke niche), `nav.links`
+ * (har line `Label | /path` — bharne par yahi menu use hota he), `nav.cta` (red button).
  */
-export default function Header(_props: { announcement?: string }) {
+export default function Header() {
   const t = useTranslations("nav");
+  const settings = useSettings();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+
+  const tagline = useSiteText("nav.tagline", "MAINBOARD IPO • INDIA • NEWS • ALLOTMENT");
+  const ctaLabel = useSiteText("nav.cta", t("liveIpo"));
+  const adminLinks = parseLinkLines(settings["nav.links"]);
+  const links = adminLinks.length ? adminLinks : NAV.map((n) => ({ href: n.href, label: t(n.key) }));
 
   const isActive = (href: string) => pathname === href || (href !== "/" && pathname.startsWith(href));
 
@@ -32,25 +43,25 @@ export default function Header(_props: { announcement?: string }) {
         <Link href="/" className="leading-none">
           <BrandLogo />
           <span className="mt-1 block text-[9px] font-bold tracking-[0.22em] text-[#9a9a9a]">
-            MAINBOARD IPO • INDIA • NEWS • ALLOTMENT
+            {tagline}
           </span>
         </Link>
 
         <nav className="hidden items-center gap-6 lg:flex" aria-label="main">
-          {NAV.map((n) => (
+          {links.map((n) => (
             <Link
               key={n.href}
               href={n.href}
               className={`text-[13px] font-bold transition hover:text-brand ${isActive(n.href) ? "text-brand" : "text-[#333]"}`}
             >
-              {t(n.key)}
+              {n.label}
             </Link>
           ))}
         </nav>
 
         <div className="flex items-center gap-3">
           <Link href="/open-ipos" className="btn-red hidden sm:inline-flex">
-            {t("liveIpo")} →
+            {ctaLabel} →
           </Link>
           <button
             type="button"
@@ -67,14 +78,14 @@ export default function Header(_props: { announcement?: string }) {
 
       {open && (
         <nav className="border-t border-cline bg-white px-4 py-3 lg:hidden" aria-label="mobile">
-          {NAV.map((n) => (
+          {links.map((n) => (
             <Link
               key={n.href}
               href={n.href}
               onClick={() => setOpen(false)}
               className={`block py-2 text-[13px] font-bold ${isActive(n.href) ? "text-brand" : "text-[#333]"}`}
             >
-              {t(n.key)}
+              {n.label}
             </Link>
           ))}
         </nav>

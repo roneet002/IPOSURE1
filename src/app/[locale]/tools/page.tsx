@@ -20,21 +20,28 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  const content = await getSiteContent();
+  const content = await getSiteContent(locale);
+  // Keywords Admin → Settings → "tools.page.keywords" se (comma separated); khaali = built-in list.
+  const keywords = (content["tools.page.keywords"] || "")
+    .split(",")
+    .map((k) => k.trim())
+    .filter(Boolean);
   return buildMetadata(locale, content["tools.page.title"], content["tools.page.description"], "/tools", {
-    keywords: [
-      "sip calculator",
-      "emi calculator",
-      "fd calculator",
-      "rd calculator",
-      "income tax calculator",
-      "gst calculator",
-      "ppf calculator",
-      "epf calculator",
-      "sukanya samriddhi calculator",
-      "swp calculator",
-      "xirr calculator",
-    ],
+    keywords: keywords.length
+      ? keywords
+      : [
+          "sip calculator",
+          "emi calculator",
+          "fd calculator",
+          "rd calculator",
+          "income tax calculator",
+          "gst calculator",
+          "ppf calculator",
+          "epf calculator",
+          "sukanya samriddhi calculator",
+          "swp calculator",
+          "xirr calculator",
+        ],
   });
 }
 
@@ -43,7 +50,7 @@ export default async function ToolsPage({ params }: Props) {
   setRequestLocale(raw);
   const locale: Locale = normalizeLocale(raw) ?? "en";
   const t = await getTranslations();
-  const [content, tools] = await Promise.all([getSiteContent(), getTools()]);
+  const [content, tools] = await Promise.all([getSiteContent(raw), getTools()]);
   const groups = toolsByCategory(tools);
   const base = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3001";
 
@@ -68,8 +75,8 @@ export default async function ToolsPage({ params }: Props) {
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
           itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Home", item: `${base}/${raw}` },
-            { "@type": "ListItem", position: 2, name: "Tools", item: `${base}/${raw}/tools` },
+            { "@type": "ListItem", position: 1, name: t("nav.home"), item: `${base}/${raw}` },
+            { "@type": "ListItem", position: 2, name: t("nav.tools"), item: `${base}/${raw}/tools` },
           ],
         }}
       />

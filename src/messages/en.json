@@ -299,7 +299,11 @@
     },
     "contact": {
       "title": "Contact MoneyNaama",
-      "subtitle": "Sawaal, feedback ya suggestion — humein likhein."
+      "subtitle": "Sawaal, feedback ya suggestion — humein likhein.",
+      "emailTitle": "Email us",
+      "emailNote": "Questions, feedback or a correction — email us directly. We usually reply.",
+      "followTitle": "Follow us",
+      "faqLink": "Read the FAQ →"
     },
     "privacy": {
       "title": "Privacy Policy",
@@ -413,6 +417,7 @@
     "colRonw": "RoNW",
     "colRevenue": "Revenue (in Cr.)",
     "peersNote": "Peer figures are indicative and for educational purposes only. Data sourced from DRHP / RHP.",
+    "swipeHint": "Swipe sideways to see every column.",
     "contactTitle": "Contact Details",
     "regContactTitle": "Registrar Contact Details",
     "cPhone": "Phone",
@@ -421,7 +426,14 @@
     "cAddress": "Address",
     "faqTitle": "{name} IPO FAQs",
     "faqSub": "Click any question to reveal the answer.",
-    "updatedPill": "Updated {at} IST"
+    "updatedPill": "Updated {at} IST",
+    "perfIssuePrice": "Issue price",
+    "perfListingPrice": "Listing price",
+    "perfListingGain": "Listing gain",
+    "perfCurrentPrice": "Current price",
+    "relatedTitle": "Related IPOs",
+    "heroParent": "IPOs",
+    "venueLabel": "Listing venue"
   },
   "applyGuide": {
     "eyebrow": "LEARN • APPLY",
@@ -493,6 +505,7 @@
     "tba": "—",
     "tbaFull": "To Be Announced",
     "noRows": "Koi IPO nahi mila.",
+    "swipeHint": "Swipe sideways to see every column.",
     "colName": "IPO Name",
     "colDates": "DATE",
     "colPrice": "Price Band",

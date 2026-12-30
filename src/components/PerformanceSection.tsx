@@ -6,6 +6,7 @@ import type { Ipo } from "@/lib/types";
 import { fmtPct, fmtPrice } from "@/lib/format";
 import SectionHeading from "./SectionHeading";
 import { StatusPill } from "./IpoTable";
+import TableSwipeHint from "./TableSwipeHint";
 
 const Gain = ({ v }: { v: number | null }) => (
   <span className={`text-[12px] font-extrabold ${(v ?? 0) >= 0 ? "text-gain" : "text-loss"}`}>{fmtPct(v)}</span>
@@ -37,7 +38,7 @@ export default function PerformanceSection({
         <table className="tbl-y">
           <thead>
             <tr>
-              <th>IPO</th>
+              <th>{t("colName")}</th>
               <th>{t("colIssuePrice")}</th>
               <th>{t("colListingPrice")}</th>
               <th>{t("colListingGain")}</th>
@@ -71,6 +72,8 @@ export default function PerformanceSection({
           </tbody>
         </table>
       </div>
+      {/* Round 11 (mobile): 7-column performance table side me scroll karta he. */}
+      <TableSwipeHint label={t("swipeHint")} />
     </section>
   );
 }

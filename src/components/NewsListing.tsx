@@ -2,7 +2,7 @@ import { useTranslations, useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { NewsItem } from "@/lib/types";
 import { fmtDateShort } from "@/lib/format";
-import { NEWS_CAT, readMinutes } from "@/lib/news";
+import { NEWS_CAT, readMinutes, type NewsCats } from "@/lib/news";
 import NewsThumb from "./NewsThumb";
 import { NewsCard } from "./NewsCards";
 
@@ -11,7 +11,7 @@ import { NewsCard } from "./NewsCards";
  * (left, 2/3 width), uske right 2-card rail, phir baaki sab 3-col grid me.
  * Har card me thumbnail + category pill + title + excerpt + date • read-time.
  */
-export default function NewsListing({ items }: { items: NewsItem[] }) {
+export default function NewsListing({ items, cats = NEWS_CAT }: { items: NewsItem[]; cats?: NewsCats }) {
   const t = useTranslations("news");
   const tOne = useTranslations("one");
   const locale = useLocale();
@@ -20,7 +20,7 @@ export default function NewsListing({ items }: { items: NewsItem[] }) {
   const [featured, ...rest] = items;
   const rail = rest.slice(0, 2);
   const grid = rest.slice(2);
-  const fCat = NEWS_CAT[featured.category];
+  const fCat = cats[featured.category];
 
   return (
     <div>
@@ -53,7 +53,7 @@ export default function NewsListing({ items }: { items: NewsItem[] }) {
         {rail.length > 0 && (
           <div className="flex flex-col gap-5">
             {rail.map((n) => {
-              const cat = NEWS_CAT[n.category];
+              const cat = cats[n.category];
               return (
                 <article key={n.id} className="card-y flex flex-1 flex-col overflow-hidden">
                   <Link href={`/news/${n.slug}`} tabIndex={-1} aria-hidden>
@@ -82,7 +82,7 @@ export default function NewsListing({ items }: { items: NewsItem[] }) {
       {grid.length > 0 && (
         <div className="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {grid.map((n) => (
-            <NewsCard key={n.id} n={n} />
+            <NewsCard key={n.id} n={n} cats={cats} />
           ))}
         </div>
       )}

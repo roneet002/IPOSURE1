@@ -4,6 +4,7 @@ import { Link } from "@/i18n/navigation";
 import { buildMetadata } from "@/lib/seo";
 import { getRecentlyListed } from "@/lib/queries";
 import { safe } from "@/lib/safe";
+import { visibleOn } from "@/lib/surfaces";
 import PageHero from "@/components/PageHero";
 import RecentlyListedTable from "@/components/RecentlyListedTable";
 
@@ -27,7 +28,8 @@ export default async function RecentlyListedPage({
   const t = await getTranslations();
 
   const iposR = await safe(() => getRecentlyListed(50), []);
-  const ipos = iposR.data;
+  // Admin → IPOs → Edit block 0: /recently-listed se chhupe gaye IPO is table me nahi aate.
+  const ipos = visibleOn(iposR.data, "table", "recentlyListed");
 
   return (
     <main>

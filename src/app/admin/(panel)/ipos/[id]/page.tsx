@@ -6,6 +6,8 @@ import Link from "next/link";
 import { apiFetch } from "@/lib/admin-client";
 import RichTextEditor from "@/components/admin/RichTextEditor";
 import RowsEditor, { compactDetail, type DetailRow } from "@/components/admin/RowsEditor";
+import { SURFACE_GROUPS, hiddenIds, type SurfaceGroup } from "@/lib/surfaces";
+import { STATUS_HINT, statusFromDates } from "@/lib/ipo-status";
 
 interface AdminIpo {
   id: number;
@@ -110,6 +112,14 @@ const scalar = (d: Detail, key: string): string => {
   return v === undefined || v === null ? "" : String(v);
 };
 
+/** block 0 ka result — khaali hide map matlab key hi na ho (purani rows jaisa behavior). */
+const withHide = (d: Detail, hide: Record<string, string[]>): Detail => {
+  const out = { ...d };
+  if (Object.keys(hide).length) out.hide = hide;
+  else delete out.hide;
+  return out;
+};
+
 export default function IpoEditPage() {
   const params = useParams<{ id: string }>();
   const id = Number(params.id);
@@ -163,6 +173,8 @@ export default function IpoEditPage() {
   const set = (key: string, value: string | boolean) => setForm((f) => ({ ...f!, [key]: value }));
   const str = (key: string) => String(form[key] ?? "");
   const bool = (key: string) => Boolean(form[key]);
+  /** Dates se aaj ka derived status — admin ko live dikhe ki IPO abhi kis slot me ginta he. */
+  const derived = statusFromDates(str("open_date"), str("close_date"), str("listing_date"), str("status") as never);
 
   /** detail_json ke andar ek block/field update karta he (undefined = block hatao). */
   const patch = (key: string, value: unknown) =>
@@ -184,6 +196,27 @@ export default function IpoEditPage() {
       }
       return { ...d, [key]: holder };
     });
+
+  /** block 0: ek surface ka tick — visible = hide list se id hat jata he. */
+  const toggleSurface = (group: SurfaceGroup, id: string, visible: boolean) =>
+    setDetail((d) => {
+      const hide: Record<string, string[]> = { ...((d.hide as Record<string, string[]>) ?? {}) };
+      const cur = Array.isArray(hide[group]) ? hide[group] : [];
+      const ids = visible ? cur.filter((x) => x !== id) : cur.includes(id) ? cur : [...cur, id];
+      if (ids.length) hide[group] = ids;
+      else delete hide[group];
+      return withHide(d, hide);
+    });
+  /** "Show all" / "Hide all" — ek group ke saare surface ids ek saath. */
+  const setAllHidden = (group: SurfaceGroup, ids: string[]) =>
+    setDetail((d) => {
+      const hide: Record<string, string[]> = { ...((d.hide as Record<string, string[]>) ?? {}) };
+      if (ids.length) hide[group] = ids;
+      else delete hide[group];
+      return withHide(d, hide);
+    });
+  /** Nested flat block (detail.hero.* / detail.labels.*). */
+  const patchNested = (key: string, field: string, value: string) => patchGroup(key, field, value);
 
   return (
     <div>
@@ -210,6 +243,14 @@ export default function IpoEditPage() {
             <option value="listed">Listed</option>
           </select>
         </Field>
+        <div className="-mt-1 rounded-lg border border-line bg-soft px-3 py-2 text-[11.5px] leading-relaxed sm:col-span-2 lg:col-span-3">
+          <p className="font-bold text-ink">
+            Aaj ke hisab se ye IPO = <span className="uppercase text-brand">{derived}</span>
+          </p>
+          <p className="text-muted">
+            {STATUS_HINT[derived]}. Kaun se section / table me dikhega — block 0 (“Kahan dikhega”) se control karo.
+          </p>
+        </div>
         <Field label="Industry"><input className="admin-input" value={str("industry")} onChange={(e) => set("industry", e.target.value)} /></Field>
         <Field label="Tag (hot/new/trending/value/tech)"><input className="admin-input" value={str("tag")} onChange={(e) => set("tag", e.target.value)} /></Field>
         <Field label="Price min (₹)"><input className="admin-input" type="number" value={str("price_min")} onChange={(e) => set("price_min", e.target.value)} /></Field>
@@ -257,6 +298,55 @@ export default function IpoEditPage() {
           </p>
 
           <div className="mt-3 space-y-5">
+            <div className="rounded-xl border border-brand/30 bg-[#fff8f5] p-3">
+              <p className="text-[11.5px] font-bold uppercase tracking-wide text-ink">0 · Kahan dikhega (section-wise visibility)</p>
+              <p className="mt-1 text-[11.5px] leading-relaxed text-muted">
+                Tick = ye IPO us section / table / block me dikhega. Data bhara ho aur tick off ho,
+                to wo section us IPO ke liye render nahi hota. Sab on chhodo to har jagah dikhega
+                (default). Status dates se derive hota he — neeche live preview dekho.
+              </p>
+              <div className="mt-3 grid gap-3 lg:grid-cols-3">
+                {SURFACE_GROUPS.map((g) => {
+                  const hidden = hiddenIds(detail, g.group);
+                  return (
+                    <div key={g.group} className="rounded-lg border border-line bg-white p-2.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="text-[11px] font-extrabold uppercase tracking-wide text-ink">{g.title}</p>
+                        <span className="flex gap-1.5">
+                          <button type="button" className="text-[10px] font-extrabold uppercase text-brand hover:underline" onClick={() => setAllHidden(g.group, [])}>
+                            Show all
+                          </button>
+                          <button type="button" className="text-[10px] font-extrabold uppercase text-muted hover:underline" onClick={() => setAllHidden(g.group, g.surfaces.map((s) => s.id))}>
+                            Hide all
+                          </button>
+                        </span>
+                      </div>
+                      <p className="mt-0.5 text-[10.5px] text-muted">{g.note}</p>
+                      <div className="mt-2 space-y-1.5">
+                        {g.surfaces.map((s) => {
+                          const on = !hidden.includes(s.id);
+                          return (
+                            <label key={s.id} className="flex cursor-pointer items-start gap-2 text-[11.5px] leading-snug">
+                              <input
+                                type="checkbox"
+                                checked={on}
+                                onChange={(e) => toggleSurface(g.group, s.id, e.target.checked)}
+                                className="mt-0.5 size-3.5 shrink-0 accent-[#dc2626]"
+                              />
+                              <span className={on ? "font-bold text-ink" : "font-semibold text-muted line-through"}>
+                                {s.label}
+                                {s.needs ? <span className="ml-1 font-semibold text-muted">· {s.needs}</span> : null}
+                              </span>
+                            </label>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
             <div className="rounded-xl border border-line p-3">
               <p className="text-[11.5px] font-bold uppercase tracking-wide text-ink">1 · Subscription details (category-wise bars)</p>
               <RowsEditor
@@ -493,6 +583,27 @@ export default function IpoEditPage() {
                   rows={rows(detail, "faqs")}
                   onChange={(r) => patch("faqs", r)}
                 />
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-line p-3">
+              <p className="text-[11.5px] font-bold uppercase tracking-wide text-ink">10 · Detail page copy (labels + hero)</p>
+              <p className="mt-1 text-[11.5px] leading-relaxed text-muted">
+                Ye sab khaali chhodo to default labels (language files se) lagenge. Bharo to sirf isi IPO ke
+                liye wo text badal jata he — jaise exchange ka naam ya “Related IPOs” ka heading.
+              </p>
+              <div className="mt-3 grid gap-3 md:grid-cols-3">
+                <Field label="Hero eyebrow (default: industry)"><input className="admin-input" value={flat(detail, "hero").eyebrow ?? ""} onChange={(e) => patchNested("hero", "eyebrow", e.target.value)} /></Field>
+                <Field label="Hero title (default: name + IPO)"><input className="admin-input" value={flat(detail, "hero").title ?? ""} onChange={(e) => patchNested("hero", "title", e.target.value)} /></Field>
+                <Field label="Listing venue / exchange"><input className="admin-input" placeholder="BSE, NSE" value={flat(detail, "labels").exchange ?? ""} onChange={(e) => patchNested("labels", "exchange", e.target.value)} /></Field>
+                <Field label="Hero subtitle (default: about)" full><textarea className="admin-input" rows={2} value={flat(detail, "hero").sub ?? ""} onChange={(e) => patchNested("hero", "sub", e.target.value)} /></Field>
+                <Field label="Related strip heading"><input className="admin-input" placeholder="Related IPOs" value={flat(detail, "labels").related ?? ""} onChange={(e) => patchNested("labels", "related", e.target.value)} /></Field>
+                <Field label="Related cards (1-6)"><input className="admin-input" type="number" min="1" max="6" value={scalar(detail, "relatedCount")} onChange={(e) => patch("relatedCount", e.target.value === "" ? undefined : Number(e.target.value))} /></Field>
+                <Field label="Performance block heading"><input className="admin-input" placeholder="Performance" value={flat(detail, "labels").performance ?? ""} onChange={(e) => patchNested("labels", "performance", e.target.value)} /></Field>
+                <Field label="Label: Issue price"><input className="admin-input" value={flat(detail, "labels").issuePrice ?? ""} onChange={(e) => patchNested("labels", "issuePrice", e.target.value)} /></Field>
+                <Field label="Label: Listing price"><input className="admin-input" value={flat(detail, "labels").listingPrice ?? ""} onChange={(e) => patchNested("labels", "listingPrice", e.target.value)} /></Field>
+                <Field label="Label: Listing gain"><input className="admin-input" value={flat(detail, "labels").listingGain ?? ""} onChange={(e) => patchNested("labels", "listingGain", e.target.value)} /></Field>
+                <Field label="Label: Current price"><input className="admin-input" value={flat(detail, "labels").currentPrice ?? ""} onChange={(e) => patchNested("labels", "currentPrice", e.target.value)} /></Field>
               </div>
             </div>
           </div>

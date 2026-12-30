@@ -4,6 +4,7 @@ import { Link } from "@/i18n/navigation";
 import { buildMetadata } from "@/lib/seo";
 import { getUpcomingIpos } from "@/lib/queries";
 import { safe } from "@/lib/safe";
+import { visibleOn } from "@/lib/surfaces";
 import PageHero from "@/components/PageHero";
 import UpcomingCards from "@/components/UpcomingCards";
 
@@ -27,7 +28,8 @@ export default async function UpcomingIposPage({
   const t = await getTranslations();
 
   const iposR = await safe(getUpcomingIpos, []);
-  const ipos = iposR.data;
+  // Admin → IPOs → Edit block 0: /upcoming-ipos se chhupe gaye IPO cards me nahi aate.
+  const ipos = visibleOn(iposR.data, "table", "upcomingIpos");
 
   return (
     <main>

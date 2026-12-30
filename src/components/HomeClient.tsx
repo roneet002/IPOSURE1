@@ -4,8 +4,10 @@ import { useMemo, useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { Ipo } from "@/lib/types";
+import { isHidden, visibleOn } from "@/lib/surfaces";
 import { fmtDateShort } from "@/lib/format";
 import { useDebouncedValue } from "@/hooks/useDebouncedValue";
+import { useSectionHidden } from "./SettingsContext";
 import SectionHeading from "./SectionHeading";
 import IpoTable from "./IpoTable";
 import OpenIpoCards from "./OpenIpoCards";
@@ -43,14 +45,26 @@ export default function HomeClient({ heroTitle, heroSubtitle, stats, mainboard, 
   const dq = useDebouncedValue(q, 200);
 
   const filt = (rows: Ipo[]) => (dq.trim() ? rows.filter((r) => r.name.toLowerCase().includes(dq.trim().toLowerCase())) : rows);
-  const m = useMemo(() => filt(mainboard), [dq, mainboard]); // eslint-disable-line react-hooks/exhaustive-deps
-  const u = useMemo(() => filt(upcoming), [dq, upcoming]); // eslint-disable-line react-hooks/exhaustive-deps
-  // Open cards grid: live open IPO + allotment-out wale, open_date ke order me
-  const oc = useMemo(
-    () => filt([...open, ...allotted].sort((a, b) => (a.open_date ?? "").localeCompare(b.open_date ?? ""))),
-    [dq, open, allotted]
-  ); // eslint-disable-line react-hooks/exhaustive-deps
+  const m = useMemo(() => filt(visibleOn(mainboard, "home", "mainboard")), [dq, mainboard]); // eslint-disable-line react-hooks/exhaustive-deps
+  const u = useMemo(() => filt(visibleOn(upcoming, "home", "upcoming")), [dq, upcoming]); // eslint-disable-line react-hooks/exhaustive-deps
   const d = (iso: string | null) => fmtDateShort(iso, locale);
+
+  // Admin → Settings → Page Sections: `sec.home.<id>.show` = 0 likhne par wo section home par nahi dikhega.
+  const hideOpen = useSectionHidden("sec.home.s2");
+  const hideDeepDive = useSectionHidden("sec.home.dd");
+  const hideMainboard = useSectionHidden("sec.home.s1");
+  const hideUpcoming = useSectionHidden("sec.home.s3");
+
+  /**
+   * "Kahan dikhega" (admin → IPOs → Edit block 0) — home ke har section me se us section ke
+   * liye chhupe hue IPO filter ho jaate he. `detail` IPO row ke sath aata he, isliye client
+   * side par bhi filter ho jata he.
+   */
+  const pool = useMemo(() => [...open, ...allotted].sort((a, b) => (a.open_date ?? "").localeCompare(b.open_date ?? "")), [open, allotted]);
+  const openCards = visibleOn(pool, "home", "open");
+  const deepDive = visibleOn(pool, "home", "deepdive");
+  const heroTrending = visibleOn(trending, "home", "hero");
+  const heroHighlight = highlight && !isHidden(highlight.detail, "home", "hero") ? highlight : null;
 
   const s = stats;
   const cards = [
@@ -127,14 +141,14 @@ export default function HomeClient({ heroTitle, heroSubtitle, stats, mainboard, 
               </Link>
             </div>
             <p className="mt-3 flex flex-wrap items-center gap-2">
-              {trending.map((ip, i) => (
+              {heroTrending.map((ip, i) => (
                 <button key={ip.id} type="button" onClick={() => setQ(ip.name)} className="chip-trend cursor-pointer hover:bg-[#fdf3c0]">
                   {i === 0 && <span className="font-extrabold text-[#111]">{t("trending")}</span>}
                   {ip.name}
                 </button>
               ))}
             </p>
-            {highlight && (
+            {heroHighlight && (
               <div className="mt-3 rounded-[10px] border border-cline bg-[#fefce8] p-3.5">
                 <p className="flex items-center gap-1.5 text-[13px] font-bold text-ink">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="#ca8a04" aria-hidden>
@@ -143,9 +157,9 @@ export default function HomeClient({ heroTitle, heroSubtitle, stats, mainboard, 
                   {t("highlight")}
                 </p>
                 <p className="mt-1.5 text-[12px] leading-relaxed text-[#525252]">
-                  {highlight.name}{highlight.issue_size_cr !== null ? ` • Issue ₹${Math.round(highlight.issue_size_cr)} Cr` : ""} • {t("allotWord")} {d(highlight.allotment_date)} • {t("listWord")} {d(highlight.listing_date)}
+                  {heroHighlight.name}{heroHighlight.issue_size_cr !== null ? ` • Issue ₹${Math.round(heroHighlight.issue_size_cr)} Cr` : ""} • {t("allotWord")} {d(heroHighlight.allotment_date)} • {t("listWord")} {d(heroHighlight.listing_date)}
                 </p>
-                <Link href={`/ipo/${highlight.slug}`} className="btn-white mt-2.5 !px-4 !py-2 !text-[12px]">
+                <Link href={`/ipo/${heroHighlight.slug}`} className="btn-white mt-2.5 !px-4 !py-2 !text-[12px]">
                   {t("viewFull")} →
                 </Link>
               </div>
@@ -157,56 +171,62 @@ export default function HomeClient({ heroTitle, heroSubtitle, stats, mainboard, 
       {/* ============ SECTIONS 1-3 ============ */}
       <div className="container-site space-y-10 py-10">
         {/* Open IPO section sabse pehle — reference jaisa card grid (Live + Allotment Out). */}
-        <section id="sec-1">
-          <SectionHeading
-            secKey="sec.home.s2"
-            title={t("s2t")}
-            subtitle={t("s2s")}
-            right={
-              <Link href="/open-ipos" className="text-[12px] font-extrabold text-brand hover:underline">
-                {t("allOpen")} →
-              </Link>
-            }
-          />
-          <div className="mt-4">
-            <OpenIpoCards ipos={oc} />
-          </div>
-        </section>
+        {!hideOpen && (
+          <section id="sec-1">
+            <SectionHeading
+              secKey="sec.home.s2"
+              title={t("s2t")}
+              subtitle={t("s2s")}
+              right={
+                <Link href="/open-ipos" className="text-[12px] font-extrabold text-brand hover:underline">
+                  {t("allOpen")} →
+                </Link>
+              }
+            />
+            <div className="mt-4">
+              <OpenIpoCards ipos={filt(openCards)} />
+            </div>
+          </section>
+        )}
 
         {/* Deep-Dive: open + allotment-out IPOs ka snapshot — reference section 2. */}
-        <IpoDeepDive ipos={oc} today={today} />
+        {!hideDeepDive && <IpoDeepDive ipos={filt(deepDive)} today={today} />}
 
-        <section>
-          <SectionHeading
-            secKey="sec.home.s1"
-            title={t("s1t")}
-            subtitle={t("s1s")}
-            right={
-              <Link href="/open-ipos" className="text-[12px] font-extrabold text-brand hover:underline">
-                {t("viewAll")} →
-              </Link>
-            }
-          />
-          <div className="mt-4">
-            <IpoTable rows={m} />
-          </div>
-        </section>
+        {!hideMainboard && (
+          <section>
+            <SectionHeading
+              secKey="sec.home.s1"
+              title={t("s1t")}
+              subtitle={t("s1s")}
+              right={
+                <Link href="/open-ipos" className="text-[12px] font-extrabold text-brand hover:underline">
+                  {t("viewAll")} →
+                </Link>
+              }
+            />
+            <div className="mt-4">
+              <IpoTable rows={m} />
+            </div>
+          </section>
+        )}
 
-        <section>
-          <SectionHeading
-            secKey="sec.home.s3"
-            title={t("s3t")}
-            subtitle={t("s3s")}
-            right={
-              <Link href="/upcoming-ipos" className="text-[12px] font-extrabold text-brand hover:underline">
-                {t("allUpcoming")} →
-              </Link>
-            }
-          />
-          <div className="mt-4">
-            <IpoTable rows={u} />
-          </div>
-        </section>
+        {!hideUpcoming && (
+          <section>
+            <SectionHeading
+              secKey="sec.home.s3"
+              title={t("s3t")}
+              subtitle={t("s3s")}
+              right={
+                <Link href="/upcoming-ipos" className="text-[12px] font-extrabold text-brand hover:underline">
+                  {t("allUpcoming")} →
+                </Link>
+              }
+            />
+            <div className="mt-4">
+              <IpoTable rows={u} />
+            </div>
+          </section>
+        )}
       </div>
     </>
   );

@@ -4,6 +4,7 @@ import { Link } from "@/i18n/navigation";
 import { buildMetadata } from "@/lib/seo";
 import { getAllIpos, ipoFacets, ipoYear, sectorSlug } from "@/lib/queries";
 import { safe } from "@/lib/safe";
+import { visibleOn } from "@/lib/surfaces";
 import PageHero from "@/components/PageHero";
 import IpoTable from "@/components/IpoTable";
 
@@ -47,7 +48,8 @@ export default async function IpoDirectoryPage({
   const sectorParam = (sp.sector ?? "").trim().toLowerCase() || null;
 
   const iposR = await safe(getAllIpos, []);
-  const all = iposR.data;
+  // Admin → IPOs → Edit block 0: directory ki table + year/sector chips dono visible IPO se bante he.
+  const all = visibleOn(iposR.data, "table", "directory");
   const facets = ipoFacets(all);
 
   const rows = all.filter((ipo) => {

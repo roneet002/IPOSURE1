@@ -5,6 +5,7 @@ import { useTranslations, useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { Ipo } from "@/lib/types";
 import { fmtDateShort, fmtPrice } from "@/lib/format";
+import TableSwipeHint from "./TableSwipeHint";
 
 export function StatusPill({ status }: { status: Ipo["status"] }) {
   const t = useTranslations("badges");
@@ -50,8 +51,9 @@ export default function IpoTable({ rows }: { rows: Ipo[] }) {
   const d = (iso: string | null) => fmtDateShort(iso, locale);
 
   return (
-    <div className="card-y overflow-x-auto">
-      <table className="tbl-y">
+    <>
+      <div className="card-y overflow-x-auto">
+        <table className="tbl-y">
         <thead>
           <tr>
             <th>{t("colName")}</th>
@@ -123,6 +125,10 @@ export default function IpoTable({ rows }: { rows: Ipo[] }) {
           )}
         </tbody>
       </table>
-    </div>
+      </div>
+      {/* Round 11 (mobile): 8 columns phone me fit nahi hote — scroll hint sirf tab
+          dikhta he jab table sach me side me khinchta he. */}
+      <TableSwipeHint label={t("swipeHint")} />
+    </>
   );
 }

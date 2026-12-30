@@ -112,9 +112,9 @@
     "comingSoon": "Jald aa raha",
     "watchlist": "Watchlist",
     "open": "OPEN",
-    "upcoming": "AANE WALE",
+    "upcoming": "UPCOMING",
     "listed": "LISTED",
-    "closed": "BAND"
+    "closed": "CLOSED"
   },
   "allotment": {
     "subtitle": "IPO chuno aur registrar ki official site par allotment status dekho.",
@@ -299,7 +299,11 @@
     },
     "contact": {
       "title": "MoneyNaama se contact karo",
-      "subtitle": "Sawaal, feedback ya suggestion — humein likho."
+      "subtitle": "Sawaal, feedback ya suggestion — humein likho.",
+      "emailTitle": "Email us",
+      "emailNote": "Sawaal, feedback ya correction — seedha email karein. Hum usually reply karte hain.",
+      "followTitle": "Follow us",
+      "faqLink": "FAQ dekhein →"
     },
     "privacy": {
       "title": "Privacy Policy",
@@ -413,6 +417,7 @@
     "colRonw": "RoNW",
     "colRevenue": "Revenue (in Cr.)",
     "peersNote": "Peer figures indicative hain aur sirf educational purposes ke liye hain. Data DRHP / RHP se liya gaya hai.",
+    "swipeHint": "Saare columns dekhne ke liye side me swipe karein.",
     "contactTitle": "Contact Details",
     "regContactTitle": "Registrar Contact Details",
     "cPhone": "Phone",
@@ -421,7 +426,14 @@
     "cAddress": "Address",
     "faqTitle": "{name} IPO FAQs",
     "faqSub": "Answer dekhne ke liye kisi bhi question par click karein.",
-    "updatedPill": "Updated {at} IST"
+    "updatedPill": "Updated {at} IST",
+    "perfIssuePrice": "Issue price",
+    "perfListingPrice": "Listing price",
+    "perfListingGain": "Listing gain",
+    "perfCurrentPrice": "Current price",
+    "relatedTitle": "Related IPOs",
+    "heroParent": "IPOs",
+    "venueLabel": "Listing venue"
   },
   "applyGuide": {
     "eyebrow": "SEEKHO • APPLY",
@@ -493,6 +505,7 @@
     "tba": "—",
     "tbaFull": "Announce hona baaki",
     "noRows": "Koi IPO nahi mila.",
+    "swipeHint": "Saare columns dekhne ke liye side me swipe karein.",
     "colName": "IPO Name",
     "colDates": "DATE",
     "colPrice": "Price Band",

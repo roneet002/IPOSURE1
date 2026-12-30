@@ -1,5 +1,7 @@
 import { query, queryOne, toNum } from "./db";
 import { cached, TTL } from "./cache";
+import { isHidden, type SurfaceGroup } from "./surfaces";
+import { dayOnly as dayOnlyOf, statusFromDates } from "./ipo-status";
 import type { Ipo, IpoDetail, NewsItem, Podcast, Faq, GlossaryTerm, LearnArticle, CalendarEvent, TimelineStep } from "./types";
 
 const IPO_SELECT = `
@@ -25,17 +27,8 @@ const W_ACTIVE = `(i.close_date IS NULL OR i.close_date >= CURDATE())
 // allotment finalised = close date nikal chuka (closed ya listed)
 const W_ALLOTTED = `i.allotment_date IS NOT NULL AND i.close_date IS NOT NULL AND i.close_date < CURDATE()`;
 
-/** Local-timezone "YYYY-MM-DD" for a Date (dateStrings mode gives plain date strings). */
-function dayOnly(v: unknown): string | null {
-  if (v === null || v === undefined) return null;
-  const s = String(v).slice(0, 10);
-  return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : null;
-}
-
-function todayStr(): string {
-  const n = new Date();
-  return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`;
-}
+/** Local-timezone "YYYY-MM-DD" — helper `ipo-status.ts` me he (admin editor bhi wahi padhta he). */
+const dayOnly = dayOnlyOf;
 
 /**
  * Status AUTO from dates (spec 1-3) — admin sirf dates bharta he, status code derive karta he:
@@ -46,15 +39,7 @@ function todayStr(): string {
  * Stored `status` column sirf fallback he (jab dates missing hon).
  */
 export function deriveStatus(r: Record<string, unknown>): Ipo["status"] {
-  const today = todayStr();
-  const open = dayOnly(r.open_date);
-  const close = dayOnly(r.close_date);
-  const listing = dayOnly(r.listing_date);
-  if (listing && today >= listing) return "listed";
-  if (open && today < open) return "upcoming";
-  if (open && close && today >= open && today <= close) return "open";
-  if (close && today > close) return "closed";
-  return r.status as Ipo["status"];
+  return statusFromDates(dayOnly(r.open_date), dayOnly(r.close_date), dayOnly(r.listing_date), r.status as Ipo["status"]);
 }
 
 /**
@@ -334,7 +319,19 @@ export async function getLearnBySlug(slug: string): Promise<(LearnArticle & { co
   )) as (LearnArticle & { content: string | null }) | null;
 }
 
-export async function getCalendarMonth(year: number, month: number): Promise<{
+/**
+ * Ek mahine ke IPO events.
+ *
+ * `group` = kaun sa surface calendar dikha raha he (home section ya /calendar page) —
+ * admin → IPOs → Edit block 0 ki "Kahan dikhega" toggles wahin se aati hain, isliye filtering
+ * yahi ho jaati he aur client ko kabhi chhupa hua event nahi milta.
+ * (Events me `detail` filter ke liye attach hota he, return se pehle hata diya jata he.)
+ */
+export async function getCalendarMonth(
+  year: number,
+  month: number,
+  group: SurfaceGroup = "table"
+): Promise<{
   events: CalendarEvent[];
   days: Record<string, CalendarEvent[]>;
 }> {
@@ -343,7 +340,7 @@ export async function getCalendarMonth(year: number, month: number): Promise<{
   const rows = await query(
     `SELECT e.id, e.ipo_id, i.name AS ipo_name, i.slug AS ipo_slug, e.event_date, e.event_type,
             i.status, i.industry, i.category, i.price_min, i.price_max, i.lot_size, i.issue_size_cr,
-            i.open_date, i.close_date, i.allotment_date, i.listing_date
+            i.open_date, i.close_date, i.allotment_date, i.listing_date, i.detail_json
      FROM events e
      JOIN ipos i ON i.id=e.ipo_id
      WHERE e.event_date BETWEEN :start AND :end
@@ -351,14 +348,21 @@ export async function getCalendarMonth(year: number, month: number): Promise<{
     { start, end }
   );
   const dstr = (v: unknown) => (v == null ? null : String(v).slice(0, 10));
-  const events = (rows as unknown as CalendarEvent[]).map((e) => ({
-    ...e,
-    event_date: String(e.event_date).slice(0, 10),
-    open_date: dstr(e.open_date),
-    close_date: dstr(e.close_date),
-    allotment_date: dstr(e.allotment_date),
-    listing_date: dstr(e.listing_date),
-  }));
+  const events = (rows as unknown as (CalendarEvent & { detail_json?: unknown; detail: IpoDetail | null })[])
+    .map((e) => {
+      const detail = parseDetail(e.detail_json);
+      return {
+        ...e,
+        event_date: String(e.event_date).slice(0, 10),
+        open_date: dstr(e.open_date),
+        close_date: dstr(e.close_date),
+        allotment_date: dstr(e.allotment_date),
+        listing_date: dstr(e.listing_date),
+        detail,
+      };
+    })
+    .filter((e) => !isHidden(e.detail, group, "calendar"))
+    .map(({ detail: _detail, detail_json: _json, ...rest }) => rest as CalendarEvent);
   const days: Record<string, CalendarEvent[]> = {};
   for (const e of events) {
     (days[e.event_date] ??= []).push(e);

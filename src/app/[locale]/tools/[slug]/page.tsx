@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { TOOLS, toolHref } from "@/lib/tools";
 import { safeInternalPath } from "@/lib/safe-url";
@@ -58,6 +58,8 @@ export default async function ToolPage({ params }: Props) {
   const { locale: raw, slug } = await params;
   setRequestLocale(raw);
   const locale: Locale = normalizeLocale(raw) ?? "en";
+  // "Tools" crumb + JSON-LD crumb — messages JSON ka nav.tools (Admin msg.nav.tools se override).
+  const tNav = await getTranslations("nav");
   const tool = await getToolBySlug(slug);
   if (!tool) notFound();
   const ownRoute = safeInternalPath(tool.href);
@@ -65,7 +67,7 @@ export default async function ToolPage({ params }: Props) {
 
   const [settings, siteContent, tools] = await Promise.all([
     NEEDS_SETTINGS.has(slug) ? getCalcSettings() : null,
-    getSiteContent(),
+    getSiteContent(raw),
     getTools(),
   ]);
 
@@ -110,8 +112,8 @@ export default async function ToolPage({ params }: Props) {
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
           itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Home", item: `${base}/${raw}` },
-            { "@type": "ListItem", position: 2, name: "Tools", item: `${base}/${raw}/tools` },
+            { "@type": "ListItem", position: 1, name: tNav("home"), item: `${base}/${raw}` },
+            { "@type": "ListItem", position: 2, name: tNav("tools"), item: `${base}/${raw}/tools` },
             { "@type": "ListItem", position: 3, name: heading, item: `${base}/${raw}/tools/${tool.slug}` },
           ],
         }}
@@ -144,7 +146,7 @@ export default async function ToolPage({ params }: Props) {
         eyebrow={translateCategory(locale, tool.category)}
         title={heading}
         subtitle={richTextToText(tool.description)}
-        parent={{ href: "/tools", label: "Tools" }}
+        parent={{ href: "/tools", label: tNav("tools") }}
         locale={raw}
       />
 
@@ -160,7 +162,7 @@ export default async function ToolPage({ params }: Props) {
           </section>
 
           <div className="mt-6">
-            <FaqSection faqs={faqs} />
+            <FaqSection faqs={faqs} heading={siteContent["faq.defaultHeading"]} />
           </div>
 
           <nav className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

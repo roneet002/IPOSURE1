@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { buildMetadata } from "@/lib/seo";
 import { getPerformances, getPerformanceHighlights } from "@/lib/queries";
 import { safe } from "@/lib/safe";
+import { isHidden, visibleOn } from "@/lib/surfaces";
 import PageHero from "@/components/PageHero";
 import PerformanceSection from "@/components/PerformanceSection";
 
@@ -30,6 +31,13 @@ export default async function PerformancePage({
     safe(getPerformanceHighlights, { best: null, weakest: null, mostStable: null }),
   ]);
 
+  // Admin → IPOs → Edit block 0: /performance se chhupa IPO table aur best/weakest/stable cards, dono se nikal jata he.
+  const perfIpos = visibleOn(performancesR.data, "table", "performance");
+  const keepHl = (x: (typeof highlightsR.data)["best"]) =>
+    x && !isHidden(x.detail, "table", "performance") ? x : null;
+  const hlData = highlightsR.data;
+  const highlights = { best: keepHl(hlData.best), weakest: keepHl(hlData.weakest), mostStable: keepHl(hlData.mostStable) };
+
   return (
     <main>
       <PageHero
@@ -41,7 +49,7 @@ export default async function PerformancePage({
       />
       <section className="bg-white py-10 sm:py-14 border-b border-line">
         <div className="container-site">
-          <PerformanceSection ipos={performancesR.data} highlights={highlightsR.data} />
+          <PerformanceSection ipos={perfIpos} highlights={highlights} />
         </div>
       </section>
     </main>

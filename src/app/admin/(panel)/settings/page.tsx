@@ -2,11 +2,22 @@
 
 import { useEffect, useState } from "react";
 import { apiFetch } from "@/lib/admin-client";
-import { CONTENT_MANIFEST } from "@/lib/content-manifest";
+import { CONTENT_MANIFEST, SITE_COPY_GROUPS } from "@/lib/content-manifest";
 import { APP_LOCALES, LOCALE_LABELS, type AppLocale } from "@/lib/locales";
 import RichTextEditor from "@/components/admin/RichTextEditor";
 
 type SettingsMap = Record<string, string>;
+
+/** Site copy fields jisme rich text editor chahiye (legal bodies + footer note). */
+const RICH_KEYS = new Set(["legal.disclaimer", "legal.sources", "legal.risk", "footer.communityNote"]);
+
+/**
+ * Site copy ka settings key: numbers / URLs / slug-lists bhasha se independent hain
+ * (bare key), baaki localized fields active language ke suffix ke saath.
+ */
+function copyKey(base: string, lang: AppLocale): string {
+  return base.startsWith("calc.") || base.endsWith("Href") || base === "glossary.curated" ? base : `${base}.${lang}`;
+}
 
 export default function SettingsAdminPage() {
   const [settings, setSettings] = useState<SettingsMap | null>(null);
@@ -127,37 +138,36 @@ export default function SettingsAdminPage() {
           {input("newsletter_subtitle", "Newsletter subtitle", "Ek email, har week.")}
         </Group>
 
-        <Group title={`Footer — column headings (${LOCALE_LABELS[lang]})`}>
-          {input("footer.marketHeading", "Market column heading", "IPO Data")}
-          {input("footer.brokerHeading", "Tools column heading", "Investor Tools")}
-          {input("footer.companyHeading", "Company column heading", "Company")}
-          {input("footer.guidesHeading", "Guides column heading", "Guides & Policies")}
-          {input("footer.toolsHeading", "Free Tools strip heading", "Free Tools")}
-        </Group>
-
-        <Group title={`Footer — column links (${LOCALE_LABELS[lang]})`}>
-          {area("footer.marketLinks", "Market links (har line: Label | /path)", 5, "Open IPOs | /open-ipos")}
-          {area("footer.brokerLinks", "Tools links (har line: Label | /path)", 5, "Check Allotment | /allotment")}
-        </Group>
-
-        <Group title={`Footer — join channels card (${LOCALE_LABELS[lang]})`}>
-          {input("footer.communityHeading", "Card heading", "Join MoneyNaama")}
-          {rich("footer.communityNote", "Card note (rich text)")}
-        </Group>
-
-        <Group title={`Legal / disclaimer block (${LOCALE_LABELS[lang]})`}>
-          {input("legal.disclaimerTitle", "Disclaimer title", "Statutory Disclaimer & Non-Advisory Notice:")}
-          {rich("legal.disclaimer", "Disclaimer body")}
-          {input("legal.sourcesTitle", "Sources title", "Data Sources & Reliability:")}
-          {rich("legal.sources", "Sources body")}
-          {input("legal.riskTitle", "Risk title", "Market Risk & Affiliate Disclosure:")}
-          {rich("legal.risk", "Risk body")}
-          {input("legal.copyright", "Copyright line", "All rights reserved.")}
-        </Group>
-
         <Group title={`Short disclaimer (${LOCALE_LABELS[lang]})`}>
           {rich("disclaimer", "Disclaimer (rich text)")}
         </Group>
+
+        {/* ---------------- Site copy (getSiteContent defaults + calc rate card) ---------------- */}
+        <h2 className="font-black text-lg text-ink pt-3">Site copy — header menu, footer, tools, news labels, rate card ({LOCALE_LABELS[lang]})</h2>
+        <p className="text-sm text-muted">
+          Ye strings code me default ke roop bhi maujood hain — yahan kuch bharne wahi text public site par chalega,
+          khaali chhodne par default. Numbers/URL wali fields bhasha se badalti nahi (har bhasha me same).
+          Footer + legal block ke liye rich text editor niche maujood he.
+        </p>
+        {SITE_COPY_GROUPS.map((g) => (
+          <Group key={g.title} title={`${g.title} (${LOCALE_LABELS[lang]})`}>
+            {g.fields.map((f) => {
+              const key = copyKey(f.key, lang);
+              return (
+                <Field key={f.key} label={f.label} full={f.multiline || RICH_KEYS.has(f.key)}>
+                  {RICH_KEYS.has(f.key) ? (
+                    <RichTextEditor value={settings[key] ?? ""} onChange={(v) => set(key, v)} folder="site" minHeight={110} placeholder="Khaali = default text" />
+                  ) : f.multiline ? (
+                    <textarea className="admin-input" rows={5} value={settings[key] ?? ""} onChange={(e) => set(key, e.target.value)} placeholder="Khaali = default text" />
+                  ) : (
+                    <input className="admin-input" value={settings[key] ?? ""} onChange={(e) => set(key, e.target.value)} placeholder="Khaali = default text" />
+                  )}
+                  {f.hint && <p className="text-[11px] text-muted mt-1 leading-snug">{f.hint}</p>}
+                </Field>
+              );
+            })}
+          </Group>
+        ))}
 
         {/* ---------------- Per-section content (manifest) ---------------- */}
         <h2 className="font-black text-lg text-ink pt-3">Page Sections — section wise content ({LOCALE_LABELS[lang]})</h2>
@@ -166,22 +176,46 @@ export default function SettingsAdminPage() {
         </p>
         {CONTENT_MANIFEST.map((g) => (
           <Group key={`${g.page}-${g.section}`} title={`${g.page} — ${g.section}`}>
-            {g.fields.map((f) =>
-              f.single ? (
-                <Field key={f.key} label={f.label} full>
-                  <input className="admin-input" value={settings[f.key] ?? ""} onChange={(e) => set(f.key, e.target.value)} placeholder="https://… (empty = no CTA)" />
-                </Field>
-              ) : (
+            {g.fields.map((f) => {
+              const key = f.single ? f.key : `${f.key}.${lang}`;
+              const hint = f.hint ? <p className="text-[11px] text-muted mt-1 leading-snug">{f.hint}</p> : null;
+              if (f.single)
+                return (
+                  <Field key={f.key} label={f.label} full>
+                    <input
+                      className="admin-input"
+                      value={settings[f.key] ?? ""}
+                      onChange={(e) => set(f.key, e.target.value)}
+                      placeholder={f.key.endsWith("show") ? "blank = visible, 0 = hidden" : "https://… (empty = no CTA)"}
+                    />
+                    {hint}
+                  </Field>
+                );
+              if (f.multiline)
+                return (
+                  <Field key={f.key} label={f.label} full>
+                    <textarea
+                      className="admin-input"
+                      rows={6}
+                      value={settings[key] ?? ""}
+                      onChange={(e) => set(key, e.target.value)}
+                      placeholder="Khaali = code ka default text"
+                    />
+                    {hint}
+                  </Field>
+                );
+              return (
                 <Field key={f.key} label={f.label} full>
                   <input
                     className="admin-input"
-                    value={settings[`${f.key}.${lang}`] ?? ""}
-                    onChange={(e) => set(`${f.key}.${lang}`, e.target.value)}
+                    value={settings[key] ?? ""}
+                    onChange={(e) => set(key, e.target.value)}
                     placeholder="Default text (empty = default)"
                   />
+                  {hint}
                 </Field>
-              )
-            )}
+              );
+            })}
           </Group>
         ))}
 

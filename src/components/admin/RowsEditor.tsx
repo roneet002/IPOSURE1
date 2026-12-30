@@ -254,5 +254,39 @@ export function compactDetail(input: Record<string, unknown>): Record<string, un
   const faqs = rows("faqs", ["q", "a"]);
   if (faqs) out.faqs = faqs;
 
+  // "Kahan dikhega": sirf chhupe hue ids ki non-empty list hi JSON me jati he.
+  const hide = input.hide as Record<string, unknown> | undefined;
+  if (hide) {
+    const cleaned: Record<string, string[]> = {};
+    for (const g of ["home", "detail", "table"] as const) {
+      const raw = hide[g];
+      const ids = Array.isArray(raw) ? raw.map((x) => String(x).trim()).filter(Boolean) : [];
+      if (ids.length) cleaned[g] = ids;
+    }
+    if (Object.keys(cleaned).length) out.hide = cleaned;
+  }
+
+  // Detail page ka per-IPO copy: hero + fixed labels (block 10).
+  const hero = input.hero as Record<string, unknown> | undefined;
+  if (hero) {
+    const obj: Record<string, string> = {};
+    for (const k of ["eyebrow", "title", "sub"]) {
+      const s = str(hero[k]);
+      if (s) obj[k] = s;
+    }
+    if (Object.keys(obj).length) out.hero = obj;
+  }
+  const labels = input.labels as Record<string, unknown> | undefined;
+  if (labels) {
+    const obj: Record<string, string> = {};
+    for (const k of ["related", "performance", "issuePrice", "listingPrice", "listingGain", "currentPrice", "exchange"]) {
+      const s = str(labels[k]);
+      if (s) obj[k] = s;
+    }
+    if (Object.keys(obj).length) out.labels = obj;
+  }
+  const rc = Number(input.relatedCount);
+  if (Number.isFinite(rc) && rc > 0) out.relatedCount = Math.min(6, Math.round(rc));
+
   return out;
 }

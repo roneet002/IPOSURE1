@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { CalendarEvent, IpoStatus } from "@/lib/types";
+import type { SurfaceGroup } from "@/lib/surfaces";
 import { monthName, fmtDateShort, fmtPrice, localeTag } from "@/lib/format";
 import SectionHeading from "./SectionHeading";
 import { useSectionText } from "./SettingsContext";
@@ -28,15 +29,20 @@ const STATUS_PILL: Record<IpoStatus, string> = {
  * Section 7 — IPO Calendar: cream event-cells wala month grid + legend + note line.
  * Month switch /api/public/calendar se fetch hota he.
  * Kisi bhi date par click karne se neeche us din ke IPOs ki full detail panel khulti he.
+ *
+ * `surface` = calendar kahan baithe he (home section ya /calendar page) — month fetch me bhi
+ * wahi "Kahan dikhega" filter lage, isliye surface param API tak jata he.
  */
 export default function IpoCalendar({
   initialYear,
   initialMonth,
   initialDays,
+  surface = "home",
 }: {
   initialYear: number;
   initialMonth: number;
   initialDays: Days;
+  surface?: SurfaceGroup;
 }) {
   const t = useTranslations();
   const to = useTranslations("one");
@@ -56,7 +62,7 @@ export default function IpoCalendar({
     }
     let cancelled = false;
     setLoading(true);
-    fetch(`/api/public/calendar?year=${year}&month=${month}`)
+    fetch(`/api/public/calendar?year=${year}&month=${month}&surface=${surface}`)
       .then((r) => r.json())
       .then((data) => {
         if (!cancelled) {
@@ -69,7 +75,7 @@ export default function IpoCalendar({
     return () => {
       cancelled = true;
     };
-  }, [year, month, initialYear, initialMonth, initialDays]);
+  }, [year, month, initialYear, initialMonth, initialDays, surface]);
 
   const firstDay = new Date(year, month - 1, 1);
   const startOffset = (firstDay.getDay() + 6) % 7; // Monday-first
@@ -137,7 +143,7 @@ export default function IpoCalendar({
           ))}
         </div>
 
-        <div className={`mt-4 grid grid-cols-7 gap-2.5 ${loading ? "opacity-50 pointer-events-none" : ""}`}>
+        <div className={`mt-4 grid grid-cols-7 gap-1.5 sm:gap-2.5 ${loading ? "opacity-50 pointer-events-none" : ""}`}>
           {Array.from({ length: startOffset }).map((_, i) => (
             <span key={`e${i}`} />
           ))}
@@ -151,22 +157,34 @@ export default function IpoCalendar({
                 type="button"
                 onClick={() => setPicked(day)}
                 aria-pressed={isSel}
-                aria-label={`${day} ${monthLabel}`}
-                className={`min-h-[92px] rounded-lg border p-2.5 text-left transition cursor-pointer ${
+                aria-label={
+                  `${day} ${monthLabel}` +
+                  (evs.length ? ` — ${evs.map((e) => `${t(`calendar.${e.event_type}`)} ${e.ipo_name}`).join(", ")}` : "")
+                }
+                className={`min-h-[56px] overflow-hidden rounded-lg border p-1.5 text-left transition cursor-pointer sm:min-h-[92px] sm:p-2.5 ${
                   evs.length ? "border-cta bg-[#fef9c3]" : "border-[#fde68a] bg-[#fafaf9] hover:bg-[#fefce8]"
                 } ${isSel ? "ring-2 ring-brand" : ""}`}
               >
-                <span className="text-[13px] font-extrabold text-ink">
-                  {day} {monthShort}
+                <span className="block text-[12px] font-extrabold text-ink break-words sm:text-[13px]">
+                  {day}
+                  <span className="hidden sm:inline"> {monthShort}</span>
                 </span>
-                {evs.slice(0, 2).map((ev, i2) => (
-                  <span key={i2} className="mt-1.5 flex items-start gap-1.5">
-                    <span className={`mt-[3px] h-2.5 w-2.5 shrink-0 rounded-full ${EVENT_COLORS[ev.event_type]}`} aria-hidden />
-                    <span className="text-[11px] font-semibold leading-tight text-[#444]">
-                      {t(`calendar.${ev.event_type}`)}: {ev.ipo_name.split(" ")[0]}
+                {/*
+                  Round 11 (mobile): 7-column grid ka cell ~44px hota he — usme
+                  "Open: FreshKart" likhne se text ek-akshar-per-line tootata tha, isliye
+                  phone par sirf colour-dot (legend neeche hi he) aur poora label `sm` se
+                  upar. Din par click karne wala selected-day card poora naam deta he.
+                */}
+                <div className="mt-1.5 flex flex-wrap items-center gap-1 sm:block">
+                  {evs.slice(0, 2).map((ev, i2) => (
+                    <span key={i2} className="flex items-start gap-1 sm:mt-1.5 sm:gap-1.5">
+                      <span className={`mt-[3px] h-2 w-2 shrink-0 rounded-full sm:h-2.5 sm:w-2.5 ${EVENT_COLORS[ev.event_type]}`} aria-hidden />
+                      <span className="hidden min-w-0 break-words text-[11px] font-semibold leading-tight text-[#444] sm:inline">
+                        {t(`calendar.${ev.event_type}`)}: {ev.ipo_name.split(" ")[0]}
+                      </span>
                     </span>
-                  </span>
-                ))}
+                  ))}
+                </div>
               </button>
             );
           })}

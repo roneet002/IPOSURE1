@@ -75,6 +75,32 @@ export interface IpoDetail {
   registrarContact?: { name: string; phone: string; email: string; website: string; address: string };
   /** Per-IPO FAQ accordion. */
   faqs?: { q: string; a: string }[];
+  /**
+   * Detail page ka hero copy (admin block 10). Na bhara ho to default:
+   * industry / "<name> IPO" / about ka plain text.
+   */
+  hero?: { eyebrow?: string; title?: string; sub?: string };
+  /**
+   * Detail page ke fixed labels ke per-IPO overrides (admin block 10) — bhara hua value
+   * message JSON ke default ko beat karta he.
+   */
+  labels?: {
+    related?: string;
+    performance?: string;
+    issuePrice?: string;
+    listingPrice?: string;
+    listingGain?: string;
+    currentPrice?: string;
+    exchange?: string;
+  };
+  /** Related IPOs strip me kitne cards dikhenge (default 3, 1-6). */
+  relatedCount?: number;
+  /**
+   * "Kahan dikhega" (admin block 0) — sirf chhupe hue surface ids yahan likhte he,
+   * group-wise. Ids ka registry + labels `src/lib/surfaces.ts` me he.
+   * Undefined / khaali = IPO har surface par dikhta he (purani rows ka behavior).
+   */
+  hide?: { home?: string[]; detail?: string[]; table?: string[] };
 }
 
 export interface Ipo {
@@ -206,6 +232,8 @@ export interface CalendarEvent {
   close_date?: string | null;
   allotment_date?: string | null;
   listing_date?: string | null;
+  /** Event ke IPO ka detail_json — "Kahan dikhega" (calendar) visibility filter ke liye. */
+  detail?: IpoDetail | null;
 }
 
 export interface TimelineStep {

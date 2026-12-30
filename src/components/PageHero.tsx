@@ -26,17 +26,20 @@ export default async function PageHero({
   let finalEyebrow = eyebrow;
   let finalTitle = title;
   let finalSubtitle = subtitle;
+  // Breadcrumb ka pehla crumb: misc.pageHeroHome → settings ka site_name → "MoneyNaama".
+  let homeCrumb = "MoneyNaama";
+  const s = await getCachedSettings();
   if (secKey && locale) {
-    const s = await getCachedSettings();
     finalEyebrow = pickLocale(s, `${secKey}.eyebrow`, locale) || eyebrow;
     finalTitle = pickLocale(s, `${secKey}.title`, locale) || title;
     finalSubtitle = pickLocale(s, `${secKey}.sub`, locale) || subtitle;
   }
+  homeCrumb = pickLocale(s, "misc.pageHeroHome", locale ?? "") || pickLocale(s, "site_name", locale ?? "") || homeCrumb;
   return (
     <section className="bg-cream border-b border-cline">
       <div className="container-site py-8 sm:py-10">
         <nav className="text-[11px] font-bold text-goldink mb-3" aria-label="Breadcrumb">
-          <Link href="/" className="hover:text-brand">MoneyNaama</Link>
+          <Link href="/" className="hover:text-brand">{homeCrumb}</Link>
           {parent && (
             <>
               <span className="mx-1.5">/</span>

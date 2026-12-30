@@ -17,7 +17,7 @@ import { RichText } from "./Markdown";
  */
 export default async function Footer({ settings, locale }: { settings: Record<string, string>; locale: string }) {
   const loc: Locale = normalizeLocale(locale) ?? "en";
-  const [content, tools] = await Promise.all([getSiteContent(), getTools()]);
+  const [content, tools] = await Promise.all([getSiteContent(loc), getTools()]);
   const siteName = pickLocale(settings, "site_name", locale) || "MoneyNaama";
   const description =
     pickLocale(settings, "seo_description", locale) ||
@@ -39,18 +39,25 @@ export default async function Footer({ settings, locale }: { settings: Record<st
     label: translateToolName(loc, tool.slug, tool.name),
   }));
 
-  const companyPages = [
-    { href: "/about", label: "About Us" },
-    { href: "/contact", label: "Contact Us" },
-  ];
-
-  const guidePages = [
-    { href: "/basics", label: "IPO Basics" },
-    { href: "/glossary", label: "Glossary" },
-    { href: "/faq", label: "FAQ" },
-    { href: "/privacy", label: "Privacy Policy" },
-    { href: "/terms", label: "Terms of Use" },
-  ];
+  // Footer ke column links bhi admin se: Settings → Site copy → "Company column links" /
+  // "Guides & Policies links" (har line `Label | /path`). Khaali = neeche ke defaults.
+  const adminCompanyLinks = contentLinks(content["footer.companyLinks"]);
+  const adminGuideLinks = contentLinks(content["footer.guidesLinks"]);
+  const companyPages = adminCompanyLinks.length
+    ? adminCompanyLinks
+    : [
+        { href: "/about", label: "About Us" },
+        { href: "/contact", label: "Contact Us" },
+      ];
+  const guidePages = adminGuideLinks.length
+    ? adminGuideLinks
+    : [
+        { href: "/basics", label: "IPO Basics" },
+        { href: "/glossary", label: "Glossary" },
+        { href: "/faq", label: "FAQ" },
+        { href: "/privacy", label: "Privacy Policy" },
+        { href: "/terms", label: "Terms of Use" },
+      ];
 
   // Category-wise directory links (user brief: "ipo by year, ipo by sector" footer me).
   // Facets DB se aate hain, isliye har link hamesha ek real filter hai — dead links nahi bante.

@@ -135,6 +135,25 @@ purana content bahal, blank → `null`, invalid/oversized → 400 (DB row untouc
 - Naya label key `one.viewDetails`; dead keys (`cardView`, `cardApply`, `checkBtn`, `ddApps`,
   `ipoDetail.aboutTitle`) chaaron locales se remove.
 
+### Round 11 (2026-12-30) — mobile rules + "har label admin se" + ek-page IPO admin
+
+- **Mobile (`<640px`)**: `.tbl-y` cells compact (th 9.5px / td 11.5px, pad 5-7px) — unlayered,
+  isliye component utilities ko bhi dabate hain; desktop untouched.
+- **KV rows**: `.kv-row/.kv-k/.kv-v` — value ki `max-w-[52%]` + label `min-w-0 flex-1`.
+  (Pehle `shrink-0` value ki wajah se label column 3px tak sikud kar letters me toot ta.)
+- **`.scroll-hint` + `TableSwipeHint`**: swipe instruction sirf scrollable wrapper par, end par
+  auto-hide, `sticky left-0` se wrapper ke andar bhi chipka rehta he.
+- **Copy override chain** (sab Admin → Settings → `settings` table): `sec.*` hero/section/show,
+  `msg.<group>.<key>[.<locale>]` → next-intl (depth ≤4, koi bhi `t()` label),
+  `getSiteContent()` CONTENT (footer / tools / news pills / misc), `calc.*` (rate card, slabs,
+  sample figures). `content-manifest.ts` (12 groups) hi admin form ka source he.
+- **Admin → IPOs → Edit** = ek page, 0–11 blocks; block 0 **"Kahan dikhega"** 3 groups ke
+  checkboxes (`src/lib/surfaces.ts` registry: home / detail / table).
+  `detail_json.hide.{home,detail,table}` me sirf *chhupaye* id jaate hain → purani rows
+  bina migration ke sab jagah dikhti hain; public side `visibleOn(list, group, surface)` filter karta he.
+- Status (upcoming/open/closed/listed) dates se derive — `src/lib/ipo-status.ts` (pure, server
+  + admin dono wahi padhte hain).
+
 ## Section heading pattern
 
 `SectionHeading { title, subtitle, right }` — red 3px left bar + Title (17px extrabold) +

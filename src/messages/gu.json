@@ -299,7 +299,11 @@
     },
     "contact": {
       "title": "MoneyNaama નો સંપર્ક કરો",
-      "subtitle": "પ્રશ્ન, ફીડબેક અથવા સૂચન — અમને લખો."
+      "subtitle": "પ્રશ્ન, ફીડબેક અથવા સૂચન — અમને લખો.",
+      "emailTitle": "અમને ઈમેલ કરો",
+      "emailNote": "પ્રશ્ન, ફીડબેક અથવા સુધારો — સીધું ઈમેલ કરો. અમે સામાન્ય રીતે જવાબ આપીએ છીએ.",
+      "followTitle": "અમને ફોલો કરો",
+      "faqLink": "FAQ વાંચો →"
     },
     "privacy": {
       "title": "પ્રાઇવસી પોલિસી",
@@ -413,6 +417,7 @@
     "colRonw": "RoNW",
     "colRevenue": "આવક (કરોડમાં)",
     "peersNote": "સમકક્ષ આંકડા સૂચનાત્મક છે અને ફક્ત શૈક્ષણિક ઉદ્દેશ્ય માટે છે. ડેટા DRHP / RHP પરથી લેવાયો છે.",
+    "swipeHint": "દરેક કૉલમ જોવા માટે જમણી બાજુ સ્વાઇપ કરો.",
     "contactTitle": "સંપર્ક વિગતો",
     "regContactTitle": "રજિસ્ટ્રાર સંપર્ક વિગતો",
     "cPhone": "ફોન",
@@ -421,7 +426,14 @@
     "cAddress": "સરનામું",
     "faqTitle": "{name} IPO - વારંવારના પ્રશ્નો",
     "faqSub": "જવાબ જોવા માટે કોઈપણ પ્રશ્ન પર ક્લિક કરો.",
-    "updatedPill": "અપડેટ {at} IST"
+    "updatedPill": "અપડેટ {at} IST",
+    "perfIssuePrice": "ઇશ્યુ કિંમત",
+    "perfListingPrice": "લિસ્ટિંગ કિંમત",
+    "perfListingGain": "લિસ્ટિંગ નફો",
+    "perfCurrentPrice": "વર્તમાન કિંમત",
+    "relatedTitle": "સંબંધિત IPO",
+    "heroParent": "IPO",
+    "venueLabel": "લિસ્ટિંગ એક્સચેન્જ"
   },
   "applyGuide": {
     "eyebrow": "શીખો • અરજી",
@@ -493,6 +505,7 @@
     "tba": "—",
     "tbaFull": "જાહેર થવાનું બાકી",
     "noRows": "કોઈ IPO મળ્યું નથી.",
+    "swipeHint": "દરેક કૉલમ જોવા માટે જમણી બાજુ સ્વાઇપ કરો.",
     "colName": "IPO નામ",
     "colDates": "DATE",
     "colPrice": "કિંમત બેન્ડ",

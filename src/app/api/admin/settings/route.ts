@@ -2,7 +2,7 @@ import { withApi } from "@/lib/api-helpers";
 import { NextRequest } from "next/server";
 import { fail, ok, readBody, requireAuth } from "@/lib/api-helpers";
 import { query } from "@/lib/db";
-import { SECTION_KEY_RE } from "@/lib/content-manifest";
+import { SECTION_KEY_RE, CONTENT_KEY_RE } from "@/lib/content-manifest";
 import { APP_LOCALES } from "@/lib/locales";
 
 export const dynamic = "force-dynamic";
@@ -49,7 +49,7 @@ async function PUT_handler(req: NextRequest) {
     return fail("Invalid JSON body");
   }
   for (const key of Object.keys(body)) {
-    const allowedKey = ALLOWED.has(key) || SECTION_KEY_RE.test(key);
+    const allowedKey = ALLOWED.has(key) || SECTION_KEY_RE.test(key) || CONTENT_KEY_RE.test(key);
     if (allowedKey && body[key] !== undefined) {
       await query(
         `INSERT INTO settings (skey, sval) VALUES (:k,:v)

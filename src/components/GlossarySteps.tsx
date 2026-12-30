@@ -4,7 +4,9 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { GlossaryTerm } from "@/lib/types";
+import { parseSlugList } from "@/lib/switches";
 import { NewChip } from "./SectionHeading";
+import { useSettings } from "./SettingsContext";
 
 /** Reference jaisa curated chip order (GMP-free brand rule — koi GMP chip nahi). */
 const CURATED = [
@@ -31,9 +33,12 @@ const CURATED = [
  */
 export default function GlossarySteps({ terms }: { terms: GlossaryTerm[] }) {
   const t = useTranslations("one");
-  const picked = CURATED.map((slug) => terms.find((x) => x.slug === slug)).filter(
-    (x): x is GlossaryTerm => Boolean(x)
-  );
+  const settings = useSettings();
+  // Chip order Admin → Settings → "Home Glossary chips" (`glossary.curated`); khaali = CURATED.
+  const adminOrder = parseSlugList(settings["glossary.curated"]);
+  const picked = (adminOrder.length ? adminOrder : CURATED).map((slug) =>
+    terms.find((x) => x.slug === slug)
+  ).filter((x): x is GlossaryTerm => Boolean(x));
   const chips = picked.length >= 6 ? picked : terms.slice(0, 12);
   const [sel, setSel] = useState(0);
   const active = chips[Math.min(sel, chips.length - 1)] ?? null;

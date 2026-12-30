@@ -563,6 +563,97 @@ and then view details ka button"; "and then push kar do sab kuch".
 - **Untested**: `next build --webpack` is round ke baad (round 9 ka exit 0 he; is round me sirf
   components/messages change hue); mobile viewport par line-clamp rendering; Hostinger deploy.
 
+## 2026-12-30 — Round 11: mobile fixes + "kuch bhi hardcode nahi" + single-page IPO admin (#98, #99, #100) (IPOSURE1)
+
+User brief: "mobile view me bahut jagah par UI break ho rakha he … reference screenshot attached";
+"push karne ke baad make sure karke batana ki jitni bhi chiz UI par dikh rahi he sabka admin me
+provision he naa, kuch bhi hardcode toh nahi he … admin me provision banao";
+"ipo ka admin page aisa hona chahiye ki sare fields 1 hi page par … wahi se main sabhi section me
+ipo ko dikha saku ki woh upcoming he ya list ho chuka he … aur wahi se sabhi section me — home page,
+detail page, koi other page ki table — jaha jaha woh section he waha waha dikh jaaye".
+
+### #98 — mobile (370px) breakage
+
+- `globals.css`: `<640px` par `.tbl-y` cells compact (th 9.5px/6px pad, td 11.5px/7px pad) —
+  unlayered rules, isliye component ke `px-3` / `text-[12.5px]` utilities ko bhi override karte
+  hain. Desktop par zero change.
+- `.kv-row / .kv-k / .kv-v` classes: value span ki **52% cap** + label `min-w-0 flex-1`.
+  Root cause tha `shrink-0` value + no min-width label → 370px par label column min-content (3px)
+  tak sikud kar "T o t a l   i s s u e" ban raha tha. IPO Details, Valuations, Deep-Dive tabs isi
+  par aate hain.
+- Naya `TableSwipeHint.tsx` + `.scroll-hint`: "swipe →" hint sirf tab dikhta he jab
+  `.overflow-x-auto` wrapper sach me scrollable he, aur scroll end par khud hide ho jata he
+  (`sticky left-0`, isliye wrapper ke andar bhi chipka rehta he).
+- Long-string guards (`break-words` / `break-all` / `min-w-0`) + grid→stack breakpoints
+  header, topbar, hero, calendar, performance, detail blocks aur tables me.
+
+### #99 — nothing hardcoded (admin override chain)
+
+Ek hi `settings` table, 4 override layers — sab Admin → Settings se:
+
+1. `sec.page.<id>.*` / `sec.home.<id>.*` — page hero (title/sub/eyebrow), section body, CTA,
+   aur `…​.show = 0` se pura section hide.
+2. `msg.<group>.<key>[.<locale>]` — ab **arbitrary depth (≤4) + per-locale suffix**, `i18n/request.ts`
+   me next-intl messages me merge hota he. Yani site ka **koi bhi `t()` label** — nested
+   `pages.contact.emailTitle` jaisa bhi — admin se badalta he.
+3. `getSiteContent()` CONTENT map — footer, tools, news category pills, misc UI strings.
+4. `calc.*` — rate card, tax slabs, calculator sample figures.
+
+Is round me jo naya/juka:
+
+- `msg.*` deep-merge (`setPath`, immutable, ≤4 segments, locale-suffix aware) — `i18n/request.ts`.
+- News category pills: `news.cat.*` / `news.short.*` ab **home cards + /news listing + detail page**
+  teeno par lagte hain (pehle sirf detail page); `NewsCard`/`NewsListing` ko `cats` prop mila
+  (async + `useTranslations` se `react-hooks/rules-of-hooks` aata, isliye prop pattern).
+- About / Privacy / Terms bodies → naya `PolicyBlocks.tsx` (`sec.page.<id>.blocks`,
+  "Heading | Body" per line) + built-in copy `fallback` array bankar code me hi rahegi.
+- Contact page labels → messages (`pages.contact.emailTitle/emailNote/followTitle/faqLink`,
+  4 locales) + `sec.page.contact.blocks` notes + `…​.cta_href`.
+- `PageHero` ka breadcrumb home-label → `misc.pageHeroHome` (fallback `site_name`).
+- 404 page → `misc.notFound` + `misc.notFoundSub` + `Go to <site_name> →`.
+- Allotment checker empty state → `misc.allotmentEmpty`; Home glossary chips ka order →
+  `glossary.curated` (comma slugs); calculator calculator-card sample figures → `calc.sample.*`.
+- `/tools` + `/tools/[slug]`: JSON-LD crumbs + parent label `nav.*` se, meta keywords →
+  `tools.page.keywords`, FAQ heading → `faq.defaultHeading`.
+- Sab keys `src/lib/content-manifest.ts` (12 groups) me registered — admin form isi se banta he.
+
+### #100 — IPO admin: ek page, 11 block, "Kahan dikhega"
+
+`src/app/admin/(panel)/ipos/[id]/page.tsx` ab **ek hi page** par 0–10 block deta he:
+0 Kahan dikhega · 1 Subscription (category bars) · 2 IPO details (KV card) · 3 Lot size + documents ·
+4 Reservation (table + pie) · 5 Subscription status (day-wise) · 6 Valuations ·
+7 Financials (grouped bar chart) · 8 Promoters / objectives / peers · 9 Contacts + FAQs ·
+10 Detail page copy (labels + hero). Status (upcoming/open/closed/listed) dates se derive hota he
+(`src/lib/ipo-status.ts`, server + admin dono isi pure module ko padhte hain).
+
+- `src/lib/surfaces.ts` = **single registry** har us jagah ka jahan ek IPO dikhta he, 3 groups me:
+  `home` (hero, open cards, upcoming, trending, highlight, subscription, allotment, calendar,
+  performance, deep-dive …), `detail` (about / subscription / financials / strengths-risks /
+  valuations / reservation / peers / objectives / contacts …), `table` (open-ipos, upcoming,
+  recently-listed, directory, calendar, performance).
+- Store: `ipos.detail_json.hide = { home:[…], detail:[…], table:[…] }` — **sirf chhupaye hue id
+  list hote hain**, isliye 16 existing rows bina migration ke "har jagah visible" rehti hain.
+  Public side `visibleOn(list, group, surface)` (client-safe `src/lib/surfaces.ts` helper) se
+  filter karta he; admin checkboxes isi registry se render hote hain — id ek jagah, label ek jagah.
+
+- **Verified**: `tsc --noEmit` exit 0; `npm test` 7/7; lint = 3 pre-existing
+  `react-hooks/set-state-in-effect` errors (baseline); dev server par live DB probe (test rows
+  `settings` me likh kar + 68s TTL): `nav.tagline`/`nav.cta`, `calc.sample.price` (SSR value 111),
+  `glossary.curated` chip order, `news.cat.ipo` home **aur** /news dono, `sec.page.about|privacy|terms.blocks`
+  heading+body, `misc.pageHeroHome` ("MN HOME" crumb), nested `msg.pages.contact.emailTitle`,
+  `faq.defaultHeading`, `tools.page.keywords`, `sec.home.s7.show=0` (s7 heading gayab, s6 intact) —
+  14/14 rows ne UI badla, phir sab rows delete kar ke defaults wapas verify kiye.
+  370px capture par detail page ke KV rows + tables overflow-free.
+- **Exclusion (hardcoded hi bacha he, jaan bujh kar)**: 14 ported calculators ke **andaruni** English
+  literals (`src/components/tools/*.tsx` — e.g. `label="Compounding frequency"`) abhi code-level
+  string hain, `t()`/settings lookup nahi. Ye ~400+ fields hain; inhe `msg.*` par laana alag round
+  hai. Bahar ka sab (calculator naam/description/heading/FAQ/rate card/tax slabs/sample figures)
+  admin-driven he.
+- **Verified (build)**: `npx next build --webpack` exit 0 (round 11 ke baad, dev server band karke)
+  — saare public + admin routes compile hue.
+- **Untested**: Hostinger deploy, aur admin browser me checkbox click-through (render + API +
+  public filter verified).
+
 ## Known deviations / notes
 
 - Dev me dono projects ka `JWT_SECRET` same hai → localhost cookie shared; production me alag karein

@@ -4,6 +4,7 @@ import { Link } from "@/i18n/navigation";
 import { buildMetadata } from "@/lib/seo";
 import { getOpenIpos, getHomeStats } from "@/lib/queries";
 import { safe } from "@/lib/safe";
+import { visibleOn } from "@/lib/surfaces";
 import PageHero from "@/components/PageHero";
 import OpenIposTable from "@/components/OpenIposTable";
 import Pager from "@/components/Pager";
@@ -38,7 +39,8 @@ export default async function OpenIposPage({
     safe(getHomeStats, { openCount: 0, topSubscription: { value: null, ipo: null }, bestListingGain: { value: null, ipo: null }, largestIssue: { value: null, ipo: null } }),
   ]);
 
-  const ipos = iposR.data;
+  // Admin → IPOs → Edit block 0: /open-ipos se chhupe gaye IPO is table me nahi aate.
+  const ipos = visibleOn(iposR.data, "table", "openIpos");
   const stats = statsR.data;
 
   return (

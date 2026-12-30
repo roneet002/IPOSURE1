@@ -113,7 +113,7 @@
     "watchlist": "वॉचलिस्ट",
     "open": "ओपन",
     "upcoming": "आगामी",
-    "listed": "लिस्टेड",
+    "listed": "सूचीबद्ध",
     "closed": "बंद"
   },
   "allotment": {
@@ -299,7 +299,11 @@
     },
     "contact": {
       "title": "MoneyNaama से संपर्क करें",
-      "subtitle": "सवाल, फीडबैक या सुझाव — हमें लिखें।"
+      "subtitle": "सवाल, फीडबैक या सुझाव — हमें लिखें।",
+      "emailTitle": "हमें ईमेल करें",
+      "emailNote": "सवाल, फीडबैक या सुधार — सीधे ईमेल करें। हम आमतौर पर जवाब देते हैं।",
+      "followTitle": "हमें फ़ॉलो करें",
+      "faqLink": "FAQ पढ़ें →"
     },
     "privacy": {
       "title": "प्राइवेसी पॉलिसी",
@@ -413,6 +417,7 @@
     "colRonw": "RoNW",
     "colRevenue": "राजस्व (करोड़ में)",
     "peersNote": "समकक्ष आँकड़े अनुमानित हैं और केवल शैक्षिक उद्देश्य के लिए हैं। डेटा DRHP / RHP से लिया गया है।",
+    "swipeHint": "हर कॉलम देखने के लिए दाईं ओर स्लाइड करें।",
     "contactTitle": "संपर्क विवरण",
     "regContactTitle": "रजिस्ट्रार संपर्क विवरण",
     "cPhone": "फ़ोन",
@@ -421,7 +426,14 @@
     "cAddress": "पता",
     "faqTitle": "{name} आईपीओ - सामान्य प्रश्न",
     "faqSub": "उत्तर देखने के लिए किसी भी प्रश्न पर क्लिक करें।",
-    "updatedPill": "अपडेट {at} IST"
+    "updatedPill": "अपडेट {at} IST",
+    "perfIssuePrice": "इश्यू मूल्य",
+    "perfListingPrice": "लिस्टिंग मूल्य",
+    "perfListingGain": "लिस्टिंग लाभ",
+    "perfCurrentPrice": "वर्तमान मूल्य",
+    "relatedTitle": "संबंधित IPO",
+    "heroParent": "IPO",
+    "venueLabel": "लिस्टिंग एक्सचेंज"
   },
   "applyGuide": {
     "eyebrow": "सीखें • आवेदन",
@@ -493,6 +505,7 @@
     "tba": "—",
     "tbaFull": "घोषित होना बाकी",
     "noRows": "कोई IPO नहीं मिला।",
+    "swipeHint": "हर कॉलम देखने के लिए दाईं ओर स्लाइड करें।",
     "colName": "IPO नाम",
     "colDates": "DATE",
     "colPrice": "कीमत बैंड",

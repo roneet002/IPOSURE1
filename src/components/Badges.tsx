@@ -44,13 +44,14 @@ export function UpcomingBadge({ ipo }: { ipo: Ipo }) {
   return <span className="tag-badge bg-[#E8F5E9] text-[#1B5E20]">{t("comingSoon")}</span>;
 }
 
+/** Status pill — label messages JSON (`badges.*`) se, admin `msg.badges.<status>` se badal sakta he. */
 export function StatusBadge({ status }: { status: Ipo["status"] }) {
-  const map: Record<Ipo["status"], [string, string]> = {
-    open: ["OPEN", "bg-[#fde3e3] text-[#d32f2f]"],
-    upcoming: ["UPCOMING", "bg-[#fff3cd] text-[#8a6d3b]"],
-    closed: ["CLOSED", "bg-[#efe7d2] text-[#6b5b33]"],
-    listed: ["LISTED", "bg-[#ddefdd] text-[#1f7a3d]"],
+  const t = useTranslations("badges");
+  const cls: Record<Ipo["status"], string> = {
+    open: "bg-[#fde3e3] text-[#d32f2f]",
+    upcoming: "bg-[#fff3cd] text-[#8a6d3b]",
+    closed: "bg-[#efe7d2] text-[#6b5b33]",
+    listed: "bg-[#ddefdd] text-[#1f7a3d]",
   };
-  const [label, cls] = map[status];
-  return <span className={`tag-badge ${cls}`}>{label}</span>;
+  return <span className={`tag-badge ${cls[status]}`}>{t(status)}</span>;
 }

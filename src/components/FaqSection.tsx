@@ -2,7 +2,8 @@ import type { ToolFaq } from "@/lib/types";
 
 /**
  * The FAQ accordion used by the rates and calculator pages (part of the ported tools suite).
- * A caller that already owns a heading row passes it in; the rest fall back to the default.
+ * A caller that already owns a heading row passes it in; the rest fall back to the default
+ * (`faq.defaultHeading` se aata he — Admin → Settings → "Calculator categories + FAQ heading").
  */
 export default function FaqSection({ faqs, heading }: { faqs: ToolFaq[]; heading?: string }) {
   if (!faqs.length) return null;

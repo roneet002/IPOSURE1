@@ -2,7 +2,7 @@ import { useTranslations, useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { NewsItem } from "@/lib/types";
 import { fmtDateShort } from "@/lib/format";
-import { NEWS_CAT, readMinutes } from "@/lib/news";
+import { NEWS_CAT, readMinutes, type NewsCats } from "@/lib/news";
 import SectionHeading from "./SectionHeading";
 import NewsThumb from "./NewsThumb";
 
@@ -10,11 +10,13 @@ import NewsThumb from "./NewsThumb";
  * Standard news card (home s8 grid + /news listing grid): thumbnail on top,
  * category pill, title, excerpt, date • read-time. Thumbnail slot hamesha
  * rehta hai — image_url na ho to NewsThumb category art dikhata hai.
+ * `cats` page se aata he (newsCats(getSiteContent(locale))) — pill label
+ * Admin → Settings → "News category labels" se override hota he.
  */
-export function NewsCard({ n }: { n: NewsItem }) {
+export function NewsCard({ n, cats = NEWS_CAT }: { n: NewsItem; cats?: NewsCats }) {
   const t = useTranslations("one");
   const locale = useLocale();
-  const cat = NEWS_CAT[n.category];
+  const cat = cats[n.category];
   return (
     <article className="card-y flex flex-col overflow-hidden">
       <Link href={`/news/${n.slug}`} tabIndex={-1} aria-hidden>
@@ -61,7 +63,15 @@ export function NewsCardCompact({ n }: { n: NewsItem }) {
 }
 
 /** Section 8 — IPO News & Updates (home): 3-card grid with thumbnails. */
-export default function NewsCards({ items, limit = 3 }: { items: NewsItem[]; limit?: number }) {
+export default function NewsCards({
+  items,
+  limit = 3,
+  cats = NEWS_CAT,
+}: {
+  items: NewsItem[];
+  limit?: number;
+  cats?: NewsCats;
+}) {
   const t = useTranslations("one");
   return (
     <section>
@@ -77,7 +87,7 @@ export default function NewsCards({ items, limit = 3 }: { items: NewsItem[]; lim
       />
       <div className="mt-4 grid gap-4 md:grid-cols-3">
         {items.slice(0, limit).map((n) => (
-          <NewsCard key={n.id} n={n} />
+          <NewsCard key={n.id} n={n} cats={cats} />
         ))}
       </div>
     </section>
