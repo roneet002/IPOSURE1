@@ -132,7 +132,7 @@ export default function PodcastSection({
                       src={`https://www.youtube.com/embed/${v.id}`}
                       title={v.title}
                       className="aspect-video w-full rounded-md border-0"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                       allowFullScreen
                       loading="lazy"
                     />
@@ -190,7 +190,7 @@ export default function PodcastSection({
                   src={`https://www.youtube.com/embed/${active.id}?autoplay=1`}
                   title={active.title}
                   className="aspect-video w-full border-0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen
                 />
               ) : (

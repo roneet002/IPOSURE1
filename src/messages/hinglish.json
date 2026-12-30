@@ -433,7 +433,13 @@
     "perfCurrentPrice": "Current price",
     "relatedTitle": "Related IPOs",
     "heroParent": "IPOs",
-    "venueLabel": "Listing venue"
+    "venueLabel": "Listing venue",
+    "finSeriesAssets": "Total Assets",
+    "finSeriesRevenue": "Total Revenue",
+    "finSeriesPat": "Profit After Tax",
+    "finSeriesNetWorth": "Net Worth",
+    "finSeriesReserves": "Reserves And Surplus",
+    "finSeriesBorrowing": "Total Borrowing"
   },
   "applyGuide": {
     "eyebrow": "SEEKHO • APPLY",

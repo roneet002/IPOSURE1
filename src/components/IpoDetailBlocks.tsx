@@ -2,6 +2,8 @@ import type { Ipo, IpoDetail } from "@/lib/types";
 import { hiddenIds } from "@/lib/surfaces";
 import { fmtDate, fmtPrice } from "@/lib/format";
 import FaqList from "./FaqList";
+import FinancialsChart from "./FinancialsChart";
+import { finSeries } from "@/lib/fin-series";
 import IpoLogo from "./IpoLogo";
 import { CategoryBadge, StatusBadge, TagBadge, UpcomingBadge } from "./Badges";
 import RichContent from "./RichContent";
@@ -43,6 +45,9 @@ const ICONS: Record<string, string> = {
   calendar: "M7 3v4M17 3v4M3 9h18M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z",
   rupee: "M6 4h12M6 9h12c3 0 5-2 5-5M6 14l8 8",
   building: "M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6",
+  clock: "M12 22a10 10 0 1 1 0-20 10 10 0 0 1 0 20zM12 7v5l3.5 2",
+  check: "M12 22a10 10 0 1 1 0-20 10 10 0 0 1 0 20zm-4.5-10.5 3 3 5.5-6.5",
+  trend: "M3 17l6-6 4 4 8-8M15 7h6v6",
 };
 
 function Ico({ name, className = "h-4 w-4" }: { name: keyof typeof ICONS | string; className?: string }) {
@@ -127,6 +132,8 @@ export function IssueCard({ ipo, locale, td, today }: { ipo: Ipo; locale: string
     [td("allotmentDate"), ipo.allotment_date],
     [td("listingDate"), ipo.listing_date],
   ];
+  /** Har lifecycle node ka apna icon — Open / Close / Allotment / Listing. */
+  const NODE_ICONS = ["calendar", "clock", "check", "trend"];
 
   return (
     <section className="card-y p-5 sm:p-6">
@@ -177,12 +184,18 @@ export function IssueCard({ ipo, locale, td, today }: { ipo: Ipo; locale: string
           return (
             <li key={label} className="min-w-0">
               <div className="flex items-center gap-2">
+                {/**
+                 * Round 12: `text-white` pehle hamesha lagta tha aur "upcoming" me
+                 * `text-muted` usse CSS order se haar jata tha → white icon white circle
+                 * par gayab (allotment/listing nodes). Ab text color branch ke saath hi
+                 * aata he, aur har node ka apna icon he (calendar/clock/check/trend).
+                 */}
                 <span
-                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-white ${
-                    done ? "bg-brand" : "border border-line bg-white text-muted"
+                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${
+                    done ? "bg-brand text-white" : "border border-line bg-white text-brand/70"
                   }`}
                 >
-                  <Ico name={i === 0 ? "calendar" : i === 3 ? "pin" : "users"} className="h-3.5 w-3.5" />
+                  <Ico name={NODE_ICONS[i] ?? "calendar"} className="h-3.5 w-3.5" />
                 </span>
                 {i < nodes.length - 1 && (
                   <span
@@ -657,88 +670,26 @@ export function ValuationsCard({ detail, name, td }: { detail: IpoDetail; name: 
 
 /* ---------------------------------------------------------------- financials */
 
-const SERIES: { key: keyof NonNullable<IpoDetail["financials"]>[number]; label: string; color: string }[] = [
-  { key: "totalAssets", label: "Total Assets", color: "#fca5a5" },
-  { key: "totalRevenue", label: "Total Revenue", color: "#dc2626" },
-  { key: "pat", label: "Profit After Tax", color: "#facc15" },
-  { key: "netWorth", label: "Net Worth", color: "#8a6d3b" },
-  { key: "reserves", label: "Reserves And Surplus", color: "#15803d" },
-  { key: "borrowing", label: "Total Borrowing", color: "#7f1d1d" },
-];
-
-/** Grouped SVG bar chart (4 periods × 6 series) — no chart library, no client JS. */
-function GroupedBars({ rows }: { rows: NonNullable<IpoDetail["financials"]> }) {
-  const W = 760;
-  const H = 300;
-  const padL = 46;
-  const padR = 10;
-  const padT = 12;
-  const padB = 34;
-  const plotW = W - padL - padR;
-  const plotH = H - padT - padB;
-  const maxVal = Math.max(1, ...rows.flatMap((r) => SERIES.map((s) => Number(r[s.key]) || 0)));
-  const step = Math.pow(10, Math.floor(Math.log10(maxVal)));
-  const top = Math.ceil(maxVal / step) * step;
-  const ticks = [0, 0.25, 0.5, 0.75, 1].map((f) => Math.round(top * f));
-  const groupW = plotW / Math.max(rows.length, 1);
-  const barW = (groupW * 0.74) / SERIES.length;
-
-  return (
-    <div className="overflow-x-auto">
-      <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full min-w-[560px]" role="img" aria-label="Financials bar chart">
-        {ticks.map((tv) => {
-          const y = padT + plotH - (tv / top) * plotH;
-          return (
-            <g key={tv}>
-              <line x1={padL} y1={y} x2={W - padR} y2={y} stroke="#f3e2b8" strokeWidth="1" />
-              <text x={padL - 6} y={y + 3.5} textAnchor="end" fontSize="10" fill="#8a6d3b">
-                {tv.toLocaleString("en-IN")}
-              </text>
-            </g>
-          );
-        })}
-        {rows.map((r, gi) => (
-          <g key={r.period}>
-            {SERIES.map((s, si) => {
-              const v = Number(r[s.key]) || 0;
-              const h = Math.max((v / top) * plotH, 0.6);
-              const x = padL + gi * groupW + groupW * 0.13 + si * barW;
-              const y = padT + plotH - h;
-              return <rect key={String(s.key)} x={x} y={y} width={barW * 0.86} height={h} rx="2" fill={s.color} />;
-            })}
-            <text
-              x={padL + gi * groupW + groupW / 2}
-              y={H - 12}
-              textAnchor="middle"
-              fontSize="10.5"
-              fontWeight="600"
-              fill="#555555"
-            >
-              {r.period}
-            </text>
-          </g>
-        ))}
-        <line x1={padL} y1={padT + plotH} x2={W - padR} y2={padT + plotH} stroke="#e6d4ae" strokeWidth="1.4" />
-      </svg>
-    </div>
-  );
-}
-
-/** Financials (In Crs.) card — legend + grouped bars + caption. */
+/**
+ * Financials (In Crs.) card — legend + grouped bars (hover tooltip) + caption.
+ * Chart client component he (`FinancialsChart.tsx`): bar par hover/tap karne par
+ * us period + series ka value tooltip me dikhta he.
+ */
 export function FinancialsCard({ detail, name, td }: { detail: IpoDetail; name: string; td: TFn }) {
   const rows = detail.financials ?? [];
   if (!rows.length) return null;
+  const series = finSeries(td);
   return (
     <Block id="financials" icon="bars" title={td("finTitle", { name })} sub={td("finUnit")}>
       <ul className="mb-4 flex flex-wrap gap-x-4 gap-y-2">
-        {SERIES.map((s) => (
+        {series.map((s) => (
           <li key={String(s.key)} className="flex items-center gap-1.5 text-[11px] font-semibold text-[#525252]">
             <span aria-hidden className="h-2.5 w-3.5 rounded-sm" style={{ background: s.color }} />
             {s.label}
           </li>
         ))}
       </ul>
-      <GroupedBars rows={rows} />
+      <FinancialsChart rows={rows} series={series} />
       <TableSwipeHint label={td("swipeHint")} />
       {detail.financialsNote ? (
         <p className="mt-4 border-t border-line pt-3 text-[11.5px] leading-relaxed text-muted break-words">

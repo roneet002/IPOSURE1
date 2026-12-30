@@ -287,6 +287,23 @@ export const SITE_COPY_GROUPS: CopyGroup[] = [
     ],
   },
   {
+    title: "Financials chart — legend + hover tooltip labels (IPO detail page)",
+    fields: [
+      { key: "msg.ipoDetail.finTitle", label: "Chart heading ({name} = company name)" },
+      { key: "msg.ipoDetail.finUnit", label: "Unit line (e.g. In Crs.)" },
+      { key: "msg.ipoDetail.finSeriesAssets", label: "Series — Total Assets" },
+      { key: "msg.ipoDetail.finSeriesRevenue", label: "Series — Total Revenue" },
+      { key: "msg.ipoDetail.finSeriesPat", label: "Series — Profit After Tax" },
+      { key: "msg.ipoDetail.finSeriesNetWorth", label: "Series — Net Worth" },
+      { key: "msg.ipoDetail.finSeriesReserves", label: "Series — Reserves And Surplus" },
+      {
+        key: "msg.ipoDetail.finSeriesBorrowing",
+        label: "Series — Total Borrowing",
+        hint: "Ye 6 labels legend aur bar-tooltip dono me lagte hain (IPO detail page ka Financials chart).",
+      },
+    ],
+  },
+  {
     title: "Home Glossary chips + calculator sample figures",
     fields: [
       {

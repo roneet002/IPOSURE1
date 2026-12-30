@@ -154,6 +154,18 @@ purana content bahal, blank → `null`, invalid/oversized → 400 (DB row untouc
 - Status (upcoming/open/closed/listed) dates se derive — `src/lib/ipo-status.ts` (pure, server
   + admin dono wahi padhte hain).
 
+### Round 12 (2026-12-30) — financials tooltip + lifecycle icons
+
+- **Financials chart = interactive**: bar hover/tap par tooltip (period + series colour box +
+  value `1,370.71` format). Client component `FinancialsChart.tsx`; series + labels
+  `src/lib/fin-series.ts` se (server legend aur client chart ek hi source). Rule yaad rakhein:
+  `"use client"` file se function export karke server se call nahi karte, aur `t()` jaisa
+  function client prop me pass nahi hota — resolved data bhejte hain.
+- **Lifecycle stepper (detail page top)**: 4 alag icons — Open `calendar`, Close `clock`,
+  Allotment `check`, Listing `trend`. Done = `bg-brand text-white`, Upcoming =
+  `bg-white text-brand/70` (color hamesha branch ke saath, warna white-on-white icon gayab).
+- YouTube iframe `allow` me `web-share` nahi (Chrome usese recognize nahi karta).
+
 ## Section heading pattern
 
 `SectionHeading { title, subtitle, right }` — red 3px left bar + Title (17px extrabold) +

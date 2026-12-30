@@ -654,6 +654,49 @@ Is round me jo naya/juka:
 - **Untested**: Hostinger deploy, aur admin browser me checkbox click-through (render + API +
   public filter verified).
 
+## 2026-12-30 — Round 12: Financials chart hover tooltip + lifecycle icons + console sweep (IPOSURE1)
+
+User brief: "candle ke upar mouse le jaane par uska value dikhta he (reference: 31-Mar-25 /
+Total Revenue: 1,370.71) — ye same chiz hamare IPO detail page ke digital financials wale section
+me bhi hona chahiye"; "top section me open/close/allotment/listing date me allotment aur listing
+date ka icon hat gaya he woh sahi karo"; "console me error aati ho toh resolve karo";
+"moneynaama remote ko moneynaamaipo account se push kar do taaki uat par latest changes dikhein".
+
+- **Financials chart tooltip** — naya `src/components/FinancialsChart.tsx` (client) +
+  `src/lib/fin-series.ts` (pure lib). Bar/column par hover (touch par tap) se dark tooltip:
+  pehli line = period (`31-Mar-25`), doosri line = series colour box + `Total Revenue: 348.00`
+  (₹ Cr, Indian grouping, 2 decimals). Har series ka full-height transparent hit rect he, isliye
+  chhoti candle exactly target karna nahi padta; hovered bar outline + baaki bars 55% opacity;
+  tooltip left/right edge par clamp (`translate(-10% / -50% / -90%)`) aur unchi candle par andar
+  flip ho jata he.
+  - Series labels ab code me hardcoded nahi: `FIN_SERIES` ke `labelKey` → `messages.ipoDetail.finSeries*`
+    (6 keys × 4 locales) → Admin → Settings → **"Financials chart — legend + hover tooltip labels"**
+    group (`msg.ipoDetail.finSeries*`, `msg.ipoDetail.finTitle`, `msg.ipoDetail.finUnit`).
+  - Pehla attempt fail hua tha: `finSeries()` ko `"use client"` file se export karne par server se
+    call nahi ho sakta tha, aur `td` function client prop ban kar nahi ja sakta tha — isliye
+    definitions `src/lib/fin-series.ts` me move huin aur page resolved `series` array pass karta he.
+- **Lifecycle stepper icons (detail page top)** — root cause: node circle par `text-white`
+  hamesha lagta tha; "Upcoming" state me `text-muted` CSS order se haar jata tha → **white icon
+  white circle par gayab** (isliye sirf allotment + listing nodes ke icons "hat gaye" lag rahe the,
+  open/close done hone par dikh rahe the). Ab text color branch ke saath (`bg-brand text-white` /
+  `border border-line bg-white text-brand/70`), aur har node ka apna icon:
+  Open `calendar` · Close `clock` · Allotment `check` · Listing `trend` (3 naye ICONS entries).
+  Poore src me `text-white`+`bg-white` wala aur koi jagah nahi bacha (grep se verify).
+- **Console** — YouTube iframe `allow` me se `web-share` hataya (2 jagah, `PodcastSection.tsx`):
+  Chrome "Unrecognized feature: 'web-share'" warn karta tha. Home/podcast/tools/detail pages par
+  ab koi error nahi; bache hue do entries dev-only framework output hain (React DevTools info,
+  `[HMR] connected`) aur ek CSS-preload warn jo Next.js dev server khud emit karta he
+  (hamare code me koi manual `<link rel=preload>` nahi — grep verified).
+
+- **Verified**: `tsc --noEmit` exit 0; `npm test` 7/7; lint = 3 pre-existing errors (baseline,
+  tmp-ui delete karne ke baad); browser DOM probe — 24 hit rects, hover → `31-Mar-25 | Total
+  Revenue: 348.00`, right-edge bar par `translate(-90%, …)` clamp, pointerout par tooltip clear;
+  4 stepper nodes ke computed colors ab bg se alag (upcoming nodes par bhi icon visible);
+  `msg.ipoDetail.finSeriesRevenue = "ADMIN TEST Revenue"` likhne par legend + tooltip dono me wahi
+  aaya, row delete karne par "Total Revenue" wapas.
+- **Untested**: Hostinger redeploy (uske baad hi uat par dikhega), aur real mouse se hover
+  (in-app browser me synthetic pointer events se verify kiya he).
+
 ## Known deviations / notes
 
 - Dev me dono projects ka `JWT_SECRET` same hai → localhost cookie shared; production me alag karein

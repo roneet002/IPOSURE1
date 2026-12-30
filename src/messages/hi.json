@@ -433,7 +433,13 @@
     "perfCurrentPrice": "वर्तमान मूल्य",
     "relatedTitle": "संबंधित IPO",
     "heroParent": "IPO",
-    "venueLabel": "लिस्टिंग एक्सचेंज"
+    "venueLabel": "लिस्टिंग एक्सचेंज",
+    "finSeriesAssets": "कुल परिसंपत्तियाँ",
+    "finSeriesRevenue": "कुल राजस्व",
+    "finSeriesPat": "कर-पश्चात् लाभ",
+    "finSeriesNetWorth": "कुल मूल्य",
+    "finSeriesReserves": "संचय एवं अधिशेष",
+    "finSeriesBorrowing": "कुल उधार"
   },
   "applyGuide": {
     "eyebrow": "सीखें • आवेदन",
