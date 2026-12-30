@@ -55,6 +55,7 @@ CREATE TABLE IF NOT EXISTS ipos (
   rating          DECIMAL(3,1)  NULL,                -- deep-dive: MoneyNaama score /5
   strengths       TEXT          NULL,                -- deep-dive: newline-separated strengths
   risks           TEXT          NULL,                -- deep-dive: newline-separated risks
+  detail_json     LONGTEXT      NULL,                -- detail-page blocks (JSON: subscription, keyValues, lots, documents, reservation, statusDays, applications, valuations, financials, promoters, objectives, peers, contacts, faqs)
   open_date       DATE NULL,
   close_date      DATE NULL,
   allotment_date  DATE NULL,

@@ -93,6 +93,35 @@ join-channels card, 4 link columns, Free Tools strip, legal disclaimer blocks, c
     strip, `FooterDisclaimer` (statutory disclaimer + data sources + market risk), copyright line
 13. `ScrollTopButton` — fixed bottom-right red circle (scroll > 400 → show, click → top)
 
+### Round 9 (2026-12-30) — IPO detail page + admin detail_json
+
+**Detail page (`/[locale]/ipo/[slug]`)** — `src/components/IpoDetailBlocks.tsx`, sab blocks
+`ipos.detail_json` se, koi chart library / client JS nahi:
+
+- Header: breadcrumb + H1 + intro line + "Updated … IST" pill; right rail me issue card
+  (logo, Mainboard/●Closed pills, `₹14,820 (260 Shares)` MINIMUM INVESTMENT) + 6-meta row
+  (IPO DATES / PRICE BAND / ISSUE SIZE / LOT SIZE / LISTING / LISTING AT) + 4-node stepper.
+- Anchor tab pills: Subscription | IPO Details | Lot Size | Reservation | Financials | Valuations
+  (GMP tab nahi — GMP-free brand rule). Har block `scroll-mt-24` taaki sticky header na chhupaye.
+- Charts pure SVG: `Pie` (`pieArcs()` se cumulative sweep) aur `GroupedBars`
+  (760×300 viewBox, padL 46 / padR 10 / padT 12 / padB 34, `top = ceil(max/step)*step`,
+  ticks 0/.25/.5/.75/1, 6 series × 4 periods) — bars plot area ke andar (verified: minY 18.9,
+  baseline 266).
+- Neeche: About, Promoters + Pre/Post chips + Issue Objectives, Peers Comparison, Strengths &
+  Risks, Contact + Registrar contact, FAQ accordion, Related IPOs.
+- **Rule**: block DB me na ho → section hide; block he par value missing → `—` (slot kabhi
+  hide nahi karte). Round-8 ke Fact grids fallback bane hue hein (detail_json khaali ho to).
+
+**Home `IpoDeepDive`** — 8 tabs (About / Subscription / Financials / Strengths vs Risks /
+Valuation / Reservation / Peers / Objectives); naye 4 tabs wahi `detail_json` data compact form
+me use karte hain. Tab pills `aria-pressed`, selector pills me "AAJ BAND" badge.
+
+**Admin → IPOs → Edit → "IPO Detail Page"** — 9 groups ke repeatable row editors
+(`src/components/admin/RowsEditor.tsx`): nested paths (`valuations.earnings`) + flat object
+blocks (`applications`, `companyContact`, `registrarContact`); save par `compactDetail()` blank
+rows drop karta hai. `mergeDetailJson()` (POST + PUT) teen case ensure karta hai: key absent →
+purana content bahal, blank → `null`, invalid/oversized → 400 (DB row untouched).
+
 ## Section heading pattern
 
 `SectionHeading { title, subtitle, right }` — red 3px left bar + Title (17px extrabold) +

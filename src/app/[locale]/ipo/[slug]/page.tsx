@@ -5,12 +5,28 @@ import { Link } from "@/i18n/navigation";
 import { buildMetadata } from "@/lib/seo";
 import { getIpoBySlug, getTimeline, getOpenIpos, getUpcomingIpos } from "@/lib/queries";
 import { safe } from "@/lib/safe";
-import { fmtPrice, fmtPct, fmtDate } from "@/lib/format";
+import { fmtPrice, fmtPct, fmtDate, fmtDateTime, todayISTKey } from "@/lib/format";
 import { stripHtml } from "@/lib/richtext";
 import RichContent from "@/components/RichContent";
 import PageHero from "@/components/PageHero";
 import IpoLogo from "@/components/IpoLogo";
-import { CategoryBadge, StatusBadge, UpcomingBadge, TagBadge } from "@/components/Badges";
+import {
+  ContactCards,
+  DetailTabs,
+  DocumentsCard,
+  FinancialsCard,
+  IpoFaqsCard,
+  IpoKeyValues,
+  IssueCard,
+  LotSizeCard,
+  PeersCard,
+  PromoterObjectivesCard,
+  ReservationCard,
+  SubscriptionDetails,
+  SubscriptionStatusCard,
+  ValuationsCard,
+  availableSections,
+} from "@/components/IpoDetailBlocks";
 import JsonLd from "@/components/JsonLd";
 
 export async function generateMetadata({
@@ -34,7 +50,7 @@ function Fact({ label, value }: { label: string; value: string }) {
   return (
     <div className="card p-4">
       <p className="text-[11px] font-extrabold tracking-widest text-muted uppercase">{label}</p>
-      <p className="font-black text-[15px] text-ink mt-1.5">{value}</p>
+      <p className="font-bold text-[15px] text-ink mt-1.5">{value}</p>
     </div>
   );
 }
@@ -45,6 +61,10 @@ function pct(v: number | null): string {
 }
 function cr(v: number | null): string {
   return v !== null ? `₹${parseFloat(v.toFixed(1))} Cr` : "—";
+}
+/** Sirf number ("310.2") — ddFinNote ke message me ₹ + Cr pehle se likhe hein. */
+function crNum(v: number | null): string {
+  return v !== null ? String(parseFloat(v.toFixed(1))) : "—";
 }
 function margin(rev: number | null, prof: number | null): string {
   return rev !== null && prof !== null && rev > 0 ? `${((prof / rev) * 100).toFixed(1)}%` : "—";
@@ -75,6 +95,15 @@ function ListBlock({ title, text, tone }: { title: string; text: string | null; 
   );
 }
 
+/** Reference page ki alternate white/cream band. */
+function Band({ tone, children }: { tone: "white" | "soft"; children: React.ReactNode }) {
+  return (
+    <section className={`${tone === "white" ? "bg-white" : "bg-soft"} py-8 border-b border-line`}>
+      <div className="container-site">{children}</div>
+    </section>
+  );
+}
+
 export default async function IpoDetailPage({
   params,
 }: {
@@ -83,7 +112,7 @@ export default async function IpoDetailPage({
   const { locale, slug } = await params;
   setRequestLocale(locale);
   const t = await getTranslations();
-  const td = (key: string) => t(`ipoDetail.${key}`);
+  const td = (key: string, values?: Record<string, string | number>) => t(`ipoDetail.${key}`, values);
 
   const [ipoR, openR, upcomingR] = await Promise.all([
     safe(() => getIpoBySlug(slug), null),
@@ -97,6 +126,18 @@ export default async function IpoDetailPage({
   const timeline = await safe(() => getTimeline(ipo.id), []).then((r) => r.data);
 
   const related = [...openR.data, ...upcomingR.data].filter((i) => i.id !== ipo.id).slice(0, 3);
+
+  /**
+   * Admin → IPOs → Edit ke "IPO Detail Page" fieldset ka data (`ipos.detail_json`).
+   * Block ka data na ho to uska section render nahi hota; jo blocks hain wo reference
+   * screenshot ke order me aate hain.
+   */
+  const detail = ipo.detail;
+  const today = todayISTKey();
+  const hasDetails =
+    (detail?.keyValues?.length ?? 0) + (detail?.lots?.length ?? 0) + (detail?.documents?.length ?? 0) > 0;
+  const hasPromoters = Boolean(detail?.promotersText || detail?.objectives?.length);
+  const hasContacts = Boolean(detail?.companyContact || detail?.registrarContact || detail?.faqs?.length);
 
   const ipoJsonLd = {
     "@context": "https://schema.org",
@@ -113,64 +154,45 @@ export default async function IpoDetailPage({
     <main>
       <PageHero eyebrow={ipo.industry ?? "IPO"} title={`${ipo.name} IPO`} subtitle={ipo.about ? stripHtml(ipo.about) : undefined} parent={{ href: "/open-ipos", label: "IPOs" }} />
 
-      <section className="bg-white py-8 border-b border-line">
-        <div className="container-site">
-          <div className="flex flex-wrap items-center gap-2 mb-6">
-            <CategoryBadge ipo={ipo} />
-            <StatusBadge status={ipo.status} />
-            <TagBadge tag={ipo.tag} />
-            {(ipo.status === "upcoming" || ipo.status === "closed") && <UpcomingBadge ipo={ipo} />}
-          </div>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            <Fact
-              label={td("priceBand")}
-              value={
-                ipo.price_min !== null && ipo.price_max !== null
-                  ? `${fmtPrice(ipo.price_min)} – ${fmtPrice(ipo.price_max)}`
-                  : "—"
-              }
-            />
-            <Fact label={td("lotSize")} value={ipo.lot_size !== null ? `${ipo.lot_size} shares` : "—"} />
-            <Fact
-              label={td("issueSize")}
-              value={ipo.issue_size_cr !== null ? `₹${ipo.issue_size_cr} Cr` : "—"}
-            />
-            <Fact label={td("openDate")} value={ipo.open_date ? fmtDate(ipo.open_date, locale) : "—"} />
-            <Fact label={td("closeDate")} value={ipo.close_date ? fmtDate(ipo.close_date, locale) : "—"} />
-            <Fact
-              label={td("allotmentDate")}
-              value={ipo.allotment_date ? fmtDate(ipo.allotment_date, locale) : "—"}
-            />
-            <Fact label={td("listingDate")} value={ipo.listing_date ? fmtDate(ipo.listing_date, locale) : "—"} />
-            <Fact label={td("category")} value={ipo.category === "mainboard" ? "Mainboard" : "SME"} />
-          </div>
+      {/* ---- issue card (min. investment + 6 meta + lifecycle stepper) + section tabs ---- */}
+      <Band tone="white">
+        <p className="mb-3 inline-block rounded-full border border-line bg-soft px-3 py-1 text-[11px] font-bold text-muted">
+          {td("updatedPill", { at: fmtDateTime(ipo.updated_at ?? today, locale) })}
+        </p>
+        <IssueCard ipo={ipo} locale={locale} td={td} today={today} />
+        <div className="mt-4">
+          <DetailTabs td={td} available={availableSections(detail)} />
         </div>
-      </section>
+      </Band>
 
-      <section className="bg-soft py-8 border-b border-line">
-        <div className="container-site grid lg:grid-cols-2 gap-4">
-          {/* subscription */}
-          <div className="card p-5 sm:p-6">
-            <p className="eyebrow text-brand">{td("subscription")}</p>
-            <div className="grid grid-cols-4 gap-2 mt-3 text-center">
-              {(
-                [
-                  [td("qib"), ipo.sub_qib],
-                  [td("nii"), ipo.sub_nii],
-                  [td("rii"), ipo.sub_rii],
-                  [td("total"), ipo.sub_total],
-                ] as [string, number | null][]
-              ).map(([label, val]) => (
-                <div key={label} className="bg-white border border-line rounded-lg p-2">
-                  <p className="text-[10px] font-extrabold text-muted uppercase">{label}</p>
-                  <p className="font-black text-sm text-ink mt-0.5">
-                    {val !== null ? `${val.toFixed(2)}×` : "—"}
-                  </p>
-                </div>
-              ))}
+      {/* ---- subscription multiples + listing performance ---- */}
+      <Band tone="soft">
+        <div className="grid lg:grid-cols-[1.35fr_1fr] gap-4 items-start">
+          {detail?.subscription?.length ? (
+            <SubscriptionDetails detail={detail} name={ipo.name} td={td} />
+          ) : (
+            /* fallback: detail_json me subscription na ho to 4-box subscription summary */
+            <div className="card p-5 sm:p-6">
+              <p className="eyebrow text-brand">{td("subscription")}</p>
+              <div className="grid grid-cols-4 gap-2 mt-3 text-center">
+                {(
+                  [
+                    [td("qib"), ipo.sub_qib],
+                    [td("nii"), ipo.sub_nii],
+                    [td("rii"), ipo.sub_rii],
+                    [td("total"), ipo.sub_total],
+                  ] as [string, number | null][]
+                ).map(([label, val]) => (
+                  <div key={label} className="bg-white border border-line rounded-lg p-2">
+                    <p className="text-[10px] font-extrabold text-muted uppercase">{label}</p>
+                    <p className="font-bold text-sm text-ink mt-0.5">
+                      {val !== null ? `${val.toFixed(2)}×` : "—"}
+                    </p>
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
 
           {/* performance (listed) */}
           <div className="card p-5 sm:p-6">
@@ -179,21 +201,21 @@ export default async function IpoDetailPage({
               <div className="grid grid-cols-2 gap-3 mt-3">
                 <div>
                   <p className="text-[11px] font-extrabold text-muted uppercase">Issue price</p>
-                  <p className="font-black text-lg text-ink">{fmtPrice(ipo.perf_issue_price)}</p>
+                  <p className="font-bold text-lg text-ink">{fmtPrice(ipo.perf_issue_price)}</p>
                 </div>
                 <div>
                   <p className="text-[11px] font-extrabold text-muted uppercase">Listing price</p>
-                  <p className="font-black text-lg text-ink">{fmtPrice(ipo.perf_listing_price)}</p>
+                  <p className="font-bold text-lg text-ink">{fmtPrice(ipo.perf_listing_price)}</p>
                 </div>
                 <div>
                   <p className="text-[11px] font-extrabold text-muted uppercase">Listing gain</p>
-                  <p className={`font-black text-lg ${(ipo.perf_listing_gain_pct ?? 0) >= 0 ? "text-gain" : "text-loss"}`}>
+                  <p className={`font-bold text-lg ${(ipo.perf_listing_gain_pct ?? 0) >= 0 ? "text-gain" : "text-loss"}`}>
                     {fmtPct(ipo.perf_listing_gain_pct)}
                   </p>
                 </div>
                 <div>
                   <p className="text-[11px] font-extrabold text-muted uppercase">Current price</p>
-                  <p className="font-black text-lg text-ink">{fmtPrice(ipo.perf_current_price)}</p>
+                  <p className="font-bold text-lg text-ink">{fmtPrice(ipo.perf_current_price)}</p>
                 </div>
               </div>
             ) : (
@@ -201,11 +223,91 @@ export default async function IpoDetailPage({
             )}
           </div>
         </div>
-      </section>
+      </Band>
+
+      {/* ---- IPO details (KV) + market lot size + documents ---- */}
+      {hasDetails && (
+        <Band tone="white">
+          <div className="grid lg:grid-cols-[1.4fr_1fr] gap-4 items-start">
+            <IpoKeyValues detail={detail!} name={ipo.name} td={td} />
+            <div className="space-y-4">
+              <LotSizeCard detail={detail!} td={td} />
+              <DocumentsCard detail={detail!} name={ipo.name} td={td} />
+            </div>
+          </div>
+        </Band>
+      )}
+
+      {/* ---- reservation of issue (table + pie) ---- */}
+      {detail?.reservation?.length ? (
+        <Band tone="soft">
+          <ReservationCard detail={detail} name={ipo.name} td={td} />
+        </Band>
+      ) : null}
+
+      {/* ---- day-by-day subscription status + applications ---- */}
+      {detail?.statusDays?.length ? (
+        <Band tone="white">
+          <SubscriptionStatusCard detail={detail} name={ipo.name} td={td} />
+        </Band>
+      ) : null}
+
+      {/* ---- valuations + financials (charts), warna deep-dive Fact grids ---- */}
+      <Band tone="soft">
+        <div className="space-y-4">
+          {detail?.valuations ? (
+            <ValuationsCard detail={detail} name={ipo.name} td={td} />
+          ) : (
+            <div>
+              <p className="font-bold text-lg text-ink">{td("valuationTitle")}</p>
+              <div className="mt-4 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                <Fact label={t("one.ddPe")} value={ipo.pe_ratio !== null ? `${parseFloat(ipo.pe_ratio.toFixed(1))}x` : "—"} />
+                <Fact label={t("one.ddPromoterPre")} value={pct(ipo.promoter_pre)} />
+                <Fact label={t("one.ddPromoterPost")} value={pct(ipo.promoter_post)} />
+                <Fact label={td("ratingLabel")} value={ipo.rating !== null ? `${parseFloat(ipo.rating.toFixed(1))}/5` : "—"} />
+                <Fact label={t("one.ddFresh")} value={cr(ipo.fresh_issue_cr)} />
+                <Fact label={t("one.ddOfs")} value={cr(ipo.ofs_cr)} />
+                <Fact label={t("one.ddIssueSize")} value={cr(ipo.issue_size_cr)} />
+                <Fact
+                  label={t("one.ddPriceBand")}
+                  value={ipo.price_min !== null ? `${fmtPrice(ipo.price_min)} – ${fmtPrice(ipo.price_max)}` : "—"}
+                />
+              </div>
+              <p className="mt-3 text-[12.5px] leading-relaxed text-muted break-words">
+                {t("one.ddValNote", {
+                  pe: ipo.pe_ratio !== null ? `${parseFloat(ipo.pe_ratio.toFixed(1))}x` : "—",
+                  band: ipo.price_min !== null ? `${fmtPrice(ipo.price_min)}–${fmtPrice(ipo.price_max)}` : "—",
+                })}
+              </p>
+            </div>
+          )}
+
+          {detail?.financials?.length ? (
+            <FinancialsCard detail={detail} name={ipo.name} td={td} />
+          ) : (
+            <div>
+              <p className="font-bold text-lg text-ink">{td("financialsTitle")}</p>
+              <div className="mt-4 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                <Fact label={t("one.ddRevenue")} value={cr(ipo.revenue_cr)} />
+                <Fact label={t("one.ddProfit")} value={cr(ipo.profit_cr)} />
+                <Fact label={t("one.ddMargin")} value={margin(ipo.revenue_cr, ipo.profit_cr)} />
+                <Fact label={t("one.ddIssueSize")} value={cr(ipo.issue_size_cr)} />
+              </div>
+              <p className="mt-3 text-[12.5px] leading-relaxed text-muted break-words">
+                {t("one.ddFinNote", {
+                  revenue: crNum(ipo.revenue_cr),
+                  profit: crNum(ipo.profit_cr),
+                  margin: margin(ipo.revenue_cr, ipo.profit_cr),
+                })}
+              </p>
+            </div>
+          )}
+        </div>
+      </Band>
 
       {/* about + timeline + details */}
-      <section className="bg-white py-8 border-b border-line">
-        <div className="container-site grid lg:grid-cols-[1fr_1fr] gap-8">
+      <Band tone="white">
+        <div className="grid lg:grid-cols-[1fr_1fr] gap-8">
           <div>
             <p className="font-bold text-lg text-ink">{td("about")}</p>
             <RichContent html={ipo.about} className="text-sm leading-relaxed text-ink/85 mt-2" />
@@ -219,12 +321,12 @@ export default async function IpoDetailPage({
                     href={ipo.website}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-black text-[15px] text-brand hover:underline break-all mt-1.5 inline-block"
+                    className="font-bold text-[15px] text-brand hover:underline break-all mt-1.5 inline-block"
                   >
                     {ipo.website.replace(/^https?:\/\//, "")}
                   </a>
                 ) : (
-                  <p className="font-black text-[15px] text-ink mt-1.5">—</p>
+                  <p className="font-bold text-[15px] text-ink mt-1.5">—</p>
                 )}
               </div>
             </div>
@@ -265,63 +367,38 @@ export default async function IpoDetailPage({
             </ol>
           </div>
         </div>
-      </section>
+      </Band>
 
-      {/* valuation + financials + strengths/risks (data-rich, Screener-style analysis) */}
-      <section className="bg-soft py-8 border-b border-line">
-        <div className="container-site space-y-8">
-          {/* ---- Valuation & Key Metrics ---- */}
-          <div>
-            <p className="font-bold text-lg text-ink">{td("valuationTitle")}</p>
-            <div className="mt-4 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-              <Fact label={t("one.ddPe")} value={ipo.pe_ratio !== null ? `${parseFloat(ipo.pe_ratio.toFixed(1))}x` : "—"} />
-              <Fact label={t("one.ddPromoterPre")} value={pct(ipo.promoter_pre)} />
-              <Fact label={t("one.ddPromoterPost")} value={pct(ipo.promoter_post)} />
-              <Fact label={td("ratingLabel")} value={ipo.rating !== null ? `${parseFloat(ipo.rating.toFixed(1))}/5` : "—"} />
-              <Fact label={t("one.ddFresh")} value={cr(ipo.fresh_issue_cr)} />
-              <Fact label={t("one.ddOfs")} value={cr(ipo.ofs_cr)} />
-              <Fact label={t("one.ddIssueSize")} value={cr(ipo.issue_size_cr)} />
-              <Fact
-                label={t("one.ddPriceBand")}
-                value={ipo.price_min !== null ? `${fmtPrice(ipo.price_min)} – ${fmtPrice(ipo.price_max)}` : "—"}
-              />
-            </div>
-            <p className="mt-3 text-[12.5px] leading-relaxed text-muted break-words">
-              {t("one.ddValNote", {
-                pe: ipo.pe_ratio !== null ? `${parseFloat(ipo.pe_ratio.toFixed(1))}x` : "—",
-                band: ipo.price_min !== null ? `${fmtPrice(ipo.price_min)}–${fmtPrice(ipo.price_max)}` : "—",
-              })}
-            </p>
+      {/* ---- promoters + issue objectives + peers comparison ---- */}
+      {(hasPromoters || detail?.peers?.length) && (
+        <Band tone="soft">
+          <div className="space-y-4">
+            {hasPromoters ? <PromoterObjectivesCard detail={detail!} name={ipo.name} td={td} /> : null}
+            {detail?.peers?.length ? <PeersCard detail={detail} name={ipo.name} td={td} /> : null}
           </div>
+        </Band>
+      )}
 
-          {/* ---- Financials ---- */}
-          <div>
-            <p className="font-bold text-lg text-ink">{td("financialsTitle")}</p>
-            <div className="mt-4 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-              <Fact label={t("one.ddRevenue")} value={cr(ipo.revenue_cr)} />
-              <Fact label={t("one.ddProfit")} value={cr(ipo.profit_cr)} />
-              <Fact label={t("one.ddMargin")} value={margin(ipo.revenue_cr, ipo.profit_cr)} />
-              <Fact label={t("one.ddIssueSize")} value={cr(ipo.issue_size_cr)} />
-            </div>
-            <p className="mt-3 text-[12.5px] leading-relaxed text-muted break-words">
-              {t("one.ddFinNote", {
-                revenue: cr(ipo.revenue_cr),
-                profit: cr(ipo.profit_cr),
-                margin: margin(ipo.revenue_cr, ipo.profit_cr),
-              })}
-            </p>
-          </div>
-
-          {/* ---- Strengths vs Risks ---- */}
-          <div>
-            <p className="font-bold text-lg text-ink">{td("strengthsRisksTitle")}</p>
-            <div className="mt-4 grid md:grid-cols-2 gap-4">
-              <ListBlock title={t("one.ddStrengths")} text={ipo.strengths} tone="good" />
-              <ListBlock title={t("one.ddRisks")} text={ipo.risks} tone="bad" />
-            </div>
+      {/* ---- strengths vs risks ---- */}
+      <Band tone="white">
+        <div>
+          <p className="font-bold text-lg text-ink">{td("strengthsRisksTitle")}</p>
+          <div className="mt-4 grid md:grid-cols-2 gap-4">
+            <ListBlock title={t("one.ddStrengths")} text={ipo.strengths} tone="good" />
+            <ListBlock title={t("one.ddRisks")} text={ipo.risks} tone="bad" />
           </div>
         </div>
-      </section>
+      </Band>
+
+      {/* ---- company / registrar contacts + IPO FAQs ---- */}
+      {hasContacts && (
+        <Band tone="soft">
+          <div className="space-y-4">
+            <ContactCards detail={detail!} td={td} />
+            {detail?.faqs?.length ? <IpoFaqsCard detail={detail} name={ipo.name} td={td} /> : null}
+          </div>
+        </Band>
+      )}
 
       {/* related */}
       {related.length > 0 && (

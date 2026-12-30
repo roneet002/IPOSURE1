@@ -445,6 +445,82 @@ MoneyNaama).
 2. Hostinger panel → Redeploy (build `next build --webpack` hi use hota hai).
 3. Admin → Settings → socials me placeholder URLs ki jagah apne real handles daalein.
 
+## 2026-12-30 — Round 9: IPO detail page full sections (screenshot parity) + admin detail_json + home deep-dive tabs (IPOSURE1)
+
+User brief: attached Screener-style IPO detail screenshot — "ipo ke detail page par ye sab chize
+bhi banao jo abhi missing he or admin me bhi un sab chizo ka daalne ka provision hona chahiye
+ache se banao" + "home page par jo ipo deep dive ka continue karo".
+
+- **Data model (#89)**: `ipos.detail_json` LONGTEXT (idempotent `ALTER TABLE ... ADD COLUMN IF NOT
+  EXISTS`) → ek typed `IpoDetail` object (`src/lib/types.ts`) with 20 optional blocks:
+  `issuePills`, `minInvestment`, `metaRows`, `stepper`, `subscription`, `subscriptionNote`,
+  `keyValues`, `lots`, `documents`, `reservation`, `reservationIntro`, `statusDays`,
+  `anticipated`, `statusNote`, `valuations`, `valuationsNote`, `financials`, `financialsNote`,
+  `promotersText`, `promoterPre/Post`, `objectives`, `peers`, `companyContact`,
+  `registrarContact`, `faqs`. `mapIpo()` me `parseDetail()` — corrupt/missing JSON → `null`,
+  page kabhi crash nahi karta.
+- **Public page (#90)**: `src/components/IpoDetailBlocks.tsx` (naya) — breadcrumb+H1+intro+
+  "Updated … IST" pill, issue card (logo, Mainboard/●Closed pills, ₹ min-investment), 6-meta row,
+  4-node stepper, 6 tab pills, subscription bars, "IPO Details" KV card, Market Lot Size table,
+  IPO Documents, Reservation table+pie+legend, day-wise subscription status + "Anticipated
+  Subscription" box, Valuations (EARNINGS/RETURNS/FUNDAMENTALS), Financials grouped SVG bar
+  chart (6 series × 4 periods), About, Promoters + Pre/Post chips + Issue Objectives, Peers
+  Comparison, Strengths & Risks, Contact + Registrar contact, FAQ accordion, Related IPOs.
+  Sab pure SVG/CSS — koi chart library ya client JS nahi. Round-8 ke Valuation/Financials Fact
+  grids aur about+timeline cards **fallback** ke tarah bache hue hain (detail_json khaali ho to
+  wahi dikhta hai); 8-Fact grid IssueCard me consolidate hua (superset, koi field nahi giri).
+- **Seed generator (#93)**: `scripts/ipo-detail-data.mjs` — har block IPO ke apne columns se
+  derive + slug-hash jitter (deterministic, sab fictional), `scripts/gen-ipo-detail-sql.mjs` →
+  `scripts/ipo-detail-migration.sql` (16 slugs, per-row guard
+  `detail_json IS NULL OR detail_json = ''` → admin edits kabhi overwrite nahi hote).
+  Round-9 fixes: mysql2 `dateStrings: true` (varna DATE columns JS Date ban kar "31-Mar-N" /
+  "02-01-01 05:00 PM" de rahe the), `d()`/`fd()` date helpers, financial periods listing ke
+  completed FY tak (`fyEnd(y0)` + `30-Sep-y0` interim) taaki future period na dikhe, aur
+  `selectPeers()` — peers ab same sector → adjacent sector order me (pehle exact industry match
+  tha, 14 alag industries me solar ke saath spices peer aa rahe the).
+- **Admin provision (#92)**: `src/app/admin/(panel)/ipos/[id]/page.tsx` me "IPO Detail Page"
+  card, 9 groups (subscription / IPO details / market lot / documents / reservation / day-wise
+  status / valuations / financials / peers + contacts + FAQs) — repeatable row editors
+  (`src/components/admin/RowsEditor.tsx`: `RowsEditor`, `DetailRow`, `RowColumn`,
+  `compactDetail()`), nested paths (`valuations.earnings`) aur flat object blocks
+  (`applications`, `companyContact`, `registrarContact`) dono support.
+  Persistence safe in teeno directions (`mergeDetailJson` in `src/lib/admin.ts`, POST + PUT
+  dono): key body me na ho → purana content bahal; khaali → `null`; invalid/oversized JSON →
+  400, DB row ko chhu bhi nahi jaata. Unit test #7 (`tests/unit.test.ts`).
+- **Home deep-dive (#91)**: `src/components/IpoDeepDive.tsx` ke 4 purane tabs (About /
+  Subscription / Financials / Strengths vs Risks) + 4 naye (Valuation / Reservation / Peers /
+  Objectives) — naye tabs bilkul wahi `detail_json` data use karte hain jo detail page par full
+  width me dikhta he (compact SubBars, FinTable, Pie, LotRows, PeersTable, ValGroups).
+  Fix: `ddFinNote` me ₹ + "Cr" message me already the, component `cr()` bhi jod raha tha →
+  "₹₹310.2 Cr Cr". Chaaron locales ke liye `crNum()` (sirf number) — detail page ke fallback
+  path me bhi same fix.
+- **i18n (#94)**: `ipoDetail.*` + `one.dd*` keys ×4 locales (`en/hi/gu/hinglish`).
+  EN dictionary me 3 values Hinglish/Devanagari thi → English: `dummyNote`, `noData`, `language`.
+- **Exclusions (jo screenshot me he par banaye nahi)**: right-rail ke third-party ad cards
+  (Millions / Angel One / IQ Test) — external ad slots, brand rule ke against; GMP tab —
+  screenshot me bhi nahi he aur GMP-free brand rule; aur `src/messages/en.json` ki 24 pre-existing
+  Hinglish values (`allotment.*`, `calendar.*`, `podcast.*`, `faq.*`, `footer.*`, `one.*`) chhodi
+  hain — woh brand voice he, is round ki bug nahi.
+
+- **Verified**: `tsc --noEmit` exit 0; `npm test` 7/7; `npm run lint` = sirf 3 pre-existing
+  errors (17 warnings, baseline); `next build --webpack` exit 0; scripts `node --check` clean;
+  admin save end-to-end over HTTP (PUT → DB → public page, POST-created test row + uske
+  events/timelines cleanup); local DB 16 rows regenerated (~8.0–8.4 KB each, periods
+  31-Mar-24/25/26 + 30-Sep-26, asOn "02-01-27 05:00 PM"); curl + headless screenshots of
+  `/en/ipo/orbit-precision-parts` (sab sections) aur home deep-dive ke 8 tabs (DOM me content,
+  tables/bars/pie count); GroupedBars geometry — 24 rects, minY 18.9 ≥ padT 12, maxBottom 266 =
+  plot baseline (koi overflow nahi).
+- **Untested**: Hostinger par migration import + redeploy (neeche); admin UI ka browser me
+  manual row-add click (render + API path verified, drag-order nahi he).
+
+### Hostinger deploy steps (round 9)
+
+1. phpMyAdmin → DB `u638110600_moneynaama` → Import: `scripts/ipo-detail-migration.sql`
+   (ALTER + 16 guarded UPDATE; dobara import karne par bhi admin edits safe).
+2. Hostinger panel → Redeploy (build `next build --webpack` hi use hota hai).
+3. Admin → IPOs → Edit → "IPO Detail Page" me real figures daalein; blank block save karne par
+   public page par woh section hide ho jaata hai (dash sirf missing value par).
+
 ## Known deviations / notes
 
 - Dev me dono projects ka `JWT_SECRET` same hai → localhost cookie shared; production me alag karein

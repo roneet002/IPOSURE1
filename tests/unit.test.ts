@@ -5,6 +5,7 @@ import { rateLimit } from "../src/lib/rate-limit";
 import { hashPassword, verifyPassword, needsUpgrade } from "../src/lib/password";
 import { idempotencySet, idempotencyGet } from "../src/lib/idempotency";
 import { recordDb, dbMetrics } from "../src/lib/metrics";
+import { mergeDetailJson, DETAIL_JSON_MAX } from "../src/lib/admin";
 
 test("cache: set/get + ttl miss", () => {
   cacheClear();
@@ -66,4 +67,17 @@ test("metrics: p95 of 1..100 is 96 (0-based nearest-rank)", () => {
   const m = dbMetrics();
   assert.equal(m.p95Ms, 96);
   assert.equal(m.errors, 0);
+});
+
+test("detail_json: absent key keeps row, blank clears, invalid errors", () => {
+  // body me key hi na ho -> purana content bahal
+  assert.deepEqual(mergeDetailJson(undefined, '{"lots":[]}'), { value: '{"lots":[]}' });
+  // khaali -> null (public page ke blocks hide)
+  assert.deepEqual(mergeDetailJson("   ", '{"a":1}'), { value: null });
+  // valid object -> re-stringified (whitespace nikal jaata he)
+  assert.deepEqual(mergeDetailJson('{ "a" : 1 }', null), { value: '{"a":1}' });
+  // corrupt / galat type / oversize -> error, DB tak kachra nahi pahunchta
+  assert.ok("error" in mergeDetailJson("{oops", '{"a":1}'));
+  assert.ok("error" in mergeDetailJson("[1,2]", '{"a":1}'));
+  assert.ok("error" in mergeDetailJson("x".repeat(DETAIL_JSON_MAX + 1), null));
 });

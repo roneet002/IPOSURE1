@@ -2,7 +2,7 @@ import { withApi, idempotent } from "@/lib/api-helpers";
 import { NextRequest } from "next/server";
 import { fail, ok, readBody, requireAuth } from "@/lib/api-helpers";
 import { query, queryOne, execute } from "@/lib/db";
-import { slugify, syncIpoEvents, ensureTimeline } from "@/lib/admin";
+import { slugify, syncIpoEvents, ensureTimeline, mergeDetailJson } from "@/lib/admin";
 
 export const dynamic = "force-dynamic";
 
@@ -58,6 +58,8 @@ async function POST_handler(req: NextRequest) {
     ? String(body.status)
     : "upcoming";
   const category = String(body.category) === "sme" ? "sme" : "mainboard";
+  const detail = mergeDetailJson(body.detail_json, null);
+  if ("error" in detail) return fail(detail.error);
 
   let slug = slugify(String(body.slug ?? name));
   if (!slug) slug = `ipo-${Date.now()}`;
@@ -68,11 +70,13 @@ async function POST_handler(req: NextRequest) {
     `INSERT INTO ipos (name, slug, logo_url, category, industry, about, website, registrar, registrar_url, tag,
        price_min, price_max, lot_size, issue_size_cr, open_date, close_date, allotment_date, listing_date,
        status, drhp_filed, watchlist, seo_title, seo_description,
-       promoter_pre, promoter_post, fresh_issue_cr, ofs_cr, revenue_cr, profit_cr, pe_ratio, rating, strengths, risks)
+       promoter_pre, promoter_post, fresh_issue_cr, ofs_cr, revenue_cr, profit_cr, pe_ratio, rating, strengths, risks,
+       detail_json)
      VALUES (:name,:slug,:logo_url,:category,:industry,:about,:website,:registrar,:registrar_url,:tag,
        :price_min,:price_max,:lot_size,:issue_size_cr,:open_date,:close_date,:allotment_date,:listing_date,
        :status,:drhp_filed,:watchlist,:seo_title,:seo_description,
-       :promoter_pre,:promoter_post,:fresh_issue_cr,:ofs_cr,:revenue_cr,:profit_cr,:pe_ratio,:rating,:strengths,:risks)`,
+       :promoter_pre,:promoter_post,:fresh_issue_cr,:ofs_cr,:revenue_cr,:profit_cr,:pe_ratio,:rating,:strengths,:risks,
+       :detail_json)`,
     {
       name,
       slug,
@@ -107,6 +111,7 @@ async function POST_handler(req: NextRequest) {
       rating: body.rating ? Number(body.rating) : null,
       strengths: String(body.strengths ?? "").trim() || null,
       risks: String(body.risks ?? "").trim() || null,
+      detail_json: detail.value,
     }
   );
   const id = Number(res.insertId);

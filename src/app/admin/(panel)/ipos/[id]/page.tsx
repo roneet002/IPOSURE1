@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import { apiFetch } from "@/lib/admin-client";
 import RichTextEditor from "@/components/admin/RichTextEditor";
+import RowsEditor, { compactDetail, type DetailRow } from "@/components/admin/RowsEditor";
 
 interface AdminIpo {
   id: number;
@@ -40,9 +41,12 @@ interface AdminIpo {
   rating: number | null;
   strengths: string | null;
   risks: string | null;
+  /** Detail-page blocks ka JSON (ipo/[slug] page + home Deep-Dive isi se bharte hain). */
+  detail_json?: string | null;
 }
 
 type Form = Record<string, string | boolean>;
+type Detail = Record<string, unknown>;
 
 const toForm = (ipo: AdminIpo): Form => ({
   name: ipo.name,
@@ -79,10 +83,38 @@ const toForm = (ipo: AdminIpo): Form => ({
   risks: ipo.risks ?? "",
 });
 
+/** detail_json -> object; kharab/empty JSON par {} (public side blocks hide ho jaate hain). */
+function parseDetail(raw: unknown): Detail {
+  const s = typeof raw === "string" ? raw.trim() : "";
+  if (!s) return {};
+  try {
+    const v = JSON.parse(s) as unknown;
+    return v && typeof v === "object" && !Array.isArray(v) ? (v as Detail) : {};
+  } catch {
+    return {};
+  }
+}
+
+const rows = (d: Detail, key: string): DetailRow[] => (Array.isArray(d[key]) ? (d[key] as DetailRow[]) : []);
+const nestedRows = (d: Detail, key: string, group: string): DetailRow[] => {
+  const holder = d[key] as Record<string, unknown> | undefined;
+  return holder && Array.isArray(holder[group]) ? (holder[group] as DetailRow[]) : [];
+};
+/** Flat object block (detail.companyContact / detail.registrarContact / detail.applications). */
+const flat = (d: Detail, key: string): Record<string, string> => {
+  const obj = (d[key] ?? {}) as Record<string, unknown>;
+  return Object.fromEntries(Object.entries(obj).map(([k, v]) => [k, String(v ?? "")]));
+};
+const scalar = (d: Detail, key: string): string => {
+  const v = d[key];
+  return v === undefined || v === null ? "" : String(v);
+};
+
 export default function IpoEditPage() {
   const params = useParams<{ id: string }>();
   const id = Number(params.id);
   const [form, setForm] = useState<Form | null>(null);
+  const [detail, setDetail] = useState<Detail>({});
   const [error, setError] = useState("");
   const [msg, setMsg] = useState("");
   const [saving, setSaving] = useState(false);
@@ -91,8 +123,10 @@ export default function IpoEditPage() {
     apiFetch<AdminIpo[]>("/api/admin/ipos")
       .then((list) => {
         const ipo = list.find((i) => i.id === id);
-        if (ipo) setForm(toForm(ipo));
-        else setError("IPO not found");
+        if (ipo) {
+          setForm(toForm(ipo));
+          setDetail(parseDetail(ipo.detail_json));
+        } else setError("IPO not found");
       })
       .catch((e) => setError(e.message));
   }, [id]);
@@ -103,7 +137,9 @@ export default function IpoEditPage() {
     setSaving(true);
     setMsg("");
     try {
-      await apiFetch(`/api/admin/ipos/${id}`, { method: "PUT", body: JSON.stringify(form) });
+      const payload = { ...form, detail_json: JSON.stringify(compactDetail(detail)) };
+      await apiFetch(`/api/admin/ipos/${id}`, { method: "PUT", body: JSON.stringify(payload) });
+      setDetail(compactDetail(detail));
       setMsg("Saved ✔ (calendar events synced)");
     } catch (err) {
       setMsg((err as Error).message);
@@ -111,6 +147,8 @@ export default function IpoEditPage() {
       setSaving(false);
     }
   }
+
+  const jsonSize = useMemo(() => JSON.stringify(compactDetail(detail)).length, [detail]);
 
   if (error && !form) {
     return (
@@ -125,6 +163,27 @@ export default function IpoEditPage() {
   const set = (key: string, value: string | boolean) => setForm((f) => ({ ...f!, [key]: value }));
   const str = (key: string) => String(form[key] ?? "");
   const bool = (key: string) => Boolean(form[key]);
+
+  /** detail_json ke andar ek block/field update karta he (undefined = block hatao). */
+  const patch = (key: string, value: unknown) =>
+    setDetail((d) => {
+      const next = { ...d };
+      if (value === undefined || value === "" || (Array.isArray(value) && value.length === 0)) delete next[key];
+      else next[key] = value;
+      return next;
+    });
+  const patchGroup = (key: string, group: string, value: unknown) =>
+    setDetail((d) => {
+      const holder = { ...((d[key] as Record<string, unknown>) ?? {}) };
+      if (value === undefined || value === "" || (Array.isArray(value) && value.length === 0)) delete holder[group];
+      else holder[group] = value;
+      if (Object.keys(holder).length === 0) {
+        const next = { ...d };
+        delete next[key];
+        return next;
+      }
+      return { ...d, [key]: holder };
+    });
 
   return (
     <div>
@@ -185,6 +244,260 @@ export default function IpoEditPage() {
             <Field label="Risks (ek per line)" full><textarea className="admin-input" rows={3} value={str("risks")} onChange={(e) => set("risks", e.target.value)} /></Field>
           </div>
         </div>
+
+        {/* ------------------------------------------------------------------ detail page */}
+        <div className="md:col-span-2 mt-2 border-t border-line pt-4">
+          <p className="text-[11px] font-extrabold uppercase tracking-wide text-muted">
+            IPO Detail Page — /ipo/&lt;slug&gt; ke sections
+          </p>
+          <p className="mt-1 text-[11.5px] leading-relaxed text-muted">
+            Har block ka data alag-alag bharta he. Jo block khaali chhodo, IPO detail page aur home
+            Deep-Dive me wo section apne aap hide ho jata he (khaali table kabhi nahi dikhate).
+            Value missing ho to dash dikhega. <b className="text-ink">detail_json: {jsonSize} bytes</b>
+          </p>
+
+          <div className="mt-3 space-y-5">
+            <div className="rounded-xl border border-line p-3">
+              <p className="text-[11.5px] font-bold uppercase tracking-wide text-ink">1 · Subscription details (category-wise bars)</p>
+              <RowsEditor
+                label="Categories"
+                hint="Times me multiple likho, e.g. 23.03x"
+                addLabel="Add category"
+                columns={[
+                  { key: "category", label: "Category", placeholder: "QIBs / NIIs / RIIs / sHNI / bHNI / Employee / Total" },
+                  { key: "times", label: "Times", placeholder: "23.03x", className: "max-w-[160px]" },
+                ]}
+                rows={rows(detail, "subscription")}
+                onChange={(r) => patch("subscription", r)}
+              />
+              <div className="mt-3 grid gap-3 md:grid-cols-2">
+                <Field label="Subscription note (bars ke neeche)"><textarea className="admin-input" rows={2} value={scalar(detail, "subscriptionNote")} onChange={(e) => patch("subscriptionNote", e.target.value)} /></Field>
+                <Field label="Status intro (day-wise table se pehle)"><textarea className="admin-input" rows={2} value={scalar(detail, "statusIntro")} onChange={(e) => patch("statusIntro", e.target.value)} /></Field>
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-line p-3">
+              <p className="text-[11.5px] font-bold uppercase tracking-wide text-ink">2 · IPO details (key-value card)</p>
+              <RowsEditor
+                label="Terms"
+                addLabel="Add term"
+                columns={[
+                  { key: "label", label: "Label", placeholder: "Face value" },
+                  { key: "value", label: "Value", placeholder: "₹10 per share" },
+                ]}
+                rows={rows(detail, "keyValues")}
+                onChange={(r) => patch("keyValues", r)}
+              />
+            </div>
+
+            <div className="rounded-xl border border-line p-3">
+              <p className="text-[11.5px] font-bold uppercase tracking-wide text-ink">3 · Market lot size + documents</p>
+              <RowsEditor
+                label="Lot ladder"
+                hint="Retail/sHNI/bHNI ke min-max application rows"
+                addLabel="Add row"
+                columns={[
+                  { key: "application", label: "Application", placeholder: "Retail (Minimum)" },
+                  { key: "lots", label: "Lots", type: "number", className: "max-w-[110px]" },
+                  { key: "shares", label: "Shares", placeholder: "2,60,000" },
+                  { key: "amount", label: "Amount", placeholder: "₹1,48,20,000" },
+                ]}
+                rows={rows(detail, "lots")}
+                onChange={(r) => patch("lots", r)}
+              />
+              <div className="mt-3">
+                <Field label="Lot intro (optional)"><input className="admin-input" value={scalar(detail, "lotIntro")} onChange={(e) => patch("lotIntro", e.target.value)} /></Field>
+              </div>
+              <div className="mt-3">
+                <RowsEditor
+                  label="Documents"
+                  hint="URL khaali chhodo to sirf label dikhega"
+                  addLabel="Add document"
+                  columns={[
+                    { key: "label", label: "Label", placeholder: "DRHP" },
+                    { key: "url", label: "URL", placeholder: "https://…" },
+                  ]}
+                  rows={rows(detail, "documents")}
+                  onChange={(r) => patch("documents", r)}
+                />
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-line p-3">
+              <p className="text-[11.5px] font-bold uppercase tracking-wide text-ink">4 · Reservation (table + pie)</p>
+              <div className="mb-3">
+                <Field label="Reservation intro"><textarea className="admin-input" rows={2} value={scalar(detail, "reservationIntro")} onChange={(e) => patch("reservationIntro", e.target.value)} /></Field>
+              </div>
+              <RowsEditor
+                label="Categories"
+                hint="Percent = pie ka slice; Sub-row = bHNI/sHNI jaisa indent"
+                addLabel="Add category"
+                columns={[
+                  { key: "category", label: "Category", placeholder: "QIB Shares Offered" },
+                  { key: "sharesOffered", label: "Shares Offered", placeholder: "1,32,00,000" },
+                  { key: "maxAllottees", label: "Max Allottees", placeholder: "—" },
+                  { key: "percent", label: "%", type: "number", className: "max-w-[100px]" },
+                  { key: "indent", label: "Sub-row", type: "checkbox" },
+                ]}
+                rows={rows(detail, "reservation")}
+                onChange={(r) => patch("reservation", r)}
+              />
+              <div className="mt-3">
+                <Field label="Total row (shares)"><input className="admin-input" value={scalar(detail, "reservationTotal")} onChange={(e) => patch("reservationTotal", e.target.value)} /></Field>
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-line p-3">
+              <p className="text-[11.5px] font-bold uppercase tracking-wide text-ink">5 · Subscription status (day-wise)</p>
+              <RowsEditor
+                label="Days"
+                addLabel="Add day"
+                columns={[
+                  { key: "day", label: "Day", placeholder: "Day 1" },
+                  { key: "asOn", label: "As on", placeholder: "31 Dec 2026, 16:45" },
+                  { key: "qib", label: "QIB", placeholder: "18.42x" },
+                  { key: "nii", label: "NII", placeholder: "20.11x" },
+                  { key: "bhni", label: "bHNI", placeholder: "26.4x" },
+                  { key: "shni", label: "sHNI", placeholder: "12.8x" },
+                  { key: "retail", label: "Retail", placeholder: "5.9x" },
+                  { key: "total", label: "Total", placeholder: "11.2x" },
+                ]}
+                rows={rows(detail, "statusDays")}
+                onChange={(r) => patch("statusDays", r)}
+              />
+              <div className="mt-3 grid gap-3 md:grid-cols-4">
+                <Field label="Applications — total"><input className="admin-input" value={flat(detail, "applications").total ?? ""} onChange={(e) => patchGroup("applications", "total", e.target.value)} /></Field>
+                <Field label="Applications — bHNI"><input className="admin-input" value={flat(detail, "applications").bhni ?? ""} onChange={(e) => patchGroup("applications", "bhni", e.target.value)} /></Field>
+                <Field label="Applications — sHNI"><input className="admin-input" value={flat(detail, "applications").shni ?? ""} onChange={(e) => patchGroup("applications", "shni", e.target.value)} /></Field>
+                <Field label="Applications — Retail"><input className="admin-input" value={flat(detail, "applications").retail ?? ""} onChange={(e) => patchGroup("applications", "retail", e.target.value)} /></Field>
+                <Field label="Status note (table ke neeche)" full><input className="admin-input" value={scalar(detail, "statusNote")} onChange={(e) => patch("statusNote", e.target.value)} /></Field>
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-line p-3">
+              <p className="text-[11.5px] font-bold uppercase tracking-wide text-ink">6 · Valuations</p>
+              <div className="space-y-3">
+                <RowsEditor
+                  label="Earnings"
+                  addLabel="Add metric"
+                  columns={[
+                    { key: "label", label: "Label", placeholder: "EPS (Post Issue)" },
+                    { key: "value", label: "Value", placeholder: "₹4.2" },
+                  ]}
+                  rows={nestedRows(detail, "valuations", "earnings")}
+                  onChange={(r) => patchGroup("valuations", "earnings", r)}
+                />
+                <RowsEditor
+                  label="Returns"
+                  addLabel="Add metric"
+                  columns={[
+                    { key: "label", label: "Label", placeholder: "ROE (%)" },
+                    { key: "value", label: "Value", placeholder: "18.4" },
+                  ]}
+                  rows={nestedRows(detail, "valuations", "returns")}
+                  onChange={(r) => patchGroup("valuations", "returns", r)}
+                />
+                <RowsEditor
+                  label="Fundamentals"
+                  addLabel="Add metric"
+                  columns={[
+                    { key: "label", label: "Label", placeholder: "Debt / Equity" },
+                    { key: "value", label: "Value", placeholder: "0.42" },
+                  ]}
+                  rows={nestedRows(detail, "valuations", "fundamentals")}
+                  onChange={(r) => patchGroup("valuations", "fundamentals", r)}
+                />
+                <Field label="Valuations note"><input className="admin-input" value={scalar(detail, "valuationsNote")} onChange={(e) => patch("valuationsNote", e.target.value)} /></Field>
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-line p-3">
+              <p className="text-[11.5px] font-bold uppercase tracking-wide text-ink">7 · Financials (₹ Cr, grouped bar chart)</p>
+              <RowsEditor
+                label="Periods"
+                hint="Numbers ₹ Crore me — chart inhi values se banta he"
+                addLabel="Add period"
+                columns={[
+                  { key: "period", label: "Period", placeholder: "31-Mar-25" },
+                  { key: "totalAssets", label: "Total Assets", type: "number" },
+                  { key: "totalRevenue", label: "Revenue", type: "number" },
+                  { key: "pat", label: "PAT", type: "number" },
+                  { key: "netWorth", label: "Net Worth", type: "number" },
+                  { key: "reserves", label: "Reserves", type: "number" },
+                  { key: "borrowing", label: "Borrowing", type: "number" },
+                ]}
+                rows={rows(detail, "financials")}
+                onChange={(r) => patch("financials", r)}
+              />
+              <div className="mt-3">
+                <Field label="Financials note"><input className="admin-input" value={scalar(detail, "financialsNote")} onChange={(e) => patch("financialsNote", e.target.value)} /></Field>
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-line p-3">
+              <p className="text-[11.5px] font-bold uppercase tracking-wide text-ink">8 · Promoters, objectives &amp; peers</p>
+              <div className="grid gap-3 md:grid-cols-3">
+                <Field label="Promoter holding pre (text, e.g. 100%)" full><input className="admin-input" value={scalar(detail, "promoterPre")} onChange={(e) => patch("promoterPre", e.target.value)} /></Field>
+                <Field label="Promoter holding post (text)" full><input className="admin-input" value={scalar(detail, "promoterPost")} onChange={(e) => patch("promoterPost", e.target.value)} /></Field>
+                <Field label="Promoter text" full><textarea className="admin-input" rows={3} value={scalar(detail, "promotersText")} onChange={(e) => patch("promotersText", e.target.value)} /></Field>
+              </div>
+              <div className="mt-3">
+                <RowsEditor
+                  label="Issue objectives"
+                  addLabel="Add objective"
+                  columns={[{ key: "objective", label: "Objective", type: "textarea", placeholder: "Capital expenditure for…" }]}
+                  rows={rows(detail, "objectives").map((r) => ({ objective: String((r as DetailRow).objective ?? (r as unknown as string)) }))}
+                  onChange={(r) => patch("objectives", r.map((x) => String(x.objective ?? "")).filter(Boolean))}
+                />
+              </div>
+              <div className="mt-3">
+                <RowsEditor
+                  label="Peers comparison"
+                  hint="MoneyNaama ke doosre IPOs/sectors ke indicative figures"
+                  addLabel="Add peer"
+                  columns={[
+                    { key: "name", label: "Company", placeholder: "Peer name" },
+                    { key: "pb", label: "P/B", placeholder: "4.2" },
+                    { key: "pe", label: "P/E", placeholder: "38.5" },
+                    { key: "ronw", label: "RoNW", placeholder: "21.4%" },
+                    { key: "revenue", label: "Revenue (Cr)", placeholder: "1,240" },
+                  ]}
+                  rows={rows(detail, "peers")}
+                  onChange={(r) => patch("peers", r)}
+                />
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-line p-3">
+              <p className="text-[11.5px] font-bold uppercase tracking-wide text-ink">9 · Contacts &amp; FAQs</p>
+              <div className="grid gap-3 lg:grid-cols-2">
+                <ContactFields
+                  title="Company contact"
+                  value={flat(detail, "companyContact")}
+                  onChange={(v) => patch("companyContact", Object.values(v).some((s) => s.trim()) ? v : undefined)}
+                />
+                <ContactFields
+                  title="Registrar contact"
+                  value={flat(detail, "registrarContact")}
+                  onChange={(v) => patch("registrarContact", Object.values(v).some((s) => s.trim()) ? v : undefined)}
+                />
+              </div>
+              <div className="mt-3">
+                <RowsEditor
+                  label="IPO FAQs"
+                  addLabel="Add FAQ"
+                  columns={[
+                    { key: "q", label: "Question", placeholder: "What is the price band?" },
+                    { key: "a", label: "Answer", type: "textarea", placeholder: "The price band is ₹…" },
+                  ]}
+                  rows={rows(detail, "faqs")}
+                  onChange={(r) => patch("faqs", r)}
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div className="flex items-center gap-6 sm:col-span-2 lg:col-span-3">
           <label className="flex items-center gap-2 text-sm font-bold text-ink">
             <input type="checkbox" checked={bool("drhp_filed")} onChange={(e) => set("drhp_filed", e.target.checked)} /> DRHP filed
@@ -204,6 +517,43 @@ function Field({ label, children, full }: { label: string; children: React.React
     <div className={full ? "sm:col-span-2 lg:col-span-3" : ""}>
       <label className="admin-label">{label}</label>
       {children}
+    </div>
+  );
+}
+
+/** Company / registrar contact ka fixed 5-field form (detail_json.companyContact). */
+function ContactFields({
+  title,
+  value,
+  onChange,
+}: {
+  title: string;
+  value: Record<string, string>;
+  onChange: (v: Record<string, string>) => void;
+}) {
+  const cols: [string, string][] = [
+    ["name", "Name / firm"],
+    ["phone", "Phone"],
+    ["email", "Email"],
+    ["website", "Website"],
+    ["address", "Address"],
+  ];
+  return (
+    <div className="min-w-0">
+      <label className="admin-label">{title}</label>
+      <div className="mt-1 space-y-2">
+        {cols.map(([k, l]) => (
+          <div key={k}>
+            <span className="block text-[10px] font-extrabold uppercase tracking-wide text-muted">{l}</span>
+            <input
+              className="admin-input"
+              type={k === "email" ? "email" : k === "website" ? "url" : "text"}
+              value={value[k] ?? ""}
+              onChange={(e) => onChange({ ...value, [k]: e.target.value })}
+            />
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

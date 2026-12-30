@@ -2,26 +2,39 @@
 
 import { useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
-import type { Ipo } from "@/lib/types";
+import { Link } from "@/i18n/navigation";
+import type { Ipo, IpoDetail } from "@/lib/types";
 import { fmtDateShort, fmtPrice } from "@/lib/format";
 import SectionHeading from "./SectionHeading";
 import RichContent from "./RichContent";
+import { Pie } from "./IpoDetailBlocks";
 
 /**
  * Home "IPO Deep-Dive" section (reference screenshot 2): open IPO selector pills
  * (AAJ BAND badge jab close date today ho), meta row (industry · dates, price band,
- * subscription, star rating), aur andar 4 tabs — About / Financials / Strengths vs
- * Risks / Valuation. Har slot DB-driven; value missing ho to dash (slot kabhi hide nahi).
- * GMP-free brand rule: meta row me koi GMP/gray-market figure nahi.
+ * subscription, star rating), aur andar 8 tabs — About / Subscription / Financials /
+ * Strengths vs Risks / Valuation / Reservation / Peers / Objectives.
+ *
+ * Pehle 4 tabs `ipos` ke deep-dive columns se bharte hain; naye 4 tabs
+ * `ipos.detail_json` (Admin → IPOs → Edit → "IPO Detail Page") se aate hain, wahi
+ * data jo IPO detail page par full width me dikhta he. Rule same:
+ *   - slot DB-driven, value missing ho to dash (slot kabhi hide nahi karte);
+ *   - GMP-free brand rule — koi GMP/gray-market figure nahi.
  */
+type Tab = "about" | "sub" | "fin" | "sr" | "val" | "res" | "peers" | "obj";
+
 export default function IpoDeepDive({ ipos, today }: { ipos: Ipo[]; today: string }) {
   const t = useTranslations("one");
+  const tt = useTranslations();
   const locale = useLocale();
   const [sel, setSel] = useState(0);
-  const [tab, setTab] = useState<"about" | "fin" | "sr" | "val">("about");
+  const [tab, setTab] = useState<Tab>("about");
   const d = (iso: string | null) => fmtDateShort(iso, locale);
+  /** Detail-blocks (Pie/tables) ke liye ipoDetail.* translator. */
+  const td = (key: string, values?: Record<string, string | number>) => tt(`ipoDetail.${key}`, values);
 
   const ipo = ipos[Math.min(sel, ipos.length - 1)] ?? null;
+  const detail: IpoDetail | null = ipo?.detail ?? null;
 
   return (
     <section>
@@ -84,15 +97,20 @@ export default function IpoDeepDive({ ipos, today }: { ipos: Ipo[]; today: strin
               {(
                 [
                   ["about", t("ddTabAbout")],
+                  ["sub", t("ddTabSub")],
                   ["fin", t("ddTabFin")],
                   ["sr", t("ddTabSr")],
                   ["val", t("ddTabVal")],
-                ] as const
+                  ["res", t("ddTabRes")],
+                  ["peers", t("ddTabPeers")],
+                  ["obj", t("ddTabObj")],
+                ] as [Tab, string][]
               ).map(([key, label]) => (
                 <button
                   key={key}
                   type="button"
                   onClick={() => setTab(key)}
+                  aria-pressed={tab === key}
                   className={
                     tab === key
                       ? "cursor-pointer rounded-full bg-brand px-4 py-2 text-[12px] font-extrabold text-white transition"
@@ -120,29 +138,49 @@ export default function IpoDeepDive({ ipos, today }: { ipos: Ipo[]; today: strin
                 </>
               )}
 
+              {tab === "sub" && (
+                <>
+                  <div className="min-w-0">
+                    <p className="text-[11px] font-extrabold uppercase tracking-wide text-ink">{t("ddSubHead")}</p>
+                    <SubBars rows={detail?.subscription ?? []} />
+                    {detail?.subscriptionNote ? (
+                      <p className="mt-3 text-[11.5px] leading-relaxed text-muted break-words">
+                        {detail.subscriptionNote}
+                      </p>
+                    ) : null}
+                  </div>
+                  <div>
+                    <p className="text-[11px] font-extrabold uppercase tracking-wide text-ink">{t("ddStatusHead")}</p>
+                    <div className="mt-1">
+                      <Kv label={t("subHead")} value={x(ipo.sub_total)} />
+                      <Kv label="QIB" value={x(ipo.sub_qib)} />
+                      <Kv label="NII" value={x(ipo.sub_nii)} />
+                      <Kv label="RII" value={x(ipo.sub_rii)} />
+                      <Kv label={t("ddApps")} value={detail?.applications?.total ?? "—"} />
+                    </div>
+                    {detail?.statusNote ? (
+                      <p className="mt-2 text-[11.5px] leading-relaxed text-muted break-words">{detail.statusNote}</p>
+                    ) : null}
+                  </div>
+                </>
+              )}
+
               {tab === "fin" && (
                 <>
-                  <p className="min-w-0 text-[13px] leading-relaxed text-[#525252]">
-                    {t("ddFinNote", {
-                      revenue: cr(ipo.revenue_cr),
-                      profit: cr(ipo.profit_cr),
-                      margin:
-                        ipo.revenue_cr !== null && ipo.profit_cr !== null && ipo.revenue_cr > 0
-                          ? `${((ipo.profit_cr / ipo.revenue_cr) * 100).toFixed(1)}%`
-                          : "—",
-                    })}
-                  </p>
+                  <div className="min-w-0">
+                    <p className="text-[13px] leading-relaxed text-[#525252]">
+                      {t("ddFinNote", {
+                        revenue: crNum(ipo.revenue_cr),
+                        profit: crNum(ipo.profit_cr),
+                        margin: pctOf(ipo.revenue_cr, ipo.profit_cr),
+                      })}
+                    </p>
+                    <FinTable rows={detail?.financials ?? []} td={td} />
+                  </div>
                   <div>
                     <Kv label={t("ddRevenue")} value={cr(ipo.revenue_cr)} />
                     <Kv label={t("ddProfit")} value={cr(ipo.profit_cr)} />
-                    <Kv
-                      label={t("ddMargin")}
-                      value={
-                        ipo.revenue_cr !== null && ipo.profit_cr !== null && ipo.revenue_cr > 0
-                          ? `${((ipo.profit_cr / ipo.revenue_cr) * 100).toFixed(1)}%`
-                          : "—"
-                      }
-                    />
+                    <Kv label={t("ddMargin")} value={pctOf(ipo.revenue_cr, ipo.profit_cr)} />
                     <Kv label={t("ddIssueSize")} value={cr(ipo.issue_size_cr)} />
                   </div>
                 </>
@@ -175,9 +213,95 @@ export default function IpoDeepDive({ ipos, today }: { ipos: Ipo[]; today: strin
                     />
                     <Kv label={t("ddLot")} value={ipo.lot_size !== null ? String(ipo.lot_size) : "—"} />
                     <Kv label={t("ddIssueSize")} value={cr(ipo.issue_size_cr)} />
+                    <ValGroups detail={detail} />
                   </div>
                 </>
               )}
+
+              {tab === "res" && (
+                <>
+                  <div className="min-w-0">
+                    <p className="text-[11px] font-extrabold uppercase tracking-wide text-ink">{t("ddResHead")}</p>
+                    {detail?.reservationIntro ? (
+                      <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted break-words">
+                        {detail.reservationIntro}
+                      </p>
+                    ) : null}
+                    <div className="mt-1">
+                      <Kv label={t("ddLot")} value={ipo.lot_size !== null ? String(ipo.lot_size) : "—"} />
+                      <Kv label={t("ddMinInv")} value={minInvestment(ipo)} />
+                      <Kv label={t("ddFaceValue")} value={kvValue(detail, "Face value") ?? "—"} />
+                      <Kv label={t("ddRetailPortion")} value={kvValue(detail, "Retail portion") ?? "—"} />
+                    </div>
+                    <LotRows rows={detail?.lots ?? []} td={td} />
+                  </div>
+                  <div>
+                    {detail?.reservation?.length ? (
+                      <Pie
+                        td={td}
+                        slices={detail.reservation
+                          .filter((r) => !r.indent && (r.percent ?? 0) > 0)
+                          .map((r) => ({ label: r.category, percent: r.percent ?? 0 }))}
+                      />
+                    ) : (
+                      <p className="text-[12.5px] text-muted">—</p>
+                    )}
+                  </div>
+                </>
+              )}
+
+              {tab === "peers" && (
+                <>
+                  <div className="min-w-0">
+                    <p className="text-[11px] font-extrabold uppercase tracking-wide text-ink">{t("ddPeersHead")}</p>
+                    <PeersTable rows={detail?.peers ?? []} td={td} />
+                  </div>
+                  <div>
+                    <Kv label={t("ddRegistrar")} value={ipo.registrar ?? "—"} />
+                    <Kv label={t("ddIndustry")} value={ipo.industry ?? "—"} />
+                    <Kv label={t("ddListing")} value={ipo.listing_date ? d(ipo.listing_date) : "—"} />
+                    <Kv label={t("ddRating")} value={ipo.rating !== null ? `${parseFloat(ipo.rating.toFixed(1))}/5` : "—"} />
+                    <p className="mt-2 text-[11.5px] leading-relaxed text-muted break-words">{td("peersNote")}</p>
+                  </div>
+                </>
+              )}
+
+              {tab === "obj" && (
+                <>
+                  <div className="min-w-0">
+                    <p className="text-[11px] font-extrabold uppercase tracking-wide text-ink">{t("ddObjHead")}</p>
+                    <ul className="mt-2 space-y-2">
+                      {(detail?.objectives ?? []).length === 0 ? (
+                        <li className="text-[12.5px] text-muted">—</li>
+                      ) : (
+                        (detail?.objectives ?? []).map((o, i) => (
+                          <li key={i} className="flex items-start gap-2 text-[12.5px] leading-relaxed text-[#525252]">
+                            <span aria-hidden className="mt-1.5 size-1.5 shrink-0 rounded-full bg-brand" />
+                            <span className="min-w-0 break-words">{o}</span>
+                          </li>
+                        ))
+                      )}
+                    </ul>
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-[11px] font-extrabold uppercase tracking-wide text-ink">{t("ddPromoters")}</p>
+                    <p className="mt-2 text-[12.5px] leading-relaxed text-[#525252] break-words">
+                      {detail?.promotersText ?? "—"}
+                    </p>
+                    <div className="mt-1">
+                      <Kv label={t("ddPromoterPre")} value={detail?.promoterPre ?? pct(ipo.promoter_pre)} />
+                      <Kv label={t("ddPromoterPost")} value={detail?.promoterPost ?? pct(ipo.promoter_post)} />
+                    </div>
+                  </div>
+                </>
+              )}
+            </div>
+
+            {/* detail page ka link — ye sab blocks wahin full width me milte hain */}
+            <div className="mt-5 border-t border-line pt-4">
+              <Link href={`/ipo/${ipo.slug}`} className="text-[12.5px] font-bold text-brand hover:underline">
+                {t("ddFullDetails")} →
+              </Link>
             </div>
           </div>
         </>
@@ -186,11 +310,32 @@ export default function IpoDeepDive({ ipos, today }: { ipos: Ipo[]; today: strin
   );
 }
 
+/* ------------------------------------------------------------------ tiny bits */
+
 function pct(v: number | null): string {
   return v !== null ? `${parseFloat(v.toFixed(1))}%` : "—";
 }
 function cr(v: number | null): string {
   return v !== null ? `₹${parseFloat(v.toFixed(1))} Cr` : "—";
+}
+/** Sirf number ("310.2") — ddFinNote ke chaaron locales me ₹ + Cr message me pehle se he. */
+function crNum(v: number | null): string {
+  return v !== null ? String(parseFloat(v.toFixed(1))) : "—";
+}
+/** Subscription multiple, trailing zeros cut (2.00 -> 2). */
+function x(v: number | null): string {
+  return v !== null ? `${parseFloat(v.toFixed(2))}×` : "—";
+}
+function pctOf(rev: number | null, prof: number | null): string {
+  return rev !== null && prof !== null && rev > 0 ? `${((prof / rev) * 100).toFixed(1)}%` : "—";
+}
+function minInvestment(ipo: Ipo): string {
+  const v = ipo.lot_size && ipo.price_max ? Math.round(ipo.lot_size * ipo.price_max) : null;
+  return v !== null ? `${fmtPrice(v)} (${ipo.lot_size} ${ipo.lot_size === 1 ? "share" : "shares"})` : "—";
+}
+/** "IPO Details" KV list se value uthata he (face value / retail portion). */
+function kvValue(detail: IpoDetail | null, label: string): string | undefined {
+  return detail?.keyValues?.find((r) => r.label.toLowerCase() === label.toLowerCase())?.value;
 }
 
 function Kv({ label, value }: { label: string; value: string }) {
@@ -198,6 +343,177 @@ function Kv({ label, value }: { label: string; value: string }) {
     <div className="flex items-baseline justify-between gap-4 border-b border-dashed border-line py-2.5 last:border-0">
       <span className="min-w-0 text-[12px] font-semibold text-muted break-words">{label}</span>
       <span className="shrink-0 text-right text-[13px] font-extrabold text-ink break-words">{value}</span>
+    </div>
+  );
+}
+
+/** Category-wise subscription multiples — compact bars (max value = full width). */
+function SubBars({ rows }: { rows: { category: string; times: string }[] }) {
+  if (!rows.length) return <p className="mt-2 text-[12.5px] text-muted">—</p>;
+  const max = rows.reduce((m, r) => Math.max(m, parseFloat(r.times) || 0), 0) || 1;
+  return (
+    <ul className="mt-2 space-y-2">
+      {rows.map((r) => {
+        const v = parseFloat(r.times) || 0;
+        const isTotal = r.category === "Total";
+        return (
+          <li key={r.category} className="min-w-0">
+            <div className="flex items-baseline justify-between gap-3 text-[12px]">
+              <span className={`break-words ${isTotal ? "font-extrabold text-ink" : "font-semibold text-muted"}`}>
+                {r.category}
+              </span>
+              <span className={`shrink-0 font-extrabold ${isTotal ? "text-brand" : "text-ink"}`}>{r.times}</span>
+            </div>
+            <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-soft">
+              <div
+                className={`h-full rounded-full ${isTotal ? "bg-brand" : "bg-cta"}`}
+                style={{ width: `${Math.max(2, (v / max) * 100)}%` }}
+              />
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+/** Market lot ladder — compact 3-row peek (full table detail page par). */
+function LotRows({
+  rows,
+  td,
+}: {
+  rows: NonNullable<IpoDetail["lots"]>;
+  td: (key: string, values?: Record<string, string | number>) => string;
+}) {
+  if (!rows.length) return null;
+  return (
+    <div className="mt-3 overflow-x-auto">
+      <table className="tbl-y text-[11.5px]">
+        <thead>
+          <tr className="bg-soft">
+            {[td("colApplication"), td("colLots"), td("colShares"), td("colAmount")].map((h) => (
+              <th key={h} className="px-2 py-1.5 text-left font-bold uppercase tracking-wide text-goldink whitespace-nowrap">
+                {h}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.slice(0, 3).map((r) => (
+            <tr key={r.application} className="border-t border-line">
+              <td className="px-2 py-1.5 font-bold text-ink break-words">{r.application}</td>
+              <td className="px-2 py-1.5 text-[#525252]">{r.lots}</td>
+              <td className="px-2 py-1.5 text-[#525252] whitespace-nowrap">{r.shares}</td>
+              <td className="px-2 py-1.5 text-[#525252] whitespace-nowrap">{r.amount}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/** Financials (In Crs.) — compact period table (grouped bar chart detail page par). */
+function FinTable({
+  rows,
+  td,
+}: {
+  rows: NonNullable<IpoDetail["financials"]>;
+  td: (key: string, values?: Record<string, string | number>) => string;
+}) {
+  if (!rows.length) return null;
+  const cols: [keyof NonNullable<IpoDetail["financials"]>[number], string][] = [
+    ["totalAssets", "Total Assets"],
+    ["totalRevenue", "Revenue"],
+    ["pat", "PAT"],
+    ["netWorth", "Net Worth"],
+    ["reserves", "Reserves"],
+    ["borrowing", "Borrowing"],
+  ];
+  return (
+    <div className="mt-4 overflow-x-auto">
+      <table className="tbl-y text-[11.5px]">
+        <caption className="mt-1 text-left text-[11px] font-semibold text-muted">{td("finUnit")}</caption>
+        <thead>
+          <tr className="bg-soft">
+            <th className="px-2 py-1.5 text-left font-bold uppercase tracking-wide text-goldink whitespace-nowrap">
+              {td("colAsOn")}
+            </th>
+            {cols.map(([, h]) => (
+              <th key={h} className="px-2 py-1.5 text-right font-bold uppercase tracking-wide text-goldink whitespace-nowrap">
+                {h}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r.period} className="border-t border-line">
+              <td className="px-2 py-1.5 font-bold text-ink whitespace-nowrap">{r.period}</td>
+              {cols.map(([k]) => (
+                <td key={String(k)} className="px-2 py-1.5 text-right text-[#525252] whitespace-nowrap">
+                  {Number(r[k]).toLocaleString("en-IN", { maximumFractionDigits: 1 })}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/** Valuations ke groups (Earnings / Returns / Fundamentals) — compact Kv rows. */
+function ValGroups({ detail }: { detail: IpoDetail | null }) {
+  const groups = detail?.valuations;
+  if (!groups) return null;
+  const all = [...groups.earnings, ...groups.returns, ...groups.fundamentals].slice(0, 6);
+  if (!all.length) return null;
+  return (
+    <div className="mt-1">
+      {all.map((r) => (
+        <Kv key={r.label} label={r.label} value={r.value} />
+      ))}
+    </div>
+  );
+}
+
+/** Peers comparison — compact table (full table + self row detail page par). */
+function PeersTable({
+  rows,
+  td,
+}: {
+  rows: NonNullable<IpoDetail["peers"]>;
+  td: (key: string, values?: Record<string, string | number>) => string;
+}) {
+  if (!rows.length) return <p className="mt-2 text-[12.5px] text-muted">—</p>;
+  const heads = [td("colPb"), td("colPe"), td("colRonw"), td("colRevenue")];
+  return (
+    <div className="mt-2 overflow-x-auto">
+      <table className="tbl-y text-[11.5px]">
+        <thead>
+          <tr className="bg-soft">
+            <th className="px-2 py-1.5 text-left font-bold uppercase tracking-wide text-goldink">—</th>
+            {heads.map((h) => (
+              <th key={h} className="px-2 py-1.5 text-right font-bold uppercase tracking-wide text-goldink whitespace-nowrap">
+                {h}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r.name} className="border-t border-line">
+              <td className="px-2 py-1.5 font-bold text-ink break-words">{r.name}</td>
+              {[r.pb, r.pe, r.ronw, r.revenue].map((v, i) => (
+                <td key={i} className="px-2 py-1.5 text-right text-[#525252] whitespace-nowrap">
+                  {v || "—"}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }

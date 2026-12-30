@@ -2,7 +2,7 @@ import { withApi } from "@/lib/api-helpers";
 import { NextRequest } from "next/server";
 import { fail, ok, readBody, requireAuth } from "@/lib/api-helpers";
 import { query, queryOne, execute } from "@/lib/db";
-import { slugify, syncIpoEvents } from "@/lib/admin";
+import { slugify, syncIpoEvents, mergeDetailJson } from "@/lib/admin";
 
 export const dynamic = "force-dynamic";
 
@@ -11,7 +11,10 @@ async function PUT_handler(req: NextRequest, ctx: { params: Promise<{ id: string
   if (auth.error) return fail(auth.error, auth.status);
   const { id } = await ctx.params;
   const ipoId = Number(id);
-  const existing = await queryOne(`SELECT id FROM ipos WHERE id=:id`, { id: ipoId });
+  const existing = await queryOne(
+    `SELECT id, detail_json FROM ipos WHERE id=:id`,
+    { id: ipoId }
+  );
   if (!existing) return fail("IPO not found", 404);
 
   let body: Record<string, unknown>;
@@ -25,6 +28,13 @@ async function PUT_handler(req: NextRequest, ctx: { params: Promise<{ id: string
   const status = ["upcoming", "open", "closed", "listed"].includes(String(body.status))
     ? String(body.status)
     : "upcoming";
+  // Body me `detail_json` ki chutti na ho to purana content bahal rakho; bheja hua
+  // JSON hi chalega (invalid par 400, chhup-ke wipe nahi).
+  const detail = mergeDetailJson(
+    body.detail_json,
+    (existing as { detail_json?: string | null }).detail_json ?? null
+  );
+  if ("error" in detail) return fail(detail.error);
 
   await query(
     `UPDATE ipos SET name=:name, logo_url=:logo_url, category=:category, industry=:industry,
@@ -33,7 +43,8 @@ async function PUT_handler(req: NextRequest, ctx: { params: Promise<{ id: string
        open_date=:open_date, close_date=:close_date, allotment_date=:allotment_date, listing_date=:listing_date,
        status=:status, drhp_filed=:drhp_filed, watchlist=:watchlist, seo_title=:seo_title, seo_description=:seo_description,
        promoter_pre=:promoter_pre, promoter_post=:promoter_post, fresh_issue_cr=:fresh_issue_cr, ofs_cr=:ofs_cr,
-       revenue_cr=:revenue_cr, profit_cr=:profit_cr, pe_ratio=:pe_ratio, rating=:rating, strengths=:strengths, risks=:risks
+       revenue_cr=:revenue_cr, profit_cr=:profit_cr, pe_ratio=:pe_ratio, rating=:rating, strengths=:strengths, risks=:risks,
+       detail_json=:detail_json
      WHERE id=:id`,
     {
       id: ipoId,
@@ -69,6 +80,7 @@ async function PUT_handler(req: NextRequest, ctx: { params: Promise<{ id: string
       rating: body.rating ? Number(body.rating) : null,
       strengths: String(body.strengths ?? "").trim() || null,
       risks: String(body.risks ?? "").trim() || null,
+      detail_json: detail.value,
     }
   );
   await syncIpoEvents(ipoId, {

@@ -208,6 +208,26 @@ for (const [slug, total, qib, nii, rii] of subs) {
 }
 console.log("subscriptions: seeded");
 
+// ---- ipos.detail_json (detail-page blocks; same generator as the migration SQL) ----
+const { buildDetail, selectPeers } = await import("./ipo-detail-data.mjs");
+{
+  const [all] = await conn.query(
+    `SELECT i.*, s.total AS sub_total, s.qib AS sub_qib, s.nii AS sub_nii, s.rii AS sub_rii
+     FROM ipos i LEFT JOIN subscriptions s ON s.ipo_id = i.id ORDER BY i.id`
+  );
+  for (const r of all) {
+    // same sector -> adjacent sector ordering, shared with the Hostinger migration script
+    const peers = selectPeers(all, r);
+    const detail = buildDetail(
+      { ...r, price_min: Number(r.price_min ?? 0), price_max: Number(r.price_max ?? 0) },
+      peers,
+      { total: r.sub_total, qib: r.sub_qib, nii: r.sub_nii, rii: r.sub_rii }
+    );
+    await conn.query("UPDATE ipos SET detail_json=? WHERE id=?", [JSON.stringify(detail), r.id]);
+  }
+  console.log(`ipos.detail_json: ${all.length} rows generated`);
+}
+
 // ---- performances ----
 const perfs = [
   ["sharma-energy", 180, 226, 25.6, 248, 37.8],

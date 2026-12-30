@@ -1,6 +1,6 @@
 import { query, queryOne, toNum } from "./db";
 import { cached, TTL } from "./cache";
-import type { Ipo, NewsItem, Podcast, Faq, GlossaryTerm, LearnArticle, CalendarEvent, TimelineStep } from "./types";
+import type { Ipo, IpoDetail, NewsItem, Podcast, Faq, GlossaryTerm, LearnArticle, CalendarEvent, TimelineStep } from "./types";
 
 const IPO_SELECT = `
   SELECT i.*,
@@ -57,6 +57,21 @@ export function deriveStatus(r: Record<string, unknown>): Ipo["status"] {
   return r.status as Ipo["status"];
 }
 
+/**
+ * `ipos.detail_json` (TEXT) -> typed object. Kharab JSON kabhi crash nahi karta —
+ * admin ne JSON manually edit kiya ho to section sirf hide ho jate hain.
+ */
+export function parseDetail(raw: unknown): IpoDetail | null {
+  const s = typeof raw === "string" ? raw.trim() : "";
+  if (!s) return null;
+  try {
+    const v = JSON.parse(s) as unknown;
+    return v && typeof v === "object" && !Array.isArray(v) ? (v as IpoDetail) : null;
+  } catch {
+    return null;
+  }
+}
+
 export function mapIpo(r: Record<string, unknown>): Ipo {
   const issuePrice = toNum(r.perf_issue_price);
   const listingPrice = toNum(r.perf_listing_price);
@@ -97,6 +112,8 @@ export function mapIpo(r: Record<string, unknown>): Ipo {
     rating: toNum(r.rating),
     strengths: (r.strengths as string) ?? null,
     risks: (r.risks as string) ?? null,
+    detail: parseDetail(r.detail_json),
+    updated_at: (r.updated_at as string) ?? null,
     open_date: (r.open_date as string) ?? null,
     close_date: (r.close_date as string) ?? null,
     allotment_date: (r.allotment_date as string) ?? null,

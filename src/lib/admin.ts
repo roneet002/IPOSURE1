@@ -8,6 +8,39 @@ export function slugify(text: string): string {
     .slice(0, 200);
 }
 
+/** `ipos.detail_json` ke liye size cap (chars) — ek badi paste se DB row bhaari na ho. */
+export const DETAIL_JSON_MAX = 400_000;
+
+/**
+ * Admin body -> `ipos.detail_json` ka final value.
+ * - key body me he hi nahi  -> purana value jaisa tha waisa rakho (doosre integrations
+ *   detail content na mita dein)
+ * - khaali string           -> null (public page ke detail blocks bas hide ho jaate hain)
+ * - invalid / oversized     -> error string; DB kabhi corrupt JSON pakadta hi nahi aur
+ *   admin ka likha hua content galti se null bhi nahi hota
+ */
+export function mergeDetailJson(
+  raw: unknown,
+  current: string | null
+): { value: string | null } | { error: string } {
+  if (raw === undefined) return { value: current };
+  const s = typeof raw === "string" ? raw.trim() : "";
+  if (!s) return { value: null };
+  if (s.length > DETAIL_JSON_MAX) {
+    return { error: `detail_json is too large (max ${DETAIL_JSON_MAX} characters)` };
+  }
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(s);
+  } catch {
+    return { error: "detail_json is not valid JSON" };
+  }
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+    return { error: "detail_json must be a JSON object" };
+  }
+  return { value: JSON.stringify(parsed) };
+}
+
 /** Keep calendar events in sync with an IPO's open/close/allotment/listing dates. */
 export async function syncIpoEvents(ipoId: number, dates: {
   open_date: string | null; close_date: string | null;

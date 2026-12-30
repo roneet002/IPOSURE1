@@ -3,6 +3,80 @@
 export type IpoStatus = "upcoming" | "open" | "closed" | "listed";
 export type IpoCategory = "mainboard" | "sme";
 
+/* ------------------------------------------------------------------ IPO detail page
+ * `ipos.detail_json` ka parsed shape. Har block optional hai — admin ne abhi fill nahi
+ * kiya to public page us section ko skip karta hai (khaali table kabhi nahi dikhate).
+ */
+export interface LabelValue {
+  label: string;
+  value: string;
+}
+
+export interface IpoDetail {
+  /** "Subscription Details" card — category-wise final multiples (bars). */
+  subscription?: { category: string; times: string }[];
+  subscriptionNote?: string;
+  /** "IPO Details" card ka KV list (face value, fresh issue, registrar, lead manager...). */
+  keyValues?: LabelValue[];
+  /** "Market Lot Size" card. */
+  lotIntro?: string;
+  lots?: { application: string; lots: string; shares: string; amount: string }[];
+  /** "IPO Documents" card (DRHP / RHP / ...) — url khaali ho to label hi dikhega. */
+  documents?: { label: string; url: string }[];
+  /** "IPO Reservation" card: intro line + category-wise shares offered + total. */
+  reservationIntro?: string;
+  reservation?: {
+    category: string;
+    sharesOffered: string;
+    maxAllottees?: string;
+    /** Pie chart ka share (0-100). Indent = sub-category (bHNI/sHNI). */
+    percent?: number;
+    indent?: boolean;
+  }[];
+  reservationTotal?: string;
+  /** "Subscription Status" day-wise table (QIB / NII split bHNI+sHNI / Retail / Total). */
+  statusIntro?: string;
+  statusDays?: {
+    day: string;
+    asOn: string;
+    qib: string;
+    nii: string;
+    bhni: string;
+    shni: string;
+    retail: string;
+    total: string;
+  }[];
+  /** "Anticipated Subscription on the basis of Applications" box. */
+  applications?: { total: string; bhni: string; shni: string; retail: string };
+  statusNote?: string;
+  /** "Valuations" card — 3 groups (Earnings / Returns / Fundamentals). */
+  valuations?: { earnings: LabelValue[]; returns: LabelValue[]; fundamentals: LabelValue[] };
+  valuationsNote?: string;
+  /** "Financials (In Crs.)" grouped bar chart. */
+  financials?: {
+    period: string;
+    totalAssets: number;
+    totalRevenue: number;
+    pat: number;
+    netWorth: number;
+    reserves: number;
+    borrowing: number;
+  }[];
+  financialsNote?: string;
+  /** "Promoter(s)" + "Issue Objectives" cards. */
+  promotersText?: string;
+  promoterPre?: string;
+  promoterPost?: string;
+  objectives?: string[];
+  /** "Peers Comparison" table. */
+  peers?: { name: string; pb: string; pe: string; ronw: string; revenue: string }[];
+  /** Contact Details + Registrar Contact Details cards. */
+  companyContact?: { name: string; phone: string; email: string; website: string; address: string };
+  registrarContact?: { name: string; phone: string; email: string; website: string; address: string };
+  /** Per-IPO FAQ accordion. */
+  faqs?: { q: string; a: string }[];
+}
+
 export interface Ipo {
   id: number;
   name: string;
@@ -34,6 +108,10 @@ export interface Ipo {
   /** Deep-dive: newline-separated lists. */
   strengths: string | null;
   risks: string | null;
+  /** Detail-page blocks (subscription/reservation/valuations/financials/peers/contacts/faqs). */
+  detail: IpoDetail | null;
+  /** Row ka last-edit timestamp (detail page ke "Updated … IST" pill ke liye). */
+  updated_at: string | null;
   open_date: string | null;
   close_date: string | null;
   allotment_date: string | null;
