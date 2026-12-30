@@ -8,6 +8,7 @@ import { fmtDateShort } from "@/lib/format";
 import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import SectionHeading from "./SectionHeading";
 import IpoTable from "./IpoTable";
+import OpenIpoCards from "./OpenIpoCards";
 
 interface Props {
   heroTitle: string;
@@ -23,13 +24,15 @@ interface Props {
   upcoming: Ipo[];
   trending: Ipo[];
   highlight: Ipo | null;
+  /** Close ho chuke par allotment out — open cards grid me Live cards ke saath. */
+  allotted: Ipo[];
 }
 
 /**
  * Hero (cream band + search card) + numbered sections 1-3.
  * Search state yahan rehta he taaki teeno tables filter ho sakein.
  */
-export default function HomeClient({ heroTitle, heroSubtitle, stats, mainboard, open, upcoming, trending, highlight }: Props) {
+export default function HomeClient({ heroTitle, heroSubtitle, stats, mainboard, open, upcoming, trending, highlight, allotted }: Props) {
   const t = useTranslations("one");
   const locale = useLocale();
   const [q, setQ] = useState("");
@@ -38,8 +41,12 @@ export default function HomeClient({ heroTitle, heroSubtitle, stats, mainboard, 
 
   const filt = (rows: Ipo[]) => (dq.trim() ? rows.filter((r) => r.name.toLowerCase().includes(dq.trim().toLowerCase())) : rows);
   const m = useMemo(() => filt(mainboard), [dq, mainboard]); // eslint-disable-line react-hooks/exhaustive-deps
-  const o = useMemo(() => filt(open), [dq, open]); // eslint-disable-line react-hooks/exhaustive-deps
   const u = useMemo(() => filt(upcoming), [dq, upcoming]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Open cards grid: live open IPO + allotment-out wale, open_date ke order me
+  const oc = useMemo(
+    () => filt([...open, ...allotted].sort((a, b) => (a.open_date ?? "").localeCompare(b.open_date ?? ""))),
+    [dq, open, allotted]
+  ); // eslint-disable-line react-hooks/exhaustive-deps
   const d = (iso: string | null) => fmtDateShort(iso, locale);
 
   const s = stats;
@@ -146,7 +153,24 @@ export default function HomeClient({ heroTitle, heroSubtitle, stats, mainboard, 
 
       {/* ============ SECTIONS 1-3 ============ */}
       <div className="container-site space-y-10 py-10">
+        {/* Open IPO section sabse pehle — reference jaisa card grid (Live + Allotment Out). */}
         <section id="sec-1">
+          <SectionHeading
+            secKey="sec.home.s2"
+            title={t("s2t")}
+            subtitle={t("s2s")}
+            right={
+              <Link href="/open-ipos" className="text-[12px] font-extrabold text-brand hover:underline">
+                {t("allOpen")} →
+              </Link>
+            }
+          />
+          <div className="mt-4">
+            <OpenIpoCards ipos={oc} />
+          </div>
+        </section>
+
+        <section>
           <SectionHeading
             secKey="sec.home.s1"
             title={t("s1t")}
@@ -159,22 +183,6 @@ export default function HomeClient({ heroTitle, heroSubtitle, stats, mainboard, 
           />
           <div className="mt-4">
             <IpoTable rows={m} />
-          </div>
-        </section>
-
-        <section>
-          <SectionHeading
-            secKey="sec.home.s2"
-            title={t("s2t")}
-            subtitle={t("s2s")}
-            right={
-              <Link href="/open-ipos" className="text-[12px] font-extrabold text-brand hover:underline">
-                {t("allOpen")} →
-              </Link>
-            }
-          />
-          <div className="mt-4">
-            <IpoTable rows={o} />
           </div>
         </section>
 

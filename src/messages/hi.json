@@ -421,6 +421,11 @@
     "faqH": "FAQ",
     "subStartsPre": "सब्सक्रिप्शन",
     "subStartsPost": "से शुरू होगा",
-    "colOpenClose": "ओपन – क्लोज"
+    "colOpenClose": "ओपन – क्लोज",
+    "cardPrice": "ऑफर प्राइस",
+    "cardView": "देखें",
+    "cardApply": "अप्लाई",
+    "cardLive": "लाइव",
+    "cardAllotOut": "अलॉटमेंट आउट"
   }
 }

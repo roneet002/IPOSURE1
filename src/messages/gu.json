@@ -421,6 +421,11 @@
     "faqH": "FAQ",
     "subStartsPre": "સબસ્ક્રિપ્શન",
     "subStartsPost": "થી શરૂ થશે",
-    "colOpenClose": "ઓપન – ક્લોઝ"
+    "colOpenClose": "ઓપન – ક્લોઝ",
+    "cardPrice": "ઓફર કિંમત",
+    "cardView": "જુઓ",
+    "cardApply": "અરજી કરો",
+    "cardLive": "લાઇવ",
+    "cardAllotOut": "ફાળવણી બહાર"
   }
 }

@@ -421,6 +421,11 @@
     "faqH": "FAQ",
     "subStartsPre": "Subscription",
     "subStartsPost": "se shuru hoga",
-    "colOpenClose": "Open – Close"
+    "colOpenClose": "Open – Close",
+    "cardPrice": "Offer Price",
+    "cardView": "View",
+    "cardApply": "Apply",
+    "cardLive": "Live",
+    "cardAllotOut": "Allotment Out"
   }
 }

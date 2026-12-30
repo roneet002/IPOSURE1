@@ -29,7 +29,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       safe(getSettings, {} as Record<string, string>),
       safe(getOpenIpos, []),
       safe(getUpcomingIpos, []),
-      safe(getRecentlyClosed, []),
+      safe(() => getRecentlyClosed(8), []),
       safe(getPerformances, []),
       safe(getNews, []),
       safe(getPodcasts, { youtube: [], instagram: [] }),
@@ -49,6 +49,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const mb = (list: typeof openR.data) => list.filter((i) => i.category === "mainboard");
   const openIpos = mb(openR.data);
   const upcoming = mb(upcomingR.data);
+  // "Allotment Out" cards: close ho chuka, allotment date aa gayi, listing abhi nahi.
+  const todayIST = new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(0, 10);
+  const allotted = mb(closedR.data).filter(
+    (i) => i.status !== "listed" && i.allotment_date !== null && i.allotment_date.slice(0, 10) <= todayIST
+  );
   const performances = perfR.data;
   const mainboard = [...openIpos, ...upcoming];
   const trending = [...mainboard]
@@ -76,6 +81,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         upcoming={upcoming}
         trending={trending}
         highlight={highlight}
+        allotted={allotted}
       />
 
       <div className="container-site space-y-10 pb-12">
