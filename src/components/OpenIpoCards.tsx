@@ -10,8 +10,10 @@ import { CategoryBadge } from "./Badges";
 /**
  * Home "Open IPO" section: reference-screenshot jaisa card grid — logo + name +
  * open/close dates, category + status pill (Live / Allotment Out), char stats
- * (Offer Price, Lot Size, Subscription, Issue Size), divider aur right-aligned
- * action buttons (View + Apply, ya allotment nikal chuka ho to Check Allotment).
+ * (Offer Price, Lot Size, Subscription, Issue Size), divider aur right-aligned ek
+ * action button **View Details** (`/ipo/<slug>`). Round 10 se pehle yahan Apply /
+ * Check Allotment buttons bhi the; woh hataye gaye (allotment page nav + TopBar se
+ * aata he).
  * Red-yellow-white theme me; data server se aata he (open + allotment-out mainboard IPOs).
  */
 export default function OpenIpoCards({ ipos }: { ipos: Ipo[] }) {
@@ -124,18 +126,10 @@ export default function OpenIpoCards({ ipos }: { ipos: Ipo[] }) {
             })()}
 
             <div className="mt-auto flex flex-wrap justify-end gap-2 border-t border-line pt-4">
-              <Link href={`/ipo/${ipo.slug}`} className="btn-white !px-5 !py-2 !text-[12px]">
-                {t("cardView")}
+              {/* Round 10: card par sirf ek action — Apply / Check Allotment hata diye. */}
+              <Link href={`/ipo/${ipo.slug}`} className="btn-red !px-5 !py-2 !text-[12px]">
+                {t("viewDetails")}
               </Link>
-              {live ? (
-                <Link href={`/ipo/${ipo.slug}`} className="btn-red !px-5 !py-2 !text-[12px]">
-                  {t("cardApply")}
-                </Link>
-              ) : (
-                <Link href="/allotment" className="btn-red !px-5 !py-2 !text-[12px]">
-                  {t("checkBtn")}
-                </Link>
-              )}
             </div>
           </article>
         );

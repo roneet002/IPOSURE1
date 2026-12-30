@@ -19,9 +19,30 @@ import { Pie } from "./IpoDetailBlocks";
  * `ipos.detail_json` (Admin → IPOs → Edit → "IPO Detail Page") se aate hain, wahi
  * data jo IPO detail page par full width me dikhta he. Rule same:
  *   - slot DB-driven, value missing ho to dash (slot kabhi hide nahi karte);
- *   - GMP-free brand rule — koi GMP/gray-market figure nahi.
+ *   - GMP-free brand rule — koi GMP/gray-market figure nahi;
+ *   - Round 10: home section teaser he, isliye har tab me data 4-5 line tak capped
+ *     he aur niche "View Details" button jo detail page ke USI block anchor par
+ *     le jata he (`DD_ANCHOR`).
  */
 type Tab = "about" | "sub" | "fin" | "sr" | "val" | "res" | "peers" | "obj";
+
+/**
+ * Har tab ka "View Details" button IPO detail page ke USI block par landing karta he
+ * (anchor ids `src/components/IpoDetailBlocks.tsx` + detail page se neeche).
+ */
+const DD_ANCHOR: Record<Tab, string> = {
+  about: "about",
+  sub: "subscription",
+  fin: "financials",
+  sr: "strengths-risks",
+  val: "valuations",
+  res: "reservation",
+  peers: "peers",
+  obj: "objectives",
+};
+
+/** Home section compact rakhne ka cap — poora data detail page par he. */
+const LINE_CAP = 3;
 
 export default function IpoDeepDive({ ipos, today }: { ipos: Ipo[]; today: string }) {
   const t = useTranslations("one");
@@ -126,7 +147,10 @@ export default function IpoDeepDive({ ipos, today }: { ipos: Ipo[]; today: strin
               {tab === "about" && (
                 <>
                   <div className="min-w-0 text-[13px] leading-relaxed text-[#525252]">
-                    <RichContent html={ipo.about} />
+                    {/* 4-5 line cap — poori company detail `/ipo/<slug>#about` par he */}
+                    <div className="line-clamp-5">
+                      <RichContent html={ipo.about} />
+                    </div>
                   </div>
                   <div>
                     <Kv label={t("ddPromoterPre")} value={pct(ipo.promoter_pre)} />
@@ -142,9 +166,9 @@ export default function IpoDeepDive({ ipos, today }: { ipos: Ipo[]; today: strin
                 <>
                   <div className="min-w-0">
                     <p className="text-[11px] font-extrabold uppercase tracking-wide text-ink">{t("ddSubHead")}</p>
-                    <SubBars rows={detail?.subscription ?? []} />
+                    <SubBars rows={(detail?.subscription ?? []).slice(0, 4)} />
                     {detail?.subscriptionNote ? (
-                      <p className="mt-3 text-[11.5px] leading-relaxed text-muted break-words">
+                      <p className="mt-3 line-clamp-3 text-[11.5px] leading-relaxed text-muted break-words">
                         {detail.subscriptionNote}
                       </p>
                     ) : null}
@@ -156,10 +180,9 @@ export default function IpoDeepDive({ ipos, today }: { ipos: Ipo[]; today: strin
                       <Kv label="QIB" value={x(ipo.sub_qib)} />
                       <Kv label="NII" value={x(ipo.sub_nii)} />
                       <Kv label="RII" value={x(ipo.sub_rii)} />
-                      <Kv label={t("ddApps")} value={detail?.applications?.total ?? "—"} />
                     </div>
                     {detail?.statusNote ? (
-                      <p className="mt-2 text-[11.5px] leading-relaxed text-muted break-words">{detail.statusNote}</p>
+                      <p className="mt-2 line-clamp-3 text-[11.5px] leading-relaxed text-muted break-words">{detail.statusNote}</p>
                     ) : null}
                   </div>
                 </>
@@ -175,7 +198,7 @@ export default function IpoDeepDive({ ipos, today }: { ipos: Ipo[]; today: strin
                         margin: pctOf(ipo.revenue_cr, ipo.profit_cr),
                       })}
                     </p>
-                    <FinTable rows={detail?.financials ?? []} td={td} />
+                    <FinTable rows={(detail?.financials ?? []).slice(-3)} td={td} />
                   </div>
                   <div>
                     <Kv label={t("ddRevenue")} value={cr(ipo.revenue_cr)} />
@@ -188,8 +211,8 @@ export default function IpoDeepDive({ ipos, today }: { ipos: Ipo[]; today: strin
 
               {tab === "sr" && (
                 <>
-                  <ListBlock title={t("ddStrengths")} text={ipo.strengths} tone="good" />
-                  <ListBlock title={t("ddRisks")} text={ipo.risks} tone="bad" />
+                  <ListBlock title={t("ddStrengths")} text={ipo.strengths} tone="good" limit={LINE_CAP} />
+                  <ListBlock title={t("ddRisks")} text={ipo.risks} tone="bad" limit={LINE_CAP} />
                 </>
               )}
 
@@ -207,12 +230,7 @@ export default function IpoDeepDive({ ipos, today }: { ipos: Ipo[]; today: strin
                       label={t("ddPe")}
                       value={ipo.pe_ratio !== null ? `${parseFloat(ipo.pe_ratio.toFixed(1))}x` : "—"}
                     />
-                    <Kv
-                      label={t("ddPriceBand")}
-                      value={ipo.price_min !== null ? `${fmtPrice(ipo.price_min)}–${fmtPrice(ipo.price_max)}` : "—"}
-                    />
                     <Kv label={t("ddLot")} value={ipo.lot_size !== null ? String(ipo.lot_size) : "—"} />
-                    <Kv label={t("ddIssueSize")} value={cr(ipo.issue_size_cr)} />
                     <ValGroups detail={detail} />
                   </div>
                 </>
@@ -223,17 +241,16 @@ export default function IpoDeepDive({ ipos, today }: { ipos: Ipo[]; today: strin
                   <div className="min-w-0">
                     <p className="text-[11px] font-extrabold uppercase tracking-wide text-ink">{t("ddResHead")}</p>
                     {detail?.reservationIntro ? (
-                      <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted break-words">
+                      <p className="mt-1.5 line-clamp-3 text-[12.5px] leading-relaxed text-muted break-words">
                         {detail.reservationIntro}
                       </p>
                     ) : null}
                     <div className="mt-1">
-                      <Kv label={t("ddLot")} value={ipo.lot_size !== null ? String(ipo.lot_size) : "—"} />
                       <Kv label={t("ddMinInv")} value={minInvestment(ipo)} />
                       <Kv label={t("ddFaceValue")} value={kvValue(detail, "Face value") ?? "—"} />
                       <Kv label={t("ddRetailPortion")} value={kvValue(detail, "Retail portion") ?? "—"} />
                     </div>
-                    <LotRows rows={detail?.lots ?? []} td={td} />
+                    {/* Lot ladder yahan se hataya (round 10) — detail page ka #reservation/#lots poora table he. */}
                   </div>
                   <div>
                     {detail?.reservation?.length ? (
@@ -254,7 +271,7 @@ export default function IpoDeepDive({ ipos, today }: { ipos: Ipo[]; today: strin
                 <>
                   <div className="min-w-0">
                     <p className="text-[11px] font-extrabold uppercase tracking-wide text-ink">{t("ddPeersHead")}</p>
-                    <PeersTable rows={detail?.peers ?? []} td={td} />
+                    <PeersTable rows={(detail?.peers ?? []).slice(0, 3)} td={td} />
                   </div>
                   <div>
                     <Kv label={t("ddRegistrar")} value={ipo.registrar ?? "—"} />
@@ -274,7 +291,7 @@ export default function IpoDeepDive({ ipos, today }: { ipos: Ipo[]; today: strin
                       {(detail?.objectives ?? []).length === 0 ? (
                         <li className="text-[12.5px] text-muted">—</li>
                       ) : (
-                        (detail?.objectives ?? []).map((o, i) => (
+                        (detail?.objectives ?? []).slice(0, LINE_CAP).map((o, i) => (
                           <li key={i} className="flex items-start gap-2 text-[12.5px] leading-relaxed text-[#525252]">
                             <span aria-hidden className="mt-1.5 size-1.5 shrink-0 rounded-full bg-brand" />
                             <span className="min-w-0 break-words">{o}</span>
@@ -285,7 +302,7 @@ export default function IpoDeepDive({ ipos, today }: { ipos: Ipo[]; today: strin
                   </div>
                   <div className="min-w-0">
                     <p className="text-[11px] font-extrabold uppercase tracking-wide text-ink">{t("ddPromoters")}</p>
-                    <p className="mt-2 text-[12.5px] leading-relaxed text-[#525252] break-words">
+                    <p className="mt-2 line-clamp-4 text-[12.5px] leading-relaxed text-[#525252] break-words">
                       {detail?.promotersText ?? "—"}
                     </p>
                     <div className="mt-1">
@@ -297,8 +314,11 @@ export default function IpoDeepDive({ ipos, today }: { ipos: Ipo[]; today: strin
               )}
             </div>
 
-            {/* detail page ka link — ye sab blocks wahin full width me milte hain */}
-            <div className="mt-5 border-t border-line pt-4">
+            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-line pt-4">
+              {/* Round 10: data 4-5 line cap — poora block detail page ke usi section me. */}
+              <Link href={`/ipo/${ipo.slug}#${DD_ANCHOR[tab]}`} className="btn-red !px-5 !py-2 !text-[12px]">
+                {t("viewDetails")} →
+              </Link>
               <Link href={`/ipo/${ipo.slug}`} className="text-[12.5px] font-bold text-brand hover:underline">
                 {t("ddFullDetails")} →
               </Link>
@@ -377,42 +397,6 @@ function SubBars({ rows }: { rows: { category: string; times: string }[] }) {
   );
 }
 
-/** Market lot ladder — compact 3-row peek (full table detail page par). */
-function LotRows({
-  rows,
-  td,
-}: {
-  rows: NonNullable<IpoDetail["lots"]>;
-  td: (key: string, values?: Record<string, string | number>) => string;
-}) {
-  if (!rows.length) return null;
-  return (
-    <div className="mt-3 overflow-x-auto">
-      <table className="tbl-y text-[11.5px]">
-        <thead>
-          <tr className="bg-soft">
-            {[td("colApplication"), td("colLots"), td("colShares"), td("colAmount")].map((h) => (
-              <th key={h} className="px-2 py-1.5 text-left font-bold uppercase tracking-wide text-goldink whitespace-nowrap">
-                {h}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.slice(0, 3).map((r) => (
-            <tr key={r.application} className="border-t border-line">
-              <td className="px-2 py-1.5 font-bold text-ink break-words">{r.application}</td>
-              <td className="px-2 py-1.5 text-[#525252]">{r.lots}</td>
-              <td className="px-2 py-1.5 text-[#525252] whitespace-nowrap">{r.shares}</td>
-              <td className="px-2 py-1.5 text-[#525252] whitespace-nowrap">{r.amount}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
 /** Financials (In Crs.) — compact period table (grouped bar chart detail page par). */
 function FinTable({
   rows,
@@ -467,7 +451,7 @@ function FinTable({
 function ValGroups({ detail }: { detail: IpoDetail | null }) {
   const groups = detail?.valuations;
   if (!groups) return null;
-  const all = [...groups.earnings, ...groups.returns, ...groups.fundamentals].slice(0, 6);
+  const all = [...groups.earnings, ...groups.returns, ...groups.fundamentals].slice(0, 3);
   if (!all.length) return null;
   return (
     <div className="mt-1">
@@ -518,8 +502,19 @@ function PeersTable({
   );
 }
 
-function ListBlock({ title, text, tone }: { title: string; text: string | null; tone: "good" | "bad" }) {
-  const lines = (text ?? "").split("\n").map((s) => s.trim()).filter(Boolean);
+/** Strengths / Risks bullet block — `limit` se home section 4-5 line me rehta he. */
+function ListBlock({
+  title,
+  text,
+  tone,
+  limit = 5,
+}: {
+  title: string;
+  text: string | null;
+  tone: "good" | "bad";
+  limit?: number;
+}) {
+  const lines = (text ?? "").split("\n").map((s) => s.trim()).filter(Boolean).slice(0, limit);
   return (
     <div className="min-w-0">
       <p className="text-[11px] font-extrabold uppercase tracking-wide text-ink">{title}</p>

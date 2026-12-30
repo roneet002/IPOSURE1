@@ -895,13 +895,3 @@ export function availableSections(detail: IpoDetail | null): string[] {
   if (detail.faqs?.length) out.push("faqs");
   return out;
 }
-
-/** About block (reference ke "About <Company>" card jaisa) — ipo.about se. */
-export function AboutCard({ ipo, td }: { ipo: Ipo; td: TFn }) {
-  if (!ipo.about) return null;
-  return (
-    <Block id="about" icon="info" title={td("aboutTitle", { name: ipo.name })}>
-      <RichContent html={ipo.about} className="text-[12.5px] leading-relaxed text-[#525252] space-y-3" />
-    </Block>
-  );
-}

@@ -122,6 +122,19 @@ blocks (`applications`, `companyContact`, `registrarContact`); save par `compact
 rows drop karta hai. `mergeDetailJson()` (POST + PUT) teen case ensure karta hai: key absent →
 purana content bahal, blank → `null`, invalid/oversized → 400 (DB row untouched).
 
+### Round 10 (2026-12-30) — single card CTA + deep-dive teaser
+
+- **Open IPO card**: ek hi action button — `btn-red` **View Details** → `/ipo/<slug>`.
+  Apply / Check Allotment buttons nahi (allotment checker Header/TopBar link se aata he).
+- **Home IPO Deep-Dive = teaser, report nahi**: har tab me 4-5 data lines se zyada nahi
+  (`line-clamp-3/4/5`, bars 4, table rows 3, bullets 3), aur niche
+  **View Details** button → us IPO ki detail page ka *usi* section anchor
+  (`#about`, `#subscription`, `#financials`, `#strengths-risks`, `#valuations`,
+  `#reservation`, `#peers`, `#objectives`). Detail page ke About / Strengths-vs-Risks bands
+  par ab `id` + `scroll-mt-24` he, isliye jump sticky header ke neeche dabta nahi.
+- Naya label key `one.viewDetails`; dead keys (`cardView`, `cardApply`, `checkBtn`, `ddApps`,
+  `ipoDetail.aboutTitle`) chaaron locales se remove.
+
 ## Section heading pattern
 
 `SectionHeading { title, subtitle, right }` — red 3px left bar + Title (17px extrabold) +

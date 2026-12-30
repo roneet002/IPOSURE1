@@ -521,6 +521,48 @@ ache se banao" + "home page par jo ipo deep dive ka continue karo".
 3. Admin → IPOs → Edit → "IPO Detail Page" me real figures daalein; blank block save karne par
    public page par woh section hide ho jaata hai (dash sirf missing value par).
 
+## 2026-12-30 — Round 10: Open IPO cards ka single CTA + home deep-dive teaser (#96, #97) (IPOSURE1)
+
+User brief: "open ipo se check allotment and apply ke button hata do sirf view ka button rahega
+and view ki jagah view details kar dena"; "IPO Deep-Dive wale section me company ke data ke sabhi
+tabs … ke niche bhi view details ka option rahega jispar click karke user us ipo ki usi detail par
+chala jayega"; "home page wale section me jyada data nahi dikhana he 4-5 line ka data dikhana he
+and then view details ka button"; "and then push kar do sab kuch".
+
+- **Open IPO cards (#96)** — `src/components/OpenIpoCards.tsx`: Apply aur Check Allotment
+  buttons hataye; ek hi action bacha — **View Details** (`btn-red`, `/ipo/<slug>`). Pehle wala
+  `btn-white` "View" lone CTA ke liye white card par low-contrast tha isliye red primary liya.
+  `/allotment` page zinda he (Header + TopBar links se aata he) — sirf card ka button gaya.
+  `IpoTable` (open-ipos/upcoming tables) pehle se single "Details →" button deta tha, untouched.
+  Dead keys 4 locales se remove: `one.cardView`, `one.cardApply`, `one.checkBtn`,
+  `one.ddApps`; naya `one.viewDetails` ("View Details" / "View Details" / "विवरण देखें" /
+  "વિગતો જુઓ") — 4 files me `one` key count barabar (199).
+- **Home deep-dive teaser (#97)** — `src/components/IpoDeepDive.tsx`:
+  - Har tab ke niche **View Details** button jo us IPO ki detail page ke **usi block** par
+    jaata he: `DD_ANCHOR` map — about→`#about`, sub→`#subscription`, fin→`#financials`,
+    sr→`#strengths-risks`, val→`#valuations`, res→`#reservation`, peers→`#peers`,
+    obj→`#objectives`. Purana "See full IPO details →" link bhi barabar he (usne delete nahi bola).
+  - Data 4-5 line cap: about prose `line-clamp-5`, notes `line-clamp-3`, promoters text
+    `line-clamp-4`; subscription bars 6→4, status Kv 5→4 (`ddApps` row hatai), financials
+    table 4→3 periods (latest), valuations right column 8→5 rows (price band/issue size
+    meta row se duplicate the), reservation ka lot-ladder table pura hataya (detail page ke
+    `#reservation`/`#lots` par poora he) aur uske liye `LotRows` helper bhi delete,
+    strengths/risks 5→3 bullets (`ListBlock` me naya `limit` prop), ValGroups 6→3,
+    peers 4→3 rows, objectives 4→3.
+- **Detail page anchors**: `src/app/[locale]/ipo/[slug]/page.tsx` me About band ko
+  `id="about"` aur Strengths-vs-Risks band ko `id="strengths-risks"` diya (dono `scroll-mt-24`
+  with, taaki sticky header block ko chhupaye nahi). Unused `AboutCard` export
+  `IpoDetailBlocks.tsx` se delete (page ka apna About section hi source of truth he) aur uska
+  dead key `ipoDetail.aboutTitle` 4 locales se remove (`ipoDetail` key count 93 sab me).
+
+- **Verified**: `tsc --noEmit` exit 0; `npm test` 7/7; lint = 3 pre-existing errors / 17 warnings
+  (baseline); browser DOM check — open-IPO card me sirf 1 button "View Details"; 8 deep-dive tabs
+  ke anchors sahi slug+id bana rahe hein; `id="about"` + `id="strengths-risks"` SSR HTML me
+  present; anchor navigation live proof — `/en/ipo/shine-solar-fab#strengths-risks` par
+  scrollY 9973, block top = 91px (header ke niche nahi dafan).
+- **Untested**: `next build --webpack` is round ke baad (round 9 ka exit 0 he; is round me sirf
+  components/messages change hue); mobile viewport par line-clamp rendering; Hostinger deploy.
+
 ## Known deviations / notes
 
 - Dev me dono projects ka `JWT_SECRET` same hai → localhost cookie shared; production me alag karein

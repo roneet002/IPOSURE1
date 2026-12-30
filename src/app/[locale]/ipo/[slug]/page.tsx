@@ -307,7 +307,8 @@ export default async function IpoDetailPage({
 
       {/* about + timeline + details */}
       <Band tone="white">
-        <div className="grid lg:grid-cols-[1fr_1fr] gap-8">
+        {/* id: home IPO Deep-Dive ka "About" tab isi block par land karta he */}
+        <div id="about" className="grid scroll-mt-24 lg:grid-cols-[1fr_1fr] gap-8">
           <div>
             <p className="font-bold text-lg text-ink">{td("about")}</p>
             <RichContent html={ipo.about} className="text-sm leading-relaxed text-ink/85 mt-2" />
@@ -381,7 +382,8 @@ export default async function IpoDetailPage({
 
       {/* ---- strengths vs risks ---- */}
       <Band tone="white">
-        <div>
+        {/* id: home IPO Deep-Dive ka "Strengths vs Risks" tab isi block par land karta he */}
+        <div id="strengths-risks" className="scroll-mt-24">
           <p className="font-bold text-lg text-ink">{td("strengthsRisksTitle")}</p>
           <div className="mt-4 grid md:grid-cols-2 gap-4">
             <ListBlock title={t("one.ddStrengths")} text={ipo.strengths} tone="good" />
