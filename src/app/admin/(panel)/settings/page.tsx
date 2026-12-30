@@ -79,8 +79,8 @@ export default function SettingsAdminPage() {
           <Field label="Contact email"><input className="admin-input" type="email" value={settings["contact_email"] ?? ""} onChange={(e) => set("contact_email", e.target.value)} /></Field>
           <Field label="Contact phone"><input className="admin-input" value={settings["contact_phone"] ?? ""} onChange={(e) => set("contact_phone", e.target.value)} /></Field>
           <Field label="Address" full><input className="admin-input" value={settings["contact_address"] ?? ""} onChange={(e) => set("contact_address", e.target.value)} /></Field>
-          <Field label={'Socials (JSON — example: {"telegram":"https://t.me/...","whatsapp":"https://wa.me/..."})'} full>
-            <textarea className="admin-input font-mono text-xs" rows={3} value={settings["socials"] ?? "{}"} onChange={(e) => set("socials", e.target.value)} />
+          <Field label={'Socials (JSON — keys: x, twitter, youtube, instagram, facebook, linkedin, telegram, whatsapp. Footer me icons bante hain; telegram/whatsapp ke channel tiles bhi. Example: {"youtube":"https://www.youtube.com/@yourhandle"})'} full>
+            <textarea className="admin-input font-mono text-xs" rows={5} value={settings["socials"] ?? "{}"} onChange={(e) => set("socials", e.target.value)} />
           </Field>
         </Group>
 

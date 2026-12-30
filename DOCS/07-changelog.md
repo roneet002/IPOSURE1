@@ -325,6 +325,55 @@ banner admin-editable, sab pages par breadcrumbs.
 - **Verified**: tsc clean, `npm test` 6/6, `next build --webpack` exit 0, lint sirf 3 pre-existing
   errors, headless Chrome screenshots (/en, /en/news, /en/news/<slug>, /en/glossary) + curl route sweep.
 
+## 2026-12-30 — Home reference sections (deep-dive, guides, glossary/steps, calc/podcast) + footer categories (IPOSURE1)
+
+User brief: 4 reference screenshots home par + subscription block open-IPO cards me + footer me
+social icons + "IPO by Year / IPO by Sector" columns.
+
+- **DB (#70)**: `ipos` me 10 deep-dive columns — `promoter_pre`, `promoter_post`,
+  `fresh_issue_cr`, `ofs_cr`, `revenue_cr`, `profit_cr`, `pe_ratio`, `rating`, `strengths`,
+  `risks` (sab nullable). Single source `scripts/deepdive-data.mjs` (16 slugs, English copy) →
+  `scripts/gen-deepdive-sql.mjs` se idempotent `scripts/ipo-deepdive-migration.sql`
+  (`ADD COLUMN IF NOT EXISTS` + slug-keyed UPDATE; local iposure1 par applied, 16 rows verified).
+  `db/schema.sql` + `scripts/seed.mjs` updated. Admin: `/api/admin/ipos` POST/PUT +
+  `/admin/ipos/[id]` form me "Deep-Dive (home section)" fieldset.
+- **Open IPO cards me subscription bars (#71)**: `OpenIpoCards.tsx` — headline + QIB/NII/RII
+  bars (max ke against scale), NULL-safe "—". GMP-free brand rule follow.
+- **IPO Deep-Dive (#72)**: `IpoDeepDive.tsx` (client) — pills + CLOSING TODAY badge
+  (today IST key server se `todayISTKey()` prop ke roop me, render me Date.now() nahi),
+  meta row + stars, 4 inner tabs, KV rows. Home par Open cards ke turant baad; list = open +
+  allotment-out (`oc`) taaki pills me multiple IPO dikhein.
+- **Guides Hub (#73)**: `GuidesHub.tsx` — 6 numbered cards, excerpt se markdown artifacts
+  (`**`, `[link](url)`, backticks) strip hote hain.
+- **Glossary + Broker steps (#74)**: `GlossarySteps.tsx` — curated 13 chips (DB glossary slugs
+  se match: `book-building-process`, `registrar-to-an-issue`, `red-herring-prospectus`), click
+  par definition box; right 4 numbered step cards.
+- **Calculators + podcast promo (#75)**: `CalcPodcast.tsx` — 4 mini-calcs (lot amount, listing
+  gain + per-lot, break-even, allotment chance) + dark podcast card latest episode ke saath.
+- **Footer (#76)**: `Footer.tsx` — brand column me circular **social icon row** (x/twitter,
+  youtube, instagram, facebook, linkedin; `socials` JSON se, `safeHref` filtered); 2 naye columns
+  **IPO by Year** + **IPO by Sector** (`ipoFacets(getAllIpos())` se, DB-driven isliye koi dead
+  link nahi; DB fail → columns khaali, footer crash nahi); grid `xl:grid-cols-8`.
+  Naya route **`/[locale]/ipo-directory`** (`?year=` / `?sector=` filters + facet chips +
+  IpoTable + empty state + ICU plural counts). `lib/queries.ts`: `sectorSlug`, `ipoYear`,
+  `ipoFacets`. Admin→Settings socials label me supported keys documented; `seed.mjs` + local DB
+  me placeholder brand URLs (real handles Admin→Settings→socials me daalne hain).
+- **i18n (#77)**: 4 locales × (69 `one.*` keys + `pages.directory.*` 11 keys) + dictionaries me
+  `site.footer.yearHeading/sectorHeading/directoryAll`; `lib/api.ts` CONTENT me 3 naye footer keys.
+- **Verified**: `tsc --noEmit` clean; `npm test` 6/6; `next build --webpack` exit 0 (route list me
+  `/[locale]/ipo-directory`); lint = sirf 3 pre-existing errors; curl sweep 14 routes 200
+  (4 locales home + directory variants + admin login); headless Chrome 1400px screenshots —
+  cards/bars, deep-dive (2 pills + CLOSING TODAY), guides, glossary/steps, calc/podcast, footer
+  (5 icons + 2 naye columns), directory filtered view; hi locale HTML me Hindi strings present.
+- **Untested**: Hostinger prod par migration import + redeploy (neeche steps), real social handles.
+
+### Hostinger deploy steps (user ke liye)
+
+1. phpMyAdmin → DB `u638110600_moneynaama` → Import: `scripts/ipo-deepdive-migration.sql`
+   (agar pichhle round ka `scripts/glossary-migration.sql` abhi import nahi hua to woh bhi).
+2. Hostinger panel → Redeploy (build `next build --webpack` hi use hota hai).
+3. Admin → Settings → socials me placeholder URLs ki jagah apne real handles daalein.
+
 ## Known deviations / notes
 
 - Dev me dono projects ka `JWT_SECRET` same hai → localhost cookie shared; production me alag karein

@@ -14,7 +14,12 @@ Ek hi table me company + issue + lifecycle: `name`, `slug` (unique), `logo_url`,
 `category` ENUM(`mainboard`,`sme`), `industry`, `about`, `website`, `registrar`, `tag`,
 `price_min`/`price_max` (price band), `lot_size`, `issue_size_cr`, `open_date`, `close_date`,
 `allotment_date`, `listing_date`, `status` ENUM(`upcoming`,`open`,`closed`,`listed`),
-`drhp_filed`, `watchlist`, `seo_title`, `seo_description`. Indexes: status, open_date, listing_date.
+`drhp_filed`, `watchlist`, `seo_title`, `seo_description`. Deep-dive (home "IPO Deep-Dive"
+section, 2026-12-30 migration `scripts/ipo-deepdive-migration.sql`, idempotent
+`ADD COLUMN IF NOT EXISTS` + slug-keyed UPDATE): `promoter_pre`, `promoter_post` (%),
+`fresh_issue_cr`, `ofs_cr`, `revenue_cr`, `profit_cr`, `pe_ratio`, `rating` (0–5),
+`strengths`, `risks` (newline-separated lists). Sab nullable — khaali ho to UI "—" dikhata hai.
+Indexes: status, open_date, listing_date.
 
 ### subscriptions
 `ipo_id` (unique FK), `qib`, `nii`, `rii`, `total` (times).

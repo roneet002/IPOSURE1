@@ -9,6 +9,7 @@ import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import SectionHeading from "./SectionHeading";
 import IpoTable from "./IpoTable";
 import OpenIpoCards from "./OpenIpoCards";
+import IpoDeepDive from "./IpoDeepDive";
 
 interface Props {
   heroTitle: string;
@@ -26,13 +27,15 @@ interface Props {
   highlight: Ipo | null;
   /** Close ho chuke par allotment out — open cards grid me Live cards ke saath. */
   allotted: Ipo[];
+  /** Today (IST key) — deep-dive ke "AAJ BAND" badge ke liye server se. */
+  today: string;
 }
 
 /**
  * Hero (cream band + search card) + numbered sections 1-3.
  * Search state yahan rehta he taaki teeno tables filter ho sakein.
  */
-export default function HomeClient({ heroTitle, heroSubtitle, stats, mainboard, open, upcoming, trending, highlight, allotted }: Props) {
+export default function HomeClient({ heroTitle, heroSubtitle, stats, mainboard, open, upcoming, trending, highlight, allotted, today }: Props) {
   const t = useTranslations("one");
   const locale = useLocale();
   const [q, setQ] = useState("");
@@ -169,6 +172,9 @@ export default function HomeClient({ heroTitle, heroSubtitle, stats, mainboard, 
             <OpenIpoCards ipos={oc} />
           </div>
         </section>
+
+        {/* Deep-Dive: open + allotment-out IPOs ka snapshot — reference section 2. */}
+        <IpoDeepDive ipos={oc} today={today} />
 
         <section>
           <SectionHeading

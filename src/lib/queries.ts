@@ -87,6 +87,16 @@ export function mapIpo(r: Record<string, unknown>): Ipo {
     price_max: toNum(r.price_max),
     lot_size: toNum(r.lot_size),
     issue_size_cr: toNum(r.issue_size_cr),
+    promoter_pre: toNum(r.promoter_pre),
+    promoter_post: toNum(r.promoter_post),
+    fresh_issue_cr: toNum(r.fresh_issue_cr),
+    ofs_cr: toNum(r.ofs_cr),
+    revenue_cr: toNum(r.revenue_cr),
+    profit_cr: toNum(r.profit_cr),
+    pe_ratio: toNum(r.pe_ratio),
+    rating: toNum(r.rating),
+    strengths: (r.strengths as string) ?? null,
+    risks: (r.risks as string) ?? null,
     open_date: (r.open_date as string) ?? null,
     close_date: (r.close_date as string) ?? null,
     allotment_date: (r.allotment_date as string) ?? null,
@@ -210,6 +220,32 @@ export async function getIpoBySlug(slug: string): Promise<Ipo | null> {
 export async function getAllIpos(): Promise<Ipo[]> {
   const rows = await query(`${IPO_SELECT} ORDER BY i.open_date DESC, i.id DESC`);
   return rows.map(mapIpo);
+}
+
+/** Sector URL-slug — footer "IPO by Sector" links aur /ipo-directory filter dono yahi use karte hain. */
+export function sectorSlug(industry: string): string {
+  return industry.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+}
+
+/** IPO ka "year" facet (dateStrings 'YYYY-MM-DD'): open → close → listing order me pehla available. */
+export function ipoYear(ipo: Ipo): number | null {
+  const src = ipo.open_date ?? ipo.close_date ?? ipo.listing_date;
+  if (!src) return null;
+  const y = Number(src.slice(0, 4));
+  return Number.isFinite(y) ? y : null;
+}
+
+/** Footer columns + /ipo-directory chips ke liye facets (DB-driven, isliye links hamesha valid). */
+export function ipoFacets(all: Ipo[]): { years: number[]; sectors: { label: string; slug: string }[] } {
+  const years = [...new Set(all.map(ipoYear).filter((y): y is number => y !== null))].sort((a, b) => b - a);
+  const sectorMap = new Map<string, string>();
+  for (const ipo of all) {
+    if (ipo.industry) sectorMap.set(sectorSlug(ipo.industry), ipo.industry);
+  }
+  const sectors = [...sectorMap.entries()]
+    .map(([slug, label]) => ({ slug, label }))
+    .sort((a, b) => a.label.localeCompare(b.label));
+  return { years, sectors };
 }
 
 export async function getNews(limit = 20): Promise<NewsItem[]> {

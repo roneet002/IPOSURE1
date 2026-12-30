@@ -82,7 +82,16 @@ const settings = [
   ["contact_email", "hello@moneynaama.com"],
   ["contact_phone", ""],
   ["contact_address", ""],
-  ["socials", JSON.stringify({ twitter: "", youtube: "", instagram: "", telegram: "" })],
+  // Placeholder brand handles — Admin → Settings → `socials` me apne real URLs daal dein.
+  ["socials", JSON.stringify({
+    x: "https://x.com/moneynaama",
+    youtube: "https://www.youtube.com/@moneynaama",
+    instagram: "https://www.instagram.com/moneynaama",
+    facebook: "https://www.facebook.com/moneynaama",
+    linkedin: "https://www.linkedin.com/company/moneynaama",
+    telegram: "https://t.me/moneynaama",
+    whatsapp: "",
+  })],
   ["disclaimer.en", "Disclaimer: MoneyNaama ke data sirf jaankari ke liye hain — yeh investment advice nahi hai. Invest karne se pehle RHP/prospectus padhein."],
   ["disclaimer.hi", "अस्वीकरण: MoneyNaama का डेटा केवल जानकारी के लिए है — यह निवेश सलाह नहीं है। निवेश से पहले RHP/प्रॉस्पेक्टस पढ़ें।"],
   ["seo_title.en", "MoneyNaama — Mainboard IPO List, Subscription, Allotment & Listing Performance"],
@@ -161,16 +170,22 @@ const ipos = [
 ];
 
 const ipoIds = {};
+const { deepdiveRows } = await import("./deepdive-data.mjs");
 for (const [name, slug, cat, industry, tag, pmin, pmax, lot, issue, status, about, website, reg] of ipos) {
   const d = ipoDates[slug];
+  const dd = deepdiveRows(slug);
   const [r] = await conn.query(
     `INSERT INTO ipos (name, slug, category, industry, tag, price_min, price_max, lot_size, issue_size_cr,
        open_date, close_date, allotment_date, listing_date, status, about, website, registrar,
-       drhp_filed, watchlist)
-     VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
+       drhp_filed, watchlist,
+       promoter_pre, promoter_post, fresh_issue_cr, ofs_cr, revenue_cr, profit_cr, pe_ratio, rating, strengths, risks)
+     VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
     [name, slug, cat, industry, tag, pmin, pmax, lot, issue, d.open, d.close, d.allot, d.list, status, about, website, reg,
      slug === "riverline-infra" || slug === "orbit-precision-parts" ? 1 : 0,
-     slug === "orbit-precision-parts" ? 1 : 0]
+     slug === "orbit-precision-parts" ? 1 : 0,
+     dd?.promoter_pre ?? null, dd?.promoter_post ?? null, dd?.fresh_issue_cr ?? null, dd?.ofs_cr ?? null,
+     dd?.revenue_cr ?? null, dd?.profit_cr ?? null, dd?.pe_ratio ?? null, dd?.rating ?? null,
+     dd?.strengths ?? null, dd?.risks ?? null]
   );
   ipoIds[slug] = r.insertId;
 }

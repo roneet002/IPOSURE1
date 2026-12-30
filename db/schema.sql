@@ -45,6 +45,16 @@ CREATE TABLE IF NOT EXISTS ipos (
   price_max       DECIMAL(10,2) NULL,
   lot_size        INT NULL,
   issue_size_cr   DECIMAL(12,2) NULL,                -- issue size in Cr
+  promoter_pre    DECIMAL(5,2)  NULL,                -- deep-dive: promoter holding pre-IPO (%)
+  promoter_post   DECIMAL(5,2)  NULL,                -- deep-dive: promoter holding post-IPO (%)
+  fresh_issue_cr  DECIMAL(12,2) NULL,                -- deep-dive: fresh issue (Rs Cr)
+  ofs_cr          DECIMAL(12,2) NULL,                -- deep-dive: offer-for-sale (Rs Cr)
+  revenue_cr      DECIMAL(12,2) NULL,                -- deep-dive: latest FY revenue (Rs Cr)
+  profit_cr       DECIMAL(12,2) NULL,                -- deep-dive: latest FY net profit (Rs Cr)
+  pe_ratio        DECIMAL(8,2)  NULL,                -- deep-dive: P/E at upper price band
+  rating          DECIMAL(3,1)  NULL,                -- deep-dive: MoneyNaama score /5
+  strengths       TEXT          NULL,                -- deep-dive: newline-separated strengths
+  risks           TEXT          NULL,                -- deep-dive: newline-separated risks
   open_date       DATE NULL,
   close_date      DATE NULL,
   allotment_date  DATE NULL,

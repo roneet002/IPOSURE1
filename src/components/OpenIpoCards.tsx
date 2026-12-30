@@ -82,6 +82,47 @@ export default function OpenIpoCards({ ipos }: { ipos: Ipo[] }) {
               ))}
             </dl>
 
+            {/* Reference subscription block: headline + QIB/NII/RII bars.
+                GMP-free brand rule — right-side meta sirf category note he.
+                Bars ka slot unconditional: value null ho to dash + khaali track. */}
+            {(() => {
+              const cats = [
+                { label: t("subQib"), v: ipo.sub_qib },
+                { label: t("subNii"), v: ipo.sub_nii },
+                { label: t("subRii"), v: ipo.sub_rii },
+              ];
+              const max = Math.max(1, ...cats.map((c) => c.v ?? 0));
+              return (
+                <div className="rounded-[10px] border border-line bg-soft px-4 py-3">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+                    <p className="flex flex-wrap items-baseline gap-x-2">
+                      <span className="text-[11px] font-extrabold uppercase tracking-wide text-ink">{t("subHead")}</span>
+                      <span className="text-[20px] font-extrabold leading-none text-brand">
+                        {ipo.sub_total !== null ? `${parseFloat(ipo.sub_total.toFixed(2))}x` : "—"}
+                      </span>
+                    </p>
+                    <p className="text-[10px] font-semibold text-muted">{t("subNote")}</p>
+                  </div>
+                  <div className="mt-2.5 space-y-1.5">
+                    {cats.map((c) => (
+                      <div key={c.label} className="flex items-center gap-3">
+                        <span className="w-[74px] shrink-0 text-[11px] font-bold text-muted">{c.label}</span>
+                        <span className="h-[7px] min-w-0 flex-1 overflow-hidden rounded-full bg-[#f3e3e3]" aria-hidden>
+                          <span
+                            className="block h-full rounded-full bg-brand"
+                            style={{ width: `${c.v === null ? 0 : Math.min(100, (c.v / max) * 100)}%` }}
+                          />
+                        </span>
+                        <span className="w-12 shrink-0 text-right text-[11px] font-extrabold text-ink">
+                          {c.v !== null ? `${parseFloat(c.v.toFixed(1))}x` : "—"}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              );
+            })()}
+
             <div className="mt-auto flex flex-wrap justify-end gap-2 border-t border-line pt-4">
               <Link href={`/ipo/${ipo.slug}`} className="btn-white !px-5 !py-2 !text-[12px]">
                 {t("cardView")}

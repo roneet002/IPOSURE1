@@ -19,6 +19,21 @@ export interface Ipo {
   price_max: number | null;
   lot_size: number | null;
   issue_size_cr: number | null;
+  /** Deep-dive: promoter holding IPO se pehle/baad (%). */
+  promoter_pre: number | null;
+  promoter_post: number | null;
+  /** Deep-dive: fresh issue / OFS split (₹ Cr). */
+  fresh_issue_cr: number | null;
+  ofs_cr: number | null;
+  /** Deep-dive: latest FY revenue / net profit (₹ Cr). */
+  revenue_cr: number | null;
+  profit_cr: number | null;
+  /** Deep-dive: P/E at upper band + MoneyNaama score (0-5). */
+  pe_ratio: number | null;
+  rating: number | null;
+  /** Deep-dive: newline-separated lists. */
+  strengths: string | null;
+  risks: string | null;
   open_date: string | null;
   close_date: string | null;
   allotment_date: string | null;

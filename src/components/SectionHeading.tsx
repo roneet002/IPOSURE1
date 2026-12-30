@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useSectionText, useSettings } from "./SettingsContext";
 
 interface Props {
@@ -8,6 +9,21 @@ interface Props {
   title: string;
   subtitle?: string;
   right?: React.ReactNode;
+  /** Reference-screenshot jaisa yellow "NEW" chip title ke saath. */
+  newBadge?: boolean;
+}
+
+/** Yellow "NEW" pill — reference screenshots ke section headings ke saath. */
+export function NewChip() {
+  const t = useTranslations("one");
+  return (
+    <span className="inline-flex items-center gap-1 rounded-full bg-cta px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-[0.08em] text-ink align-middle">
+      <svg viewBox="0 0 24 24" className="h-2.5 w-2.5" fill="currentColor" aria-hidden>
+        <path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" />
+      </svg>
+      {t("newTag")}
+    </span>
+  );
 }
 
 /**
@@ -16,7 +32,7 @@ interface Props {
  * override ho sakte hain — admin → Settings. Extra content line + CTA button sirf tab dikhte
  * hain jab admin ne set kiye ho.
  */
-export default function SectionHeading({ secKey, title, subtitle, right }: Props) {
+export default function SectionHeading({ secKey, title, subtitle, right, newBadge }: Props) {
   const s = useSettings();
   const finalTitle = useSectionText(secKey ? `${secKey}.title` : "\u0000none", title);
   const finalSub = useSectionText(secKey ? `${secKey}.sub` : "\u0000none", subtitle ?? "");
@@ -30,6 +46,12 @@ export default function SectionHeading({ secKey, title, subtitle, right }: Props
       <div className="min-w-0 border-l-4 border-brand pl-3.5">
         <h2 className="text-[20px] font-extrabold tracking-tight text-ink break-words">
           {finalTitle}
+          {newBadge && (
+            <>
+              {" "}
+              <NewChip />
+            </>
+          )}
         </h2>
         {finalSub && <p className="mt-1 text-[11px] text-muted break-words">{finalSub}</p>}
         {finalContent && <p className="mt-1 text-xs text-ink/80 break-words">{finalContent}</p>}

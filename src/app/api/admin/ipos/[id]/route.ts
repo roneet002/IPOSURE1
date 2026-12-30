@@ -31,7 +31,9 @@ async function PUT_handler(req: NextRequest, ctx: { params: Promise<{ id: string
        about=:about, website=:website, registrar=:registrar, registrar_url=:registrar_url, tag=:tag,
        price_min=:price_min, price_max=:price_max, lot_size=:lot_size, issue_size_cr=:issue_size_cr,
        open_date=:open_date, close_date=:close_date, allotment_date=:allotment_date, listing_date=:listing_date,
-       status=:status, drhp_filed=:drhp_filed, watchlist=:watchlist, seo_title=:seo_title, seo_description=:seo_description
+       status=:status, drhp_filed=:drhp_filed, watchlist=:watchlist, seo_title=:seo_title, seo_description=:seo_description,
+       promoter_pre=:promoter_pre, promoter_post=:promoter_post, fresh_issue_cr=:fresh_issue_cr, ofs_cr=:ofs_cr,
+       revenue_cr=:revenue_cr, profit_cr=:profit_cr, pe_ratio=:pe_ratio, rating=:rating, strengths=:strengths, risks=:risks
      WHERE id=:id`,
     {
       id: ipoId,
@@ -57,6 +59,16 @@ async function PUT_handler(req: NextRequest, ctx: { params: Promise<{ id: string
       watchlist: body.watchlist ? 1 : 0,
       seo_title: String(body.seo_title ?? "").trim() || null,
       seo_description: String(body.seo_description ?? "").trim() || null,
+      promoter_pre: body.promoter_pre ? Number(body.promoter_pre) : null,
+      promoter_post: body.promoter_post ? Number(body.promoter_post) : null,
+      fresh_issue_cr: body.fresh_issue_cr ? Number(body.fresh_issue_cr) : null,
+      ofs_cr: body.ofs_cr ? Number(body.ofs_cr) : null,
+      revenue_cr: body.revenue_cr ? Number(body.revenue_cr) : null,
+      profit_cr: body.profit_cr ? Number(body.profit_cr) : null,
+      pe_ratio: body.pe_ratio ? Number(body.pe_ratio) : null,
+      rating: body.rating ? Number(body.rating) : null,
+      strengths: String(body.strengths ?? "").trim() || null,
+      risks: String(body.risks ?? "").trim() || null,
     }
   );
   await syncIpoEvents(ipoId, {

@@ -30,6 +30,16 @@ interface AdminIpo {
   watchlist: number;
   seo_title: string | null;
   seo_description: string | null;
+  promoter_pre: number | null;
+  promoter_post: number | null;
+  fresh_issue_cr: number | null;
+  ofs_cr: number | null;
+  revenue_cr: number | null;
+  profit_cr: number | null;
+  pe_ratio: number | null;
+  rating: number | null;
+  strengths: string | null;
+  risks: string | null;
 }
 
 type Form = Record<string, string | boolean>;
@@ -57,6 +67,16 @@ const toForm = (ipo: AdminIpo): Form => ({
   watchlist: Boolean(ipo.watchlist),
   seo_title: ipo.seo_title ?? "",
   seo_description: ipo.seo_description ?? "",
+  promoter_pre: ipo.promoter_pre?.toString() ?? "",
+  promoter_post: ipo.promoter_post?.toString() ?? "",
+  fresh_issue_cr: ipo.fresh_issue_cr?.toString() ?? "",
+  ofs_cr: ipo.ofs_cr?.toString() ?? "",
+  revenue_cr: ipo.revenue_cr?.toString() ?? "",
+  profit_cr: ipo.profit_cr?.toString() ?? "",
+  pe_ratio: ipo.pe_ratio?.toString() ?? "",
+  rating: ipo.rating?.toString() ?? "",
+  strengths: ipo.strengths ?? "",
+  risks: ipo.risks ?? "",
 });
 
 export default function IpoEditPage() {
@@ -147,6 +167,24 @@ export default function IpoEditPage() {
         <Field label="About" full><RichTextEditor value={str("about")} onChange={(html) => set("about", html)} placeholder="About this IPO…" minHeight={140} /></Field>
         <Field label="SEO title"><input className="admin-input" value={str("seo_title")} onChange={(e) => set("seo_title", e.target.value)} /></Field>
         <Field label="SEO description" full><textarea className="admin-input" rows={2} value={str("seo_description")} onChange={(e) => set("seo_description", e.target.value)} /></Field>
+
+        <div className="md:col-span-2 mt-2 border-t border-line pt-4">
+          <p className="text-[11px] font-extrabold uppercase tracking-wide text-muted mb-3">
+            Deep-Dive (home section) — khaali chhodo to dash dikhega
+          </p>
+          <div className="grid gap-3 md:grid-cols-4">
+            <Field label="Promoter holding pre (%)"><input className="admin-input" type="number" step="0.1" value={str("promoter_pre")} onChange={(e) => set("promoter_pre", e.target.value)} /></Field>
+            <Field label="Promoter holding post (%)"><input className="admin-input" type="number" step="0.1" value={str("promoter_post")} onChange={(e) => set("promoter_post", e.target.value)} /></Field>
+            <Field label="Fresh issue (₹ Cr)"><input className="admin-input" type="number" step="0.1" value={str("fresh_issue_cr")} onChange={(e) => set("fresh_issue_cr", e.target.value)} /></Field>
+            <Field label="Offer for sale (₹ Cr)"><input className="admin-input" type="number" step="0.1" value={str("ofs_cr")} onChange={(e) => set("ofs_cr", e.target.value)} /></Field>
+            <Field label="Revenue (₹ Cr)"><input className="admin-input" type="number" step="0.1" value={str("revenue_cr")} onChange={(e) => set("revenue_cr", e.target.value)} /></Field>
+            <Field label="Net profit (₹ Cr)"><input className="admin-input" type="number" step="0.1" value={str("profit_cr")} onChange={(e) => set("profit_cr", e.target.value)} /></Field>
+            <Field label="P/E ratio"><input className="admin-input" type="number" step="0.1" value={str("pe_ratio")} onChange={(e) => set("pe_ratio", e.target.value)} /></Field>
+            <Field label="Rating (0-5)"><input className="admin-input" type="number" step="0.1" min="0" max="5" value={str("rating")} onChange={(e) => set("rating", e.target.value)} /></Field>
+            <Field label="Strengths (ek per line)" full><textarea className="admin-input" rows={3} value={str("strengths")} onChange={(e) => set("strengths", e.target.value)} /></Field>
+            <Field label="Risks (ek per line)" full><textarea className="admin-input" rows={3} value={str("risks")} onChange={(e) => set("risks", e.target.value)} /></Field>
+          </div>
+        </div>
         <div className="flex items-center gap-6 sm:col-span-2 lg:col-span-3">
           <label className="flex items-center gap-2 text-sm font-bold text-ink">
             <input type="checkbox" checked={bool("drhp_filed")} onChange={(e) => set("drhp_filed", e.target.checked)} /> DRHP filed

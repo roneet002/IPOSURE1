@@ -45,10 +45,32 @@ join-channels card, 4 link columns, Free Tools strip, legal disclaimer blocks, c
     (icon + name + short + description), "All calculators →" CTA. **Ab Basics+FAQ ke UPAR**
     (brief ke mutabiq). `/tools` page isi ka full version hai.
 11. `BasicsFaq` — IPO Basics + FAQ do cards (heading number-free)
-12. `Footer` (dark-blue `#1a3a5c`, AajKaMarket-style): brand column + join-channels card
-    (Telegram/WhatsApp — sirf tab dikhta hai jab Admin→Settings→socials me URLs hon), 4 link
-    columns (Market Data / Brokers & Accounts / Company / Guides & Policies), Free Tools strip,
-    `FooterDisclaimer` (statutory disclaimer + data sources + market risk), copyright line
+
+### Home ke naye reference sections (2026-12-30 round)
+
+- `OpenIpoCards` me **subscription bars block**: headline "Subscription 8.42x" + right note
+  "Category-wise (QIB / NII / RII)", 3 red bars (QIB/NII/RII) max-value ke against scale hote
+  hain; NULL value → 0-width bar + "—".
+- `IpoDeepDive` — IPO selector pills (close_date == today IST → yellow "CLOSING TODAY" badge),
+  meta row (industry · dates | offer price | subscription | star rating), inner tabs
+  About / Financials / Strengths vs Risks / Valuation; left prose, right KV rows. Data `ipos`
+  ke deep-dive columns se; khaali field → "—".
+- `GuidesHub` — 6 numbered guide cards (`learn` basics articles): yellow serif number, maroon
+  title, markdown-clean 2-line excerpt, "X min read" + "Read ↗" → `/basics/[slug]`.
+- `GlossarySteps` — 2-column row: left "IPO Glossary — A to Z" term chips + click par
+  definition box + "Full glossary →"; right "Apply Through Your Broker — 4 Steps" numbered cards.
+- `CalcPodcast` — 2-column row: left compact IPO calculator (Lot Amount / Listing Gain /
+  Break-even / Allotment Chance chips + inputs + yellow answer box); right dark podcast promo
+  card (eyebrow, episode title, description, yellow "See episode notes" → `/podcast`).
+- Har naye section heading par yellow **NEW** chip (`SectionHeading newBadge` / `NewChip`).
+
+12. `Footer` (charcoal `#1a1a1a`, AajKaMarket-style): brand column + **social icon row**
+    (X/YouTube/Instagram/Facebook/LinkedIn — `socials` JSON ke keys se, circular chips) +
+    join-channels card (Telegram/WhatsApp — sirf tab dikhta hai jab Admin→Settings→socials me
+    URLs hon), 6 link columns (Market Data / Brokers & Accounts / **IPO by Year** /
+    **IPO by Sector** / Company / Guides & Policies — year+sector columns `ipos` table ke
+    facets se bante hain aur `/ipo-directory?year=…|?sector=…` par le jaate hain), Free Tools
+    strip, `FooterDisclaimer` (statutory disclaimer + data sources + market risk), copyright line
 13. `ScrollTopButton` — fixed bottom-right red circle (scroll > 400 → show, click → top)
 
 ## Section heading pattern

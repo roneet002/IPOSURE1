@@ -2,7 +2,7 @@ import { setRequestLocale } from "next-intl/server";
 import {
   getSettings, pickLocale, getOpenIpos, getUpcomingIpos, getRecentlyClosed,
   getPerformances, getNews, getPodcasts, getFaqs, getLearnArticles,
-  getCalendarMonth, getHomeStats,
+  getCalendarMonth, getHomeStats, getGlossary,
 } from "@/lib/queries";
 import { safe } from "@/lib/safe";
 import { todayISTKey } from "@/lib/format";
@@ -15,6 +15,9 @@ import NewsCards from "@/components/NewsCards";
 import PodcastSection from "@/components/PodcastSection";
 import BasicsFaq from "@/components/BasicsFaq";
 import ToolsSection from "@/components/ToolsSection";
+import GuidesHub from "@/components/GuidesHub";
+import GlossarySteps from "@/components/GlossarySteps";
+import CalcPodcast from "@/components/CalcPodcast";
 import { normalizeLocale } from "@/lib/i18n/config";
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
@@ -25,7 +28,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const year = now.getFullYear();
   const month = now.getMonth() + 1;
 
-  const [settingsR, openR, upcomingR, closedR, perfR, newsR, podR, faqR, learnR, calR, statsR] =
+  const [settingsR, openR, upcomingR, closedR, perfR, newsR, podR, faqR, learnR, calR, statsR, glossR] =
     await Promise.all([
       safe(getSettings, {} as Record<string, string>),
       safe(getOpenIpos, []),
@@ -43,6 +46,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         bestListingGain: { value: null, ipo: null },
         largestIssue: { value: null, ipo: null },
       }),
+      safe(getGlossary, []),
     ]);
 
   const settings = settingsR.data;
@@ -83,6 +87,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         trending={trending}
         highlight={highlight}
         allotted={allotted}
+        today={todayIST}
       />
 
       <div className="container-site space-y-10 pb-12">
@@ -94,6 +99,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <PodcastSection youtube={podR.data.youtube} instagram={podR.data.instagram} limit={3} />
         <ToolsSection locale={normalizeLocale(locale) ?? "en"} />
         <BasicsFaq basics={learnR.data} faqs={faqR.data} />
+        <GuidesHub articles={learnR.data} />
+        <GlossarySteps terms={glossR.data} />
+        <CalcPodcast episode={podR.data.youtube[0] ?? podR.data.instagram[0] ?? null} />
       </div>
     </main>
   );
