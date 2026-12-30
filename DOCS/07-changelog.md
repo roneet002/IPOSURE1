@@ -310,6 +310,21 @@ banner admin-editable, sab pages par breadcrumbs.
   (en/hi/gu/hinglish); rendered HTML me "Trading & markets"/Brokerage/Currency/Gold-silver = 0, 12
   tools present, prose pages max-w-3xl=0. Dev 3001 restart (PID alive).
 
+## 2026-12-29/30 — Tools PageHero unify + Open IPO cards + News/Glossary reference parity (IPOSURE1)
+
+- **Tools pages UI unify (#63, commit 370a795)**: `/tools` + `/tools/[slug]` purane Breadcrumbs bar
+  se site-standard `PageHero` pattern par (cream band + breadcrumb + eyebrow + H1 + subtitle);
+  `src/components/Breadcrumbs.tsx` delete (zero imports). Calendar month label ka duplicate year
+  fix (`monthName()` me year pehle se tha).
+- **Home Open IPO card section (#64, commit b4cdc5c)**: `src/components/OpenIpoCards.tsx` (naya) —
+  open + allotment-out mainboard IPOs reference-style cards me (logo, dates, category+status pills,
+  4-stat grid, View/Apply buttons); home par Mainboard IPO List se upar. `one.card*` i18n keys 4 locales.
+- **News thumbnails + listing + detail + glossary 100+ (is round, details upar wali entry me)**:
+  NewsThumb/NewsListing/ShareRow components, news detail reference layout, glossary `grp` column +
+  120 terms migration, 4 locales keys, admin glossary Group field.
+- **Verified**: tsc clean, `npm test` 6/6, `next build --webpack` exit 0, lint sirf 3 pre-existing
+  errors, headless Chrome screenshots (/en, /en/news, /en/news/<slug>, /en/glossary) + curl route sweep.
+
 ## Known deviations / notes
 
 - Dev me dono projects ka `JWT_SECRET` same hai → localhost cookie shared; production me alag karein

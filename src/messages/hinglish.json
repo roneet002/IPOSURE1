@@ -169,7 +169,15 @@
     "allStories": "Sabhi stories",
     "readMore": "Aur padho",
     "backToNews": "Sabhi stories",
-    "publishedOn": "Published"
+    "publishedOn": "Published",
+    "team": "MoneyNaama Team",
+    "share": "Share:",
+    "copyLink": "Link copy karo",
+    "copied": "Link copy ho gaya ✓",
+    "topics": "Topics:",
+    "publishedAt": "Published:",
+    "featured": "Featured",
+    "moreIn": "More in {cat} News"
   },
   "podcast": {
     "subtitle": "Sun ke samjho — har episode chhota, simple aur preview ke saath.",
@@ -269,7 +277,12 @@
     "glossary": {
       "title": "IPO Glossary — Har Term ki Aasaan Definition",
       "subtitle": "IPO ki duniya ke important terms — aasaan bhasha me.",
-      "searchPlaceholder": "Terms khojo..."
+      "searchPlaceholder": "Terms khojo...",
+      "terms": "terms",
+      "ungrouped": "More Terms",
+      "toc": "Jump to a section",
+      "count": "{g} sections me {n} terms",
+      "searchResults": "{n} results for \"{q}\""
     },
     "basics": {
       "title": "IPO Basics — Step by Step Guide",

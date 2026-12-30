@@ -4,7 +4,7 @@ import { buildMetadata } from "@/lib/seo";
 import { getNews } from "@/lib/queries";
 import { safe } from "@/lib/safe";
 import PageHero from "@/components/PageHero";
-import NewsCards from "@/components/NewsCards";
+import NewsListing from "@/components/NewsListing";
 
 export async function generateMetadata({
   params,
@@ -42,7 +42,7 @@ export default async function NewsPage({
           {news.length === 0 ? (
             <p className="text-muted font-semibold text-sm">{t("common.noData")}</p>
           ) : (
-            <NewsCards items={news} />
+            <NewsListing items={news} />
           )}
         </div>
       </section>

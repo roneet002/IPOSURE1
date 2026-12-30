@@ -6,17 +6,13 @@ import { buildMetadata } from "@/lib/seo";
 import { jsonLdLanguage } from "@/lib/locales";
 import { getNewsBySlug, getNews } from "@/lib/queries";
 import { safe } from "@/lib/safe";
-import { fmtDate } from "@/lib/format";
-import PageHero from "@/components/PageHero";
-import NewsCards from "@/components/NewsCards";
+import { fmtDate, fmtDateTime } from "@/lib/format";
+import { NEWS_CAT, readMinutes, extractTopics } from "@/lib/news";
+import NewsThumb from "@/components/NewsThumb";
+import ShareRow from "@/components/ShareRow";
+import { NewsCardCompact } from "@/components/NewsCards";
 import RichContent from "@/components/RichContent";
 import JsonLd from "@/components/JsonLd";
-
-const CATEGORY_LABELS: Record<string, string> = {
-  ipo: "IPO NEWS",
-  finance: "FINANCE NEWS",
-  market: "MARKET NEWS",
-};
 
 export async function generateMetadata({
   params,
@@ -37,6 +33,12 @@ export async function generateMetadata({
   );
 }
 
+/**
+ * News detail — reference layout: breadcrumb + category/featured tags + H1 +
+ * meta (date • team • read-time) + share row, phir hero image, highlight
+ * summary box, rich content, published stamp + topics line, aur same-category
+ * "More in …" related cards.
+ */
 export default async function NewsDetailPage({
   params,
 }: {
@@ -46,15 +48,22 @@ export default async function NewsDetailPage({
   setRequestLocale(locale);
   const t = await getTranslations();
 
-  const [newsR, othersR] = await Promise.all([
+  const [newsR, allR] = await Promise.all([
     safe(() => getNewsBySlug(slug), null),
-    safe(() => getNews(4), []),
+    safe(() => getNews(100), []),
   ]);
 
   const news = newsR.data;
   if (!news) notFound();
 
-  const others = othersR.data.filter((n) => n.slug !== slug).slice(0, 3);
+  const cat = NEWS_CAT[news.category];
+  const others = allR.data.filter((n) => n.slug !== slug);
+  const related = [
+    ...others.filter((n) => n.category === news.category),
+    ...others.filter((n) => n.category !== news.category),
+  ].slice(0, 4);
+  const topics = extractTopics(news.content, 6);
+  const mins = readMinutes(news.content, news.excerpt);
 
   const articleJsonLd = {
     "@context": "https://schema.org",
@@ -63,33 +72,85 @@ export default async function NewsDetailPage({
     description: news.excerpt ?? "",
     datePublished: news.published_at,
     inLanguage: jsonLdLanguage(locale),
+    author: { "@type": "Organization", name: "MoneyNaama" },
     publisher: { "@type": "Organization", name: "MoneyNaama" },
+    ...(news.image_url ? { image: [news.image_url] } : {}),
+  };
+
+  const shareProps = {
+    title: news.title,
+    label: t("news.share"),
+    copyLabel: t("news.copyLink"),
+    copiedLabel: t("news.copied"),
   };
 
   return (
     <main>
-      <PageHero
-        eyebrow={CATEGORY_LABELS[news.category] ?? "NEWS"}
-        title={news.title}
-        subtitle={news.excerpt ?? undefined}
-        parent={{ href: "/news", label: "News" }}
-      />
+      <section className="bg-cream border-b border-cline">
+        <div className="container-site py-8 sm:py-10">
+          <nav className="text-[11px] font-bold text-goldink mb-4" aria-label="Breadcrumb">
+            <Link href="/" className="hover:text-brand">MoneyNaama</Link>
+            <span className="mx-1.5">/</span>
+            <Link href="/news" className="hover:text-brand">News</Link>
+            <span className="mx-1.5">/</span>
+            <span className="text-ink">{news.title}</span>
+          </nav>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className={`rounded-full px-3 py-1 text-[10px] font-extrabold tracking-wide ${cat.cls}`}>
+              {cat.label}
+            </span>
+            <span className="rounded-full bg-cta px-3 py-1 text-[10px] font-extrabold tracking-wide text-[#3d2f00]">
+              {t("news.featured")}
+            </span>
+          </div>
+          <h1 className="mt-3 font-black tracking-tight text-[clamp(1.6rem,3.6vw,2.6rem)] text-[#111] break-words">
+            {news.title}
+          </h1>
+          <p className="mt-3 text-[12px] font-semibold text-muted break-words">
+            {fmtDate(news.published_at, locale)} • {t("news.team")} • {t("one.readMin", { n: mins })}
+          </p>
+          <div className="mt-4">
+            <ShareRow {...shareProps} />
+          </div>
+        </div>
+      </section>
+
       <article className="bg-white py-10 sm:py-14 border-b border-line">
         <div className="container-site">
-          <p className="text-[11px] font-bold text-muted mb-6">
-            {t("news.publishedOn")} {fmtDate(news.published_at, locale)} • MoneyNaama
+          <NewsThumb item={news} className="aspect-[21/9] w-full rounded-xl border border-line" />
+          {news.excerpt && (
+            <div className="mt-6 rounded-r-lg border-l-4 border-brand bg-cream px-5 py-4 text-[14px] leading-relaxed text-ink/85 break-words">
+              {news.excerpt}
+            </div>
+          )}
+          <RichContent html={news.content} className="mt-8 text-[15px] leading-relaxed text-ink/90" fallback={null} />
+
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5">
+            <p className="text-[11px] font-bold text-muted break-words">
+              {t("news.publishedAt")} {fmtDateTime(news.published_at, locale)} IST
+            </p>
+            <ShareRow {...shareProps} />
+          </div>
+          <p className="mt-3 text-[11px] font-semibold text-muted break-words">
+            {t("news.topics")} {topics.length > 0 ? topics.join(", ") : "—"}
           </p>
-          <RichContent html={news.content} className="text-[15px] leading-relaxed text-ink/90" fallback={null} />
-          <div className="mt-8">
+          <div className="mt-6">
             <Link href="/news" className="btn-ghost">← {t("news.backToNews")}</Link>
           </div>
         </div>
       </article>
-      {others.length > 0 && (
+
+      {related.length > 0 && (
         <section className="bg-soft py-10 sm:py-14 border-b border-line">
           <div className="container-site">
-            <p className="font-black text-lg text-ink mb-4">{t("news.allStories")}</p>
-            <NewsCards items={others} />
+            <h2 className="mb-4 font-black text-lg text-ink break-words">
+              {t("news.moreIn", { cat: cat.short })}
+            </h2>
+            <div className="grid gap-4 md:grid-cols-2">
+              {related.map((n) => (
+                <NewsCardCompact key={n.id} n={n} />
+              ))}
+            </div>
           </div>
         </section>
       )}

@@ -10,11 +10,12 @@ interface Term {
   term: string;
   slug: string;
   definition: string;
+  grp: string | null;
   sort_order: number;
   status: number;
 }
 
-const EMPTY = { term: "", slug: "", definition: "", sort_order: "0", status: 1 };
+const EMPTY = { term: "", slug: "", definition: "", grp: "", sort_order: "0", status: 1 };
 
 export default function GlossaryAdminPage() {
   const role = useRole();
@@ -34,7 +35,7 @@ export default function GlossaryAdminPage() {
 
   function startEdit(t: Term) {
     setEditing(t.id);
-    setForm({ term: t.term, slug: t.slug, definition: t.definition, sort_order: String(t.sort_order), status: t.status });
+    setForm({ term: t.term, slug: t.slug, definition: t.definition, grp: t.grp ?? "", sort_order: String(t.sort_order), status: t.status });
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -80,6 +81,7 @@ export default function GlossaryAdminPage() {
         <p className="font-black text-sm text-ink sm:col-span-2">{editing === null ? "Add term" : `Editing #${editing}`}</p>
         <Field label="Term *"><input className="admin-input" value={form.term} onChange={(e) => set("term", e.target.value)} required /></Field>
         <Field label="Slug (auto if empty)"><input className="admin-input" value={form.slug} onChange={(e) => set("slug", e.target.value)} /></Field>
+        <Field label="Group (e.g. IPO Basics)"><input className="admin-input" value={form.grp} onChange={(e) => set("grp", e.target.value)} placeholder="IPO Basics" /></Field>
         <Field label="Definition *" full><RichTextEditor value={form.definition} onChange={(html) => set("definition", html)} placeholder="Write the definition…" minHeight={120} /></Field>
         <Field label="Sort order"><input className="admin-input" type="number" value={form.sort_order} onChange={(e) => set("sort_order", e.target.value)} /></Field>
         <Field label="Status">
@@ -102,6 +104,7 @@ export default function GlossaryAdminPage() {
           <thead>
             <tr className="text-left text-[11px] uppercase tracking-wide text-muted border-b border-line">
               <th className="px-4 py-3">Term</th>
+              <th className="px-4 py-3">Group</th>
               <th className="px-4 py-3">Definition</th>
               <th className="px-4 py-3">Status</th>
               <th className="px-4 py-3 text-right">Actions</th>
@@ -111,6 +114,7 @@ export default function GlossaryAdminPage() {
             {items.map((t) => (
               <tr key={t.id} className="hover:bg-soft/60">
                 <td className="px-4 py-3 font-extrabold text-brand whitespace-nowrap">{t.term}</td>
+                <td className="px-4 py-3 text-muted whitespace-nowrap">{t.grp || "—"}</td>
                 <td className="px-4 py-3 text-muted max-w-md">{t.definition}</td>
                 <td className="px-4 py-3 font-semibold">{t.status === 1 ? <span className="text-gain">Live</span> : <span className="text-muted">Draft</span>}</td>
                 <td className="px-4 py-3 text-right whitespace-nowrap">

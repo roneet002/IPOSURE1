@@ -5,6 +5,7 @@ import {
   getCalendarMonth, getHomeStats,
 } from "@/lib/queries";
 import { safe } from "@/lib/safe";
+import { todayISTKey } from "@/lib/format";
 import HomeClient from "@/components/HomeClient";
 import SubscriptionSection from "@/components/SubscriptionSection";
 import AllotmentChecker from "@/components/AllotmentChecker";
@@ -50,7 +51,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const openIpos = mb(openR.data);
   const upcoming = mb(upcomingR.data);
   // "Allotment Out" cards: close ho chuka, allotment date aa gayi, listing abhi nahi.
-  const todayIST = new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(0, 10);
+  const todayIST = todayISTKey();
   const allotted = mb(closedR.data).filter(
     (i) => i.status !== "listed" && i.allotment_date !== null && i.allotment_date.slice(0, 10) <= todayIST
   );

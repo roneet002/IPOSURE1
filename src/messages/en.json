@@ -165,11 +165,19 @@
     "note": "Dummy data • Green = gain, Red = loss • Current price indicative only."
   },
   "news": {
-    "subtitle": "Rules, market aur listing — short, simple updates.",
+    "subtitle": "Rules, market moves and listings — short, simple updates.",
     "allStories": "All Stories",
     "readMore": "Read More",
     "backToNews": "All stories",
-    "publishedOn": "Published"
+    "publishedOn": "Published",
+    "team": "MoneyNaama Team",
+    "share": "Share:",
+    "copyLink": "Copy link",
+    "copied": "Link copied ✓",
+    "topics": "Topics:",
+    "publishedAt": "Published:",
+    "featured": "Featured",
+    "moreIn": "More in {cat} News"
   },
   "podcast": {
     "subtitle": "Sun ke samjho — har episode short, simple aur preview ke saath.",
@@ -256,7 +264,7 @@
     },
     "news": {
       "title": "IPO News — Latest Stories & Updates",
-      "subtitle": "IPO market ki latest updates — short aur simple."
+      "subtitle": "Market and IPO updates from our team — short and simple, newest first."
     },
     "podcast": {
       "title": "IPO Podcast — Sun ke Samjho",
@@ -267,9 +275,14 @@
       "subtitle": "IPO ke common sawaal ke seedhe jawaab."
     },
     "glossary": {
-      "title": "IPO Glossary — Har Term ki Aasaan Definition",
-      "subtitle": "IPO ki duniya ke important terms — aasaan bhasha me.",
-      "searchPlaceholder": "Search terms..."
+      "title": "IPO Glossary: 100+ IPO Terms Every Investor Should Know",
+      "subtitle": "Every important IPO and stock-market term explained in short, simple language — from IPO basics to bidding, allotment, listing, valuation and risk.",
+      "searchPlaceholder": "Search terms...",
+      "terms": "terms",
+      "ungrouped": "More Terms",
+      "toc": "Jump to a section",
+      "count": "{n} terms across {g} sections",
+      "searchResults": "{n} results for \"{q}\""
     },
     "basics": {
       "title": "IPO Basics — Step by Step Guide",

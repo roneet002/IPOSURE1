@@ -35,7 +35,9 @@ Listed snapshot: `ipo_id` (unique FK), `issue_price`, `listing_price`, `listing_
 `question`, `answer`, `sort_order`, `status`.
 
 ### glossary
-`term`, `slug` (unique), `definition`, `sort_order`, `status`.
+`term`, `slug` (unique), `definition`, `grp` (nullable thematic group — "IPO Basics" etc.;
+2026-12-30 migration `scripts/glossary-migration.sql`, idempotent slug-UPSERT), `sort_order`
+(groupIndex*100 + i), `status`.
 
 ### learn
 Articles: `type` ENUM(`basics`), `title`, `slug` (unique), `content` (markdown-ish

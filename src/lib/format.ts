@@ -66,6 +66,13 @@ export function fmtDateTime(iso: string | Date | null | undefined, locale = "en"
   });
 }
 
+/** Aaj ki date IST (YYYY-MM-DD) — server-side lifecycle filters ke liye.
+ *  Helper alag function me hai taaki component render body lint-pure rahe;
+ *  pages jo ise call karte hain wo per-request dynamic (DB fetch) hote hain. */
+export function todayISTKey(): string {
+  return new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(0, 10);
+}
+
 export function monthName(year: number, month: number, locale = "en"): string {
   const d = new Date(year, month - 1, 1);
   return d.toLocaleDateString(localeTag(locale), {

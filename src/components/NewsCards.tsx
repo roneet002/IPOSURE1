@@ -2,20 +2,67 @@ import { useTranslations, useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { NewsItem } from "@/lib/types";
 import { fmtDateShort } from "@/lib/format";
+import { NEWS_CAT, readMinutes } from "@/lib/news";
 import SectionHeading from "./SectionHeading";
-
-const CAT: Record<NewsItem["category"], { label: string; cls: string }> = {
-  ipo: { label: "IPO NEWS", cls: "bg-[#fee2e2] text-[#991b1b]" },
-  finance: { label: "FINANCE NEWS", cls: "bg-[#fef3c7] text-[#854d0e]" },
-  market: { label: "MARKET NEWS", cls: "bg-[#fee2e2] text-[#991b1b]" },
-};
+import NewsThumb from "./NewsThumb";
 
 /**
- * Section 9 — IPO News & Updates: filled category pills wale cards.
+ * Standard news card (home s8 grid + /news listing grid): thumbnail on top,
+ * category pill, title, excerpt, date • read-time. Thumbnail slot hamesha
+ * rehta hai — image_url na ho to NewsThumb category art dikhata hai.
  */
-export default function NewsCards({ items, limit = 3 }: { items: NewsItem[]; limit?: number }) {
+export function NewsCard({ n }: { n: NewsItem }) {
   const t = useTranslations("one");
   const locale = useLocale();
+  const cat = NEWS_CAT[n.category];
+  return (
+    <article className="card-y flex flex-col overflow-hidden">
+      <Link href={`/news/${n.slug}`} tabIndex={-1} aria-hidden>
+        <NewsThumb item={n} className="aspect-[16/9] w-full" />
+      </Link>
+      <div className="flex flex-1 flex-col p-5">
+        <span className={`self-start rounded-full px-3 py-1 text-[10px] font-extrabold tracking-wide ${cat.cls}`}>
+          {cat.label}
+        </span>
+        <h3 className="mt-3 text-[15px] font-extrabold leading-snug text-ink break-words">
+          <Link href={`/news/${n.slug}`} className="hover:text-brand">
+            {n.title}
+          </Link>
+        </h3>
+        {n.excerpt && (
+          <p className="mt-2 text-[12px] leading-relaxed text-[#525252] line-clamp-3 break-words">{n.excerpt}</p>
+        )}
+        <p className="mt-auto pt-3 text-[11px] font-semibold text-muted">
+          {fmtDateShort(n.published_at, locale)} • {t("readMin", { n: readMinutes(n.content, n.excerpt) })}
+        </p>
+      </div>
+    </article>
+  );
+}
+
+/** Compact horizontal card — news detail ke "More in …" related grid ke liye. */
+export function NewsCardCompact({ n }: { n: NewsItem }) {
+  const locale = useLocale();
+  return (
+    <article className="card-y flex gap-4 overflow-hidden p-3">
+      <Link href={`/news/${n.slug}`} tabIndex={-1} aria-hidden className="shrink-0">
+        <NewsThumb item={n} className="aspect-[16/9] w-32 rounded-md sm:w-44" />
+      </Link>
+      <div className="min-w-0 py-1">
+        <h3 className="text-[13px] font-extrabold leading-snug text-ink break-words line-clamp-3">
+          <Link href={`/news/${n.slug}`} className="hover:text-brand">
+            {n.title}
+          </Link>
+        </h3>
+        <p className="mt-2 text-[11px] font-semibold text-muted">{fmtDateShort(n.published_at, locale)}</p>
+      </div>
+    </article>
+  );
+}
+
+/** Section 8 — IPO News & Updates (home): 3-card grid with thumbnails. */
+export default function NewsCards({ items, limit = 3 }: { items: NewsItem[]; limit?: number }) {
+  const t = useTranslations("one");
   return (
     <section>
       <SectionHeading
@@ -29,25 +76,9 @@ export default function NewsCards({ items, limit = 3 }: { items: NewsItem[]; lim
         }
       />
       <div className="mt-4 grid gap-4 md:grid-cols-3">
-        {items.slice(0, limit).map((n) => {
-          const mins = Math.max(2, Math.round((n.excerpt?.length ?? 0) / 80));
-          return (
-            <article key={n.id} className="card-y p-5">
-              <span className={`inline-block rounded-full px-3 py-1 text-[10px] font-extrabold tracking-wide ${CAT[n.category].cls}`}>
-                {CAT[n.category].label}
-              </span>
-              <h3 className="mt-3 text-[17px] font-extrabold leading-snug text-ink break-words">
-                <Link href={`/news/${n.slug}`} className="hover:text-brand">
-                  {n.title}
-                </Link>
-              </h3>
-              {n.excerpt && <p className="mt-2 text-[12px] leading-relaxed text-[#525252] line-clamp-3">{n.excerpt}</p>}
-              <p className="mt-3 text-[12px] font-semibold text-[#333]">
-                {fmtDateShort(n.published_at, locale)} • {t("readMin", { n: mins })}
-              </p>
-            </article>
-          );
-        })}
+        {items.slice(0, limit).map((n) => (
+          <NewsCard key={n.id} n={n} />
+        ))}
       </div>
     </section>
   );

@@ -139,6 +139,7 @@ export const SHEET_RESOURCES: Record<string, SheetResource> = {
       f("term", "Term", "text", { required: true, width: 26 }),
       f("slug", "Slug", "text", { width: 26 }),
       f("definition", "Definition", "richtext", { required: true, width: 50 }),
+      f("grp", "Group", "text", { width: 20 }),
       f("sort_order", "Sort order", "number", { width: 12 }),
       f("status", "Published", "boolean", { width: 12 }),
     ],

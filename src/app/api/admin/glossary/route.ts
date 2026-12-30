@@ -10,7 +10,7 @@ async function GET_handler() {
   const auth = await requireAuth({});
   if (auth.error) return fail(auth.error, auth.status);
   const rows = await query(
-    `SELECT id, term, slug, definition, sort_order, status FROM glossary ORDER BY sort_order, term`
+    `SELECT id, term, slug, definition, grp, sort_order, status FROM glossary ORDER BY sort_order, term`
   );
   return ok(rows);
 }
@@ -31,11 +31,12 @@ async function POST_handler(req: NextRequest) {
   const exists = await queryOne(`SELECT id FROM glossary WHERE slug=:s`, { s: slug });
   if (exists) slug = `${slug}-${Date.now().toString(36)}`;
   const res = await execute(
-    `INSERT INTO glossary (term, slug, definition, sort_order, status) VALUES (:t,:s,:d,:o,:st)`,
+    `INSERT INTO glossary (term, slug, definition, grp, sort_order, status) VALUES (:t,:s,:d,:g,:o,:st)`,
     {
       t: term,
       s: slug,
       d: String(body.definition ?? "").trim(),
+      g: String(body.grp ?? "").trim() || null,
       o: Number(body.sort_order ?? 0),
       st: body.status === 0 ? 0 : 1,
     }

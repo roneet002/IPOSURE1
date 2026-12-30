@@ -18,11 +18,12 @@ async function PUT_handler(req: NextRequest, ctx: { params: Promise<{ id: string
   const term = String(body.term ?? "").trim();
   if (!term) return fail("Term is required");
   await query(
-    `UPDATE glossary SET term=:t, definition=:d, sort_order=:o, status=:st WHERE id=:id`,
+    `UPDATE glossary SET term=:t, definition=:d, grp=:g, sort_order=:o, status=:st WHERE id=:id`,
     {
       id: Number(id),
       t: term,
       d: String(body.definition ?? "").trim(),
+      g: String(body.grp ?? "").trim() || null,
       o: Number(body.sort_order ?? 0),
       st: body.status === 0 ? 0 : 1,
     }

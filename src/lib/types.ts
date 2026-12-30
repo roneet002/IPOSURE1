@@ -78,6 +78,8 @@ export interface GlossaryTerm {
   term: string;
   slug: string;
   definition: string;
+  /** Thematic group ("IPO Basics", "Allotment, Payment & Refunds"…) — NULL = "More Terms". */
+  grp: string | null;
   sort_order: number;
   status: number;
 }

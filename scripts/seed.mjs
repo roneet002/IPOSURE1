@@ -329,31 +329,16 @@ for (const [q, a] of faqs) {
 }
 console.log("faqs: 5 seeded");
 
-// ---- glossary ----
-const gloss = [
-  ["Subscription", "subscription", "IPO kitni baar subscribe hua — QIB, NII aur retail categories ki combined demand ka number (jaise 11.76x)."],
-  ["Price Band", "price-band", "Woh range jiske andar aap IPO me bid kar sakte hain — jaise ₹340 – ₹358."],
-  ["Lot Size", "lot-size", "Minimum shares jo ek application me lene hote hain."],
-  ["Cut-off Price", "cut-off-price", "Highest price band par bid karna — retail investors ke liye allotment ka best chance."],
-  ["Allotment", "allotment", "IPO me apply kiye gaye shares ka milna ya na milna — basis of allotment ke baad final hota hai."],
-  ["Listing", "listing", "Shares ka stock exchange par pehli baar trade hona — listing price issue price se upar ya neeche ho sakti hai."],
-  ["Issue Size", "issue-size", "IPO me company kitna paisa utha rahi hai — fresh issue + offer for sale milakar."],
-  ["ASBA", "asba", "Application Supported by Blocked Amount — aapka paisa bank me block rehta hai, cut nahi hota."],
-  ["UPI Mandate", "upi-mandate", "UPI se apply karne par bank se payment block karne ki approval — bina iske application complete nahi hoti."],
-  ["RII", "rii", "Retail Individual Investor — ₹2 lakh tak apply karne wale individual investors."],
-  ["QIB", "qib", "Qualified Institutional Buyer — mutual funds, banks, insurance companies jaise bade institutions."],
-  ["NII", "nii", "Non-Institutional Investor — ₹2 lakh se zyada apply karne wale investors (HNI)."],
-  ["Basis of Allotment", "basis-of-allotment", "Woh process jisme decide hota hai kis applicant ko kitne shares milenge."],
-  ["DRHP", "drhp", "Draft Red Herring Prospectus — SEBI ke paas file kiya gaya draft document jo IPO details batata hai."],
-];
-order = 0;
-for (const [term, slug, def] of gloss) {
+// ---- glossary (100+ grouped terms — single source: scripts/glossary-terms.mjs) ----
+const { glossaryRows } = await import("./glossary-terms.mjs");
+const glossRows = glossaryRows();
+for (const r of glossRows) {
   await conn.query(
-    "INSERT INTO glossary (term, slug, definition, sort_order, status) VALUES (?,?,?,?,1)",
-    [term, slug, def, order++]
+    "INSERT INTO glossary (term, slug, definition, grp, sort_order, status) VALUES (?,?,?,?,?,1)",
+    [r.term, r.slug, r.definition, r.grp, r.sort_order]
   );
 }
-console.log("glossary: 14 seeded");
+console.log(`glossary: ${glossRows.length} seeded`);
 
 // ---- learn ----
 const learn = [

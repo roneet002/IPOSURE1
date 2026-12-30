@@ -251,12 +251,12 @@ export async function getFaqs(): Promise<Faq[]> {
 export async function getGlossary(q?: string): Promise<GlossaryTerm[]> {
   const rows = q
     ? await query(
-        `SELECT id, term, slug, definition, sort_order, status FROM glossary
-         WHERE status=1 AND (term LIKE :q OR definition LIKE :q) ORDER BY sort_order, term`,
+        `SELECT id, term, slug, definition, grp, sort_order, status FROM glossary
+         WHERE status=1 AND (term LIKE :q OR definition LIKE :q OR grp LIKE :q) ORDER BY sort_order, term`,
         { q: `%${q}%` }
       )
     : await query(
-        `SELECT id, term, slug, definition, sort_order, status FROM glossary WHERE status=1 ORDER BY sort_order, term`
+        `SELECT id, term, slug, definition, grp, sort_order, status FROM glossary WHERE status=1 ORDER BY sort_order, term`
       );
   return rows as unknown as GlossaryTerm[];
 }

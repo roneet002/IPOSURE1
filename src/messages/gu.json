@@ -169,7 +169,15 @@
     "allStories": "બધી સ્ટોરીઝ",
     "readMore": "વધુ વાંચો",
     "backToNews": "બધી સ્ટોરીઝ",
-    "publishedOn": "પ્રકાશિત"
+    "publishedOn": "પ્રકાશિત",
+    "team": "MoneyNaama ટીમ",
+    "share": "શેર:",
+    "copyLink": "લિંક કૉપિ કરો",
+    "copied": "લિંક કૉપિ થઈ ✓",
+    "topics": "વિષયો:",
+    "publishedAt": "પ્રકાશિત:",
+    "featured": "ફીચર્ડ",
+    "moreIn": "{cat} સમાચારમાં વધુ"
   },
   "podcast": {
     "subtitle": "સાંભળીને સમજો — દરેક એપિસોડ ટૂંકો, સરળ અને પ્રીવ્યૂ સાથે.",
@@ -269,7 +277,12 @@
     "glossary": {
       "title": "IPO ગ્લોસરી — દરેક ટર્મની સરળ વ્યાખ્યા",
       "subtitle": "IPO ની દુનિયાના મહત્વના ટર્મ્સ — સરળ ભાષામાં.",
-      "searchPlaceholder": "ટર્મ શોધો..."
+      "searchPlaceholder": "ટર્મ શોધો...",
+      "terms": "ટર્મ",
+      "ungrouped": "વધુ ટર્મ",
+      "toc": "વિભાગ પર જાઓ",
+      "count": "{g} વિભાગોમાં {n} ટર્મ",
+      "searchResults": "\"{q}\" માટે {n} પરિણામ"
     },
     "basics": {
       "title": "IPO બેઝિક્સ — સ્ટેપ બાય સ્ટેપ ગાઇડ",
