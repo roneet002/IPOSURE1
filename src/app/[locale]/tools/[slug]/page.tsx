@@ -7,12 +7,12 @@ import { safeInternalPath } from "@/lib/safe-url";
 import { buildMetadata } from "@/lib/seo";
 import { getCalcSettings, getSiteContent, getToolBySlug, getTools } from "@/lib/api";
 import JsonLd from "@/components/JsonLd";
-import Breadcrumbs from "@/components/Breadcrumbs";
+import PageHero from "@/components/PageHero";
 import FaqSection from "@/components/FaqSection";
 import Markdown, { RichText } from "@/components/Markdown";
 import { richTextToText } from "@/lib/rich-text";
 import { normalizeLocale, type Locale } from "@/lib/i18n/config";
-import { translateToolName } from "@/lib/i18n/dictionaries";
+import { translateCategory, translateToolName } from "@/lib/i18n/dictionaries";
 import SipCalculator from "@/components/tools/SipCalculator";
 import LoanCalculator from "@/components/tools/LoanCalculator";
 import EmiCalculator from "@/components/tools/EmiCalculator";
@@ -104,7 +104,7 @@ export default async function ToolPage({ params }: Props) {
   ].slice(0, 6);
 
   return (
-    <div className="container-site py-8">
+    <main>
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -139,46 +139,45 @@ export default async function ToolPage({ params }: Props) {
         }}
       />
 
-      <Breadcrumbs items={[{ name: "Tools", href: "/tools" }, { name: heading }]} />
+      {/* Baaki sab inner pages jaisa standard hero band — Home / Tools / <tool>. */}
+      <PageHero
+        eyebrow={translateCategory(locale, tool.category)}
+        title={heading}
+        subtitle={richTextToText(tool.description)}
+        parent={{ href: "/tools", label: "Tools" }}
+        locale={raw}
+      />
 
-      <header className="mb-6">
-        <h1 className="font-black tracking-tight text-[clamp(1.8rem,4vw,2.8rem)] text-[#111] break-words">
-          <RichText text={heading} />
-        </h1>
-        <RichText
-          as="div"
-          inline={false}
-          className="text-gray-600 mt-2 leading-relaxed"
-          text={tool.description}
-        />
-      </header>
+      <section className="bg-soft py-10 sm:py-14 border-b border-line">
+        <div className="container-site">
+          <section className="card-y p-5 sm:p-6">{body}</section>
 
-      <section className="card-y p-5 sm:p-6">{body}</section>
+          <section className="mt-6 card-y p-6">
+            <h2 className="font-semibold text-gray-900 mb-2">
+              <RichText text={siteContent["tools.detail.howHeading"]} />
+            </h2>
+            <Markdown text={markdown} />
+          </section>
 
-      <section className="mt-6 card-y p-6">
-        <h2 className="font-semibold text-gray-900 mb-2">
-          <RichText text={siteContent["tools.detail.howHeading"]} />
-        </h2>
-        <Markdown text={markdown} />
+          <div className="mt-6">
+            <FaqSection faqs={faqs} />
+          </div>
+
+          <nav className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {related.map((other) => (
+              <Link
+                key={other.slug}
+                href={toolHref(other)}
+                className="card-y p-4 text-sm hover:border-line-dark"
+              >
+                <span className="text-gray-400">{other.icon}</span>
+                <p className="font-medium text-gray-900 mt-1">{translateToolName(locale, other.slug, other.name)}</p>
+                <p className="text-gray-500 mt-0.5">{other.short}</p>
+              </Link>
+            ))}
+          </nav>
+        </div>
       </section>
-
-      <div className="mt-6">
-        <FaqSection faqs={faqs} />
-      </div>
-
-      <nav className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {related.map((other) => (
-          <Link
-            key={other.slug}
-            href={toolHref(other)}
-            className="card-y p-4 text-sm hover:border-line-dark"
-          >
-            <span className="text-gray-400">{other.icon}</span>
-            <p className="font-medium text-gray-900 mt-1">{translateToolName(locale, other.slug, other.name)}</p>
-            <p className="text-gray-500 mt-0.5">{other.short}</p>
-          </Link>
-        ))}
-      </nav>
-    </div>
+    </main>
   );
 }
