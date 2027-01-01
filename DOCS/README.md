@@ -16,6 +16,18 @@ change hua (changelog).
 | [06-i18n-seo.md](./06-i18n-seo.md) | 4-language (en/hi/gu/hinglish) system, metadata, sitemap, JSON-LD |
 | [07-changelog.md](./07-changelog.md) | Date-wise kaam ka record (is session samet) |
 | [08-ui-design.md](./08-ui-design.md) | Is project ka UI design system + section map |
+| [09-production-ready.md](./09-production-ready.md) | Production hardening + poora webapp master doc |
+| [10-local-run.md](./10-local-run.md) | **Local chalane ki saari commands** (DB + app + verify + tests + push) |
+
+## Roz ka start (2 command — detail [10-local-run.md](./10-local-run.md) me)
+
+```bash
+# 1) DB (alag terminal me; 3307 = portable MariaDB)
+"C:/mariadb/mariadb-11.4.7-winx64/bin/mysqld.exe" --defaults-file=C:/mariadb/data/my.ini --port=3307 --datadir=C:/mariadb/data --log-error=C:/mariadb/mysqld-3307.log
+
+# 2) app
+cd /d/WORK/IPOSURE1 && npm run dev      # http://localhost:3001
+```
 
 ## Quick facts
 

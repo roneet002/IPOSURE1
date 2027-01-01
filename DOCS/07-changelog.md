@@ -697,6 +697,34 @@ date ka icon hat gaya he woh sahi karo"; "console me error aati ho toh resolve k
 - **Untested**: Hostinger redeploy (uske baad hi uat par dikhega), aur real mouse se hover
   (in-app browser me synthetic pointer events se verify kiya he).
 
+## 2027-01-01 — Round 13: local environment start + `DOCS/10-local-run.md` (IPOSURE1)
+
+User brief: "local chalao or local me jo jo bhi chalana padta he woh sab command docs wale
+folder me document me daalo".
+
+- **Local environment start (no code change)** — portable MariaDB 3307
+  (`mysqld.exe --defaults-file=C:/mariadb/data/my.ini --port=3307 --datadir=C:/mariadb/data
+  --log-error=C:/mariadb/mysqld-3307.log`), IPOSURE1 dev on 3001, aur reference IPOSURE dev on
+  3000. Port 3306 (unknown-password service) aur MongoDB ko phir se touch nahi kiya.
+- **Naya doc `DOCS/10-local-run.md`** — roz ka 3-step start order, ek-baar-wale setup commands
+  (`npm install` → `.env` key names → `node scripts/setup.mjs` → `node scripts/seed.mjs`),
+  port↔DB map, verify curls, quality gates (`npx tsc --noEmit`, `npm run lint|test|smoke|backup`),
+  prod build (`next build --webpack` + `next start` + dev-band-karne ka rule), stop/kill-by-port
+  commands, `scripts/` inventory, push/redeploy flow (`gh auth switch` pattern) aur
+  troubleshooting table (404/empty = 3307 band, RRC client/server function rules, cache TTL, etc.).
+- `DOCS/README.md` index me 09 + 10 rows aur "Roz ka start (2 command)" block add kiya
+  (pehle index 08 par ruk raha tha).
+
+- **Verified (abhi isi session me, 3001 par chalte hue)**: `npm run smoke` → 15/15 PASS;
+  `npm test` → 7/7; `npx tsc --noEmit` → exit 0; `npm run lint` → 3 errors + 17 warnings
+  (baseline); route probe → `/en`, open/upcoming/recently-listed, performance, allotment,
+  calendar, tools, podcast, glossary, news, faq, about, ipo-directory,
+  `/en/ipo/cloudnest-digital`, `sitemap.xml`, `robots.txt` sab **200**, `/admin/login` 200,
+  `/api/public/settings` 200. (`/en/ipo` bina slug ke 404 hi hai — route `/en/ipo/[slug]` he.)
+- **Untested**: `npm run build` + `npm run start` is round me dobara nahi chalaye (Round 12 me
+  prod `next start -p 3005` par 200 + zero console messages verified he); isliye doc ke
+  section 5 ke commands likhe hue hain par aaj run nahi hue.
+
 ## Known deviations / notes
 
 - Dev me dono projects ka `JWT_SECRET` same hai → localhost cookie shared; production me alag karein
