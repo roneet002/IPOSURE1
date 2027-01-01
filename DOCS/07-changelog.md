@@ -725,6 +725,51 @@ folder me document me daalo".
   prod `next start -p 3005` par 200 + zero console messages verified he); isliye doc ke
   section 5 ke commands likhe hue hain par aaj run nahi hue.
 
+## 2027-01-01 — Round 14: "Objective of the IPO" — Deep-Dive ka first tab + detail page block (IPOSURE1)
+
+User brief: "ipo deep dive section me 1 tab or add karo jo first tab hogi uska naam hoga
+objective of the IPO and same detail ipo ke detail page par bhi hogi — phir moneynaama account
+se uat par push kar do".
+
+- **Home → IPO Deep-Dive**: 8 tabs → **9 tabs**. Naya **pehla tab "Objective of the IPO"**
+  (default selected; IPO pill badalne par bhi yahi tab select hota he):
+  left = `detail.objectives` bullets (home teaser cap 3 line) + ek explainer line,
+  right = "Use of proceeds" (Total Issue Size / Fresh Issue / Offer For Sale).
+  Tab ka "View Details" → `/ipo/<slug>#objective`.
+- **Duplicate content nahi dobara**: purana aakhri tab (jisme objectives + promoters the) ab
+  **"Promoters"** hai — sirf promoter text + pre/post holding + registrar, anchor `#promoters`.
+- **IPO detail page**: naya dedicated `ObjectiveCard` block (`id="objective"`, icon target,
+  title "Objective of the IPO" + explainer sub) — issue card ke turant baad **doosra band**,
+  bullets full (4) + 3 fact boxes (issue size / fresh / OFS). `PromoterObjectivesCard` →
+  `PromoterCard` (objectives usme se hataye, warna ek hi page par same bullets do jagah).
+  `DetailTabs` pill row me "Objective" pehla pill; `availableSections` ab `objective` id deta he.
+- **Admin**: block 0 "Kahan dikhega" me naya toggle **Objective of the IPO**
+  (`src/lib/surfaces.ts`; purana "Promoter(s) + Issue Objectives" label ab sirf "Promoter(s)"),
+  section 8 ka heading "8 · Objective, promoters & peers" + "Issue objectives" rows editor me
+  hint (wahi bullets tab + block dono ko feed karte he). Data model me kuch naya nahi —
+  `ipos.detail_json.objectives` (16/16 IPOs me 4-4 bullets) hi source, isliye koi migration nahi.
+- **i18n (charo locale)**: naye keys `one.ddTabObjective`, `ipoDetail.tabObjective`,
+  `ipoDetail.objectiveTitle`, `ipoDetail.objectiveNote`; do dead keys hataye —
+  `ipoDetail.objTitle` aur `one.ddTabObj` (code me koi reference nahi bacha, grep se verify).
+  Naya content-manifest group: **"Objective of the IPO — home Deep-Dive first tab + detail page
+  block"** (5 fields, English tab me render hue — Admin → Settings me label editable).
+- **Band tones**: detail page white/soft alternation banaye rakhne ke liye naye band ke baad
+  ke saare 9 bands flip kiye (grep se sequence verify: white → soft(objective) → white → …).
+
+- **Verified**: browser DOM — home me 9 tab pills, pehla `Objective of the IPO` pressed=true,
+  bullets + `Use of proceeds | Total Issue Size ₹1450 Cr | Fresh Issue ₹1100 Cr | Offer For Sale
+  ₹350 Cr`, View Details → `#objective`; "Promoters" tab click karne par sirf promoter text +
+  98.17% / 81.14% / registrar, anchor `#promoters`. Detail page (`/en/ipo/brightpay-fintech`):
+  `#objective` block = title + explainer + 4 bullets + 3 facts, `#objectives` anchor gaya,
+  `#promoters` card me "Objective" ka koi text nahi, section pills me "Objective" pehla.
+  Charo locale SSR me label check (hi/gu/hinglish). Admin (superadmin login, browser): IPO edit
+  page me "Objective of the IPO" toggle + "Issue objectives" editor + hint; Settings me naya
+  group 5 fields ke saath. `tsc --noEmit` exit 0, lint = 3 errors + 17 warnings (baseline),
+  `npm test` 7/7, `npm run smoke` pass, detail page console me sirf 3 dev-only framework entries.
+- **Untested**: Hostinger/UAT redeploy (push ke baad aapka Redeploy), mobile screenshot
+  (in-app browser ka surface available nahi tha — DOM se verify kiya), aur Settings me naye
+  label override karke site par test (override chain Round 11/12 me already proven).
+
 ## Known deviations / notes
 
 - Dev me dono projects ka `JWT_SECRET` same hai → localhost cookie shared; production me alag karein

@@ -54,6 +54,7 @@ export const SURFACE_GROUPS: SurfaceGroupDef[] = [
     note: "/ipo/<slug> page — block na chaho to off kar do, data bhara ho to bhi chalega.",
     surfaces: [
       { id: "issue", label: "Issue card (min investment + dates stepper)" },
+      { id: "objective", label: "Objective of the IPO", needs: "block 8 · Issue objectives" },
       { id: "subscription", label: "Subscription Details (category bars)" },
       { id: "listingPerf", label: "Listing Performance card", needs: "performances row" },
       { id: "details", label: "IPO Details (key-value card)", needs: "block 2 · Terms" },
@@ -65,7 +66,7 @@ export const SURFACE_GROUPS: SurfaceGroupDef[] = [
       { id: "financials", label: "Financials chart", needs: "block 7" },
       { id: "about", label: "About + industry/registrar/website" },
       { id: "timeline", label: "Allotment timeline", needs: "block 9 · steps" },
-      { id: "promoters", label: "Promoter(s) + Issue Objectives", needs: "block 8" },
+      { id: "promoters", label: "Promoter(s)", needs: "block 8 · Promoter text/holding" },
       { id: "peers", label: "Peers Comparison", needs: "block · Peers" },
       { id: "strengths", label: "Strengths vs Risks", needs: "deep-dive lists" },
       { id: "contacts", label: "Company + Registrar contacts", needs: "block · contacts" },

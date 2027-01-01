@@ -20,8 +20,9 @@ import {
   IpoKeyValues,
   IssueCard,
   LotSizeCard,
+  ObjectiveCard,
   PeersCard,
-  PromoterObjectivesCard,
+  PromoterCard,
   ReservationCard,
   SubscriptionDetails,
   SubscriptionStatusCard,
@@ -190,9 +191,24 @@ export default async function IpoDetailPage({
         </Band>
       )}
 
+      {/* ---- objective of the issue (home IPO Deep-Dive ka FIRST tab isi par land karta he) ---- */}
+      {has("objective") ? (
+        <Band tone="soft">
+          <ObjectiveCard
+            detail={detail!}
+            td={td}
+            facts={[
+              { label: t("one.ddIssueSize"), value: cr(ipo.issue_size_cr) },
+              { label: t("one.ddFresh"), value: cr(ipo.fresh_issue_cr) },
+              { label: t("one.ddOfs"), value: cr(ipo.ofs_cr) },
+            ]}
+          />
+        </Band>
+      ) : null}
+
       {/* ---- subscription multiples + listing performance ---- */}
       {(hasSubscription || hasPerf) && (
-        <Band tone="soft">
+        <Band tone="white">
           <div className="grid lg:grid-cols-[1.35fr_1fr] gap-4 items-start">
             {hasSubscription ? (
               has("subscription") ? (
@@ -255,7 +271,7 @@ export default async function IpoDetailPage({
 
       {/* ---- IPO details (KV) + market lot size + documents ---- */}
       {hasDetails && (
-        <Band tone="white">
+        <Band tone="soft">
           <div className="grid lg:grid-cols-[1.4fr_1fr] gap-4 items-start">
             {show("details") ? <IpoKeyValues detail={detail!} name={ipo.name} td={td} /> : null}
             <div className="space-y-4">
@@ -268,21 +284,21 @@ export default async function IpoDetailPage({
 
       {/* ---- reservation of issue (table + pie) ---- */}
       {has("reservation") ? (
-        <Band tone="soft">
+        <Band tone="white">
           <ReservationCard detail={detail!} name={ipo.name} td={td} />
         </Band>
       ) : null}
 
       {/* ---- day-by-day subscription status + applications ---- */}
       {has("status") ? (
-        <Band tone="white">
+        <Band tone="soft">
           <SubscriptionStatusCard detail={detail!} name={ipo.name} td={td} />
         </Band>
       ) : null}
 
       {/* ---- valuations + financials (charts), warna deep-dive Fact grids ---- */}
       {hasValFin && (
-        <Band tone="soft">
+        <Band tone="white">
           <div className="space-y-4">
             {show("valuations") &&
               (has("valuations") ? (
@@ -340,7 +356,7 @@ export default async function IpoDetailPage({
 
       {/* about + timeline + details */}
       {hasAboutTl && (
-        <Band tone="white">
+        <Band tone="soft">
           {/* id: home IPO Deep-Dive ka "About" tab isi block par land karta he */}
           <div
             id="about"
@@ -416,11 +432,11 @@ export default async function IpoDetailPage({
         </Band>
       )}
 
-      {/* ---- promoters + issue objectives + peers comparison ---- */}
+      {/* ---- promoters + peers comparison ---- */}
       {(hasPromoters || has("peers")) && (
-        <Band tone="soft">
+        <Band tone="white">
           <div className="space-y-4">
-            {hasPromoters ? <PromoterObjectivesCard detail={detail!} name={ipo.name} td={td} /> : null}
+            {hasPromoters ? <PromoterCard detail={detail!} name={ipo.name} td={td} /> : null}
             {has("peers") ? <PeersCard detail={detail!} name={ipo.name} td={td} /> : null}
           </div>
         </Band>
@@ -428,7 +444,7 @@ export default async function IpoDetailPage({
 
       {/* ---- strengths vs risks ---- */}
       {show("strengths") && (
-        <Band tone="white">
+        <Band tone="soft">
           {/* id: home IPO Deep-Dive ka "Strengths vs Risks" tab isi block par land karta he */}
           <div id="strengths-risks" className="scroll-mt-24">
             <p className="font-bold text-lg text-ink">{td("strengthsRisksTitle")}</p>
@@ -442,7 +458,7 @@ export default async function IpoDetailPage({
 
       {/* ---- company / registrar contacts + IPO FAQs ---- */}
       {hasContacts && (
-        <Band tone="soft">
+        <Band tone="white">
           <div className="space-y-4">
             {has("contacts") ? <ContactCards detail={detail!} td={td} /> : null}
             {has("faqs") ? <IpoFaqsCard detail={detail!} name={ipo.name} td={td} /> : null}

@@ -13,10 +13,11 @@ import TableSwipeHint from "./TableSwipeHint";
 /**
  * Home "IPO Deep-Dive" section (reference screenshot 2): open IPO selector pills
  * (AAJ BAND badge jab close date today ho), meta row (industry · dates, price band,
- * subscription, star rating), aur andar 8 tabs — About / Subscription / Financials /
- * Strengths vs Risks / Valuation / Reservation / Peers / Objectives.
+ * subscription, star rating), aur andar 9 tabs — Objective of the IPO / About /
+ * Subscription / Financials / Strengths vs Risks / Valuation / Reservation / Peers /
+ * Promoters.
  *
- * Pehle 4 tabs `ipos` ke deep-dive columns se bharte hain; naye 4 tabs
+ * Pehle 4 tabs `ipos` ke deep-dive columns se bharte hain; naye tabs
  * `ipos.detail_json` (Admin → IPOs → Edit → "IPO Detail Page") se aate hain, wahi
  * data jo IPO detail page par full width me dikhta he. Rule same:
  *   - slot DB-driven, value missing ho to dash (slot kabhi hide nahi karte);
@@ -24,14 +25,18 @@ import TableSwipeHint from "./TableSwipeHint";
  *   - Round 10: home section teaser he, isliye har tab me data 4-5 line tak capped
  *     he aur niche "View Details" button jo detail page ke USI block anchor par
  *     le jata he (`DD_ANCHOR`).
+ * Round 14: "Objective of the IPO" pehla (default) tab — `detail.objectives` +
+ * issue-size split; purana "Objectives" tab ab "Promoters" (promoter detail),
+ * isliye do tabs me ek hi data dobara nahi dikhta.
  */
-type Tab = "about" | "sub" | "fin" | "sr" | "val" | "res" | "peers" | "obj";
+type Tab = "objective" | "about" | "sub" | "fin" | "sr" | "val" | "res" | "peers" | "obj";
 
 /**
  * Har tab ka "View Details" button IPO detail page ke USI block par landing karta he
  * (anchor ids `src/components/IpoDetailBlocks.tsx` + detail page se neeche).
  */
 const DD_ANCHOR: Record<Tab, string> = {
+  objective: "objective",
   about: "about",
   sub: "subscription",
   fin: "financials",
@@ -39,7 +44,7 @@ const DD_ANCHOR: Record<Tab, string> = {
   val: "valuations",
   res: "reservation",
   peers: "peers",
-  obj: "objectives",
+  obj: "promoters",
 };
 
 /** Home section compact rakhne ka cap — poora data detail page par he. */
@@ -50,7 +55,7 @@ export default function IpoDeepDive({ ipos, today }: { ipos: Ipo[]; today: strin
   const tt = useTranslations();
   const locale = useLocale();
   const [sel, setSel] = useState(0);
-  const [tab, setTab] = useState<Tab>("about");
+  const [tab, setTab] = useState<Tab>("objective");
   const d = (iso: string | null) => fmtDateShort(iso, locale);
   /** Detail-blocks (Pie/tables) ke liye ipoDetail.* translator. */
   const td = (key: string, values?: Record<string, string | number>) => tt(`ipoDetail.${key}`, values);
@@ -74,7 +79,7 @@ export default function IpoDeepDive({ ipos, today }: { ipos: Ipo[]; today: strin
                 type="button"
                 onClick={() => {
                   setSel(i);
-                  setTab("about");
+                  setTab("objective");
                 }}
                 className={
                   i === sel
@@ -118,6 +123,7 @@ export default function IpoDeepDive({ ipos, today }: { ipos: Ipo[]; today: strin
             <div className="mt-4 flex flex-wrap gap-2">
               {(
                 [
+                  ["objective", t("ddTabObjective")],
                   ["about", t("ddTabAbout")],
                   ["sub", t("ddTabSub")],
                   ["fin", t("ddTabFin")],
@@ -125,7 +131,7 @@ export default function IpoDeepDive({ ipos, today }: { ipos: Ipo[]; today: strin
                   ["val", t("ddTabVal")],
                   ["res", t("ddTabRes")],
                   ["peers", t("ddTabPeers")],
-                  ["obj", t("ddTabObj")],
+                  ["obj", t("ddPromoters")],
                 ] as [Tab, string][]
               ).map(([key, label]) => (
                 <button
@@ -145,6 +151,37 @@ export default function IpoDeepDive({ ipos, today }: { ipos: Ipo[]; today: strin
             </div>
 
             <div className="mt-5 grid gap-6 lg:grid-cols-[1.15fr_1fr]">
+              {tab === "objective" && (
+                <>
+                  <div className="min-w-0">
+                    <p className="text-[11px] font-extrabold uppercase tracking-wide text-ink">{td("objectiveTitle")}</p>
+                    <ul className="mt-2 space-y-2">
+                      {(detail?.objectives ?? []).length === 0 ? (
+                        <li className="text-[12.5px] text-muted">—</li>
+                      ) : (
+                        (detail?.objectives ?? []).slice(0, LINE_CAP).map((o, i) => (
+                          <li key={i} className="flex items-start gap-2 text-[12.5px] leading-relaxed text-[#525252]">
+                            <span aria-hidden className="mt-1.5 size-1.5 shrink-0 rounded-full bg-brand" />
+                            <span className="min-w-0 break-words">{o}</span>
+                          </li>
+                        ))
+                      )}
+                    </ul>
+                    <p className="mt-2 line-clamp-2 text-[11.5px] leading-relaxed text-muted break-words">
+                      {td("objectiveNote")}
+                    </p>
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-[11px] font-extrabold uppercase tracking-wide text-ink">{t("ddObjHead")}</p>
+                    <div className="mt-1">
+                      <Kv label={t("ddIssueSize")} value={cr(ipo.issue_size_cr)} />
+                      <Kv label={t("ddFresh")} value={cr(ipo.fresh_issue_cr)} />
+                      <Kv label={t("ddOfs")} value={cr(ipo.ofs_cr)} />
+                    </div>
+                  </div>
+                </>
+              )}
+
               {tab === "about" && (
                 <>
                   <div className="min-w-0 text-[13px] leading-relaxed text-[#525252]">
@@ -286,29 +323,18 @@ export default function IpoDeepDive({ ipos, today }: { ipos: Ipo[]; today: strin
 
               {tab === "obj" && (
                 <>
-                  <div className="min-w-0">
-                    <p className="text-[11px] font-extrabold uppercase tracking-wide text-ink">{t("ddObjHead")}</p>
-                    <ul className="mt-2 space-y-2">
-                      {(detail?.objectives ?? []).length === 0 ? (
-                        <li className="text-[12.5px] text-muted">—</li>
-                      ) : (
-                        (detail?.objectives ?? []).slice(0, LINE_CAP).map((o, i) => (
-                          <li key={i} className="flex items-start gap-2 text-[12.5px] leading-relaxed text-[#525252]">
-                            <span aria-hidden className="mt-1.5 size-1.5 shrink-0 rounded-full bg-brand" />
-                            <span className="min-w-0 break-words">{o}</span>
-                          </li>
-                        ))
-                      )}
-                    </ul>
-                  </div>
+                  {/* Round 14: objectives ab naye "Objective of the IPO" tab me — yahan sirf promoters. */}
                   <div className="min-w-0">
                     <p className="text-[11px] font-extrabold uppercase tracking-wide text-ink">{t("ddPromoters")}</p>
-                    <p className="mt-2 line-clamp-4 text-[12.5px] leading-relaxed text-[#525252] break-words">
+                    <p className="mt-2 line-clamp-5 text-[12.5px] leading-relaxed text-[#525252] break-words">
                       {detail?.promotersText ?? "—"}
                     </p>
+                  </div>
+                  <div className="min-w-0">
                     <div className="mt-1">
                       <Kv label={t("ddPromoterPre")} value={detail?.promoterPre ?? pct(ipo.promoter_pre)} />
                       <Kv label={t("ddPromoterPost")} value={detail?.promoterPost ?? pct(ipo.promoter_post)} />
+                      <Kv label={t("ddRegistrar")} value={ipo.registrar ?? "—"} />
                     </div>
                   </div>
                 </>

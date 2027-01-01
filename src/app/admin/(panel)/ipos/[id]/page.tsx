@@ -525,7 +525,7 @@ export default function IpoEditPage() {
             </div>
 
             <div className="rounded-xl border border-line p-3">
-              <p className="text-[11.5px] font-bold uppercase tracking-wide text-ink">8 · Promoters, objectives &amp; peers</p>
+              <p className="text-[11.5px] font-bold uppercase tracking-wide text-ink">8 · Objective, promoters &amp; peers</p>
               <div className="grid gap-3 md:grid-cols-3">
                 <Field label="Promoter holding pre (text, e.g. 100%)" full><input className="admin-input" value={scalar(detail, "promoterPre")} onChange={(e) => patch("promoterPre", e.target.value)} /></Field>
                 <Field label="Promoter holding post (text)" full><input className="admin-input" value={scalar(detail, "promoterPost")} onChange={(e) => patch("promoterPost", e.target.value)} /></Field>
@@ -534,6 +534,7 @@ export default function IpoEditPage() {
               <div className="mt-3">
                 <RowsEditor
                   label="Issue objectives"
+                  hint="Ye bullets home Deep-Dive ke 'Objective of the IPO' tab + detail page ke usi block me dikhte hain"
                   addLabel="Add objective"
                   columns={[{ key: "objective", label: "Objective", type: "textarea", placeholder: "Capital expenditure for…" }]}
                   rows={rows(detail, "objectives").map((r) => ({ objective: String((r as DetailRow).objective ?? (r as unknown as string)) }))}

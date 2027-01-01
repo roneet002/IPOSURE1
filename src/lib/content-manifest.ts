@@ -304,6 +304,24 @@ export const SITE_COPY_GROUPS: CopyGroup[] = [
     ],
   },
   {
+    title: "Objective of the IPO — home Deep-Dive first tab + detail page block",
+    fields: [
+      {
+        key: "msg.one.ddTabObjective",
+        label: "Home Deep-Dive — first tab label",
+        hint: "Home page ke IPO Deep-Dive section ka pehla (default) tab.",
+      },
+      { key: "msg.one.ddObjHead", label: "Home tab — right column heading (use of proceeds)" },
+      { key: "msg.ipoDetail.tabObjective", label: "Detail page — section pill label" },
+      { key: "msg.ipoDetail.objectiveTitle", label: "Heading / block title" },
+      {
+        key: "msg.ipoDetail.objectiveNote",
+        label: "Explainer line (ek line)",
+        hint: "Bullets `ipos.detail_json.objectives` se aate hain (Admin → IPOs → Edit → 8 · Issue objectives); ye line sirf heading ke niche ka explainer he.",
+      },
+    ],
+  },
+  {
     title: "Home Glossary chips + calculator sample figures",
     fields: [
       {

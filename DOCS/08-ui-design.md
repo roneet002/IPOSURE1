@@ -166,6 +166,22 @@ purana content bahal, blank → `null`, invalid/oversized → 400 (DB row untouc
   `bg-white text-brand/70` (color hamesha branch ke saath, warna white-on-white icon gayab).
 - YouTube iframe `allow` me `web-share` nahi (Chrome usese recognize nahi karta).
 
+### Round 14 (2027-01-01) — "Objective of the IPO" (home first tab + detail block)
+
+- **Home IPO Deep-Dive ab 9 tabs**: `Objective of the IPO` (pehla + default) · About ·
+  Subscription · Financials · Strengths vs Risks · Valuation · Reservation · Peers ·
+  Promoters. Naya tab 2-column: left bullets (`detail.objectives`, home par 3 line cap) +
+  explainer line, right "Use of proceeds" KV rows (issue size / fresh / OFS).
+- **Ek data, ek jagah**: purana aakhri tab (objectives + promoters) ab sirf **Promoters** —
+  same bullets do tabs me dobara nahi dikhte. Har tab ka View Details usi detail-page block par
+  land karta he (`DD_ANCHOR`: objective → `#objective`, obj → `#promoters`).
+- **Detail page**: `ObjectiveCard` (`#objective`, target icon, title + explainer sub) issue card
+  ke turant baad doosre band me; `PromoterCard` alag. Band white/soft alternation matter karta
+  he — beech me naya band daalo to baaki saare flip karne padte hain.
+- Naye label keys (charo locale): `one.ddTabObjective`, `ipoDetail.tabObjective`,
+  `ipoDetail.objectiveTitle`, `ipoDetail.objectiveNote` — sab Admin → Settings ke
+  "Objective of the IPO" group se editable. Dead keys `ipoDetail.objTitle` + `one.ddTabObj` hataye.
+
 ## Section heading pattern
 
 `SectionHeading { title, subtitle, right }` — red 3px left bar + Title (17px extrabold) +

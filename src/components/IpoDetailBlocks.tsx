@@ -220,6 +220,7 @@ export function IssueCard({ ipo, locale, td, today }: { ipo: Ipo; locale: string
 /** Anchor pills (reference ke tab row jaise) — sirf un sections ke liye jo data hain. */
 export function DetailTabs({ td, available }: { td: TFn; available: string[] }) {
   const all: [string, string][] = [
+    ["objective", td("tabObjective")],
     ["subscription", td("tabSubscription")],
     ["details", td("tabDetails")],
     ["lots", td("tabLots")],
@@ -700,51 +701,80 @@ export function FinancialsCard({ detail, name, td }: { detail: IpoDetail; name: 
   );
 }
 
-/* ------------------------------------------------------- promoters + objectives */
+/* ---------------------------------------------------- objective of the issue */
 
-export function PromoterObjectivesCard({ detail, name, td }: { detail: IpoDetail; name: string; td: TFn }) {
+/**
+ * "Objective of the IPO" — home IPO Deep-Dive ke FIRST tab ka detail version.
+ * Data: `detail.objectives` (Admin → IPOs → Edit → 8 · Issue objectives) + issue-size
+ * split (`facts`: issue size / fresh issue / offer for sale) page se aata he.
+ */
+export function ObjectiveCard({
+  detail,
+  td,
+  facts,
+}: {
+  detail: IpoDetail;
+  td: TFn;
+  facts?: { label: string; value: string }[];
+}) {
   const objs = detail.objectives ?? [];
-  if (!detail.promotersText && !objs.length) return null;
+  if (!objs.length) return null;
   return (
-    <div className="grid gap-4 lg:grid-cols-2">
-      <Block id="promoters" icon="users" title={td("promTitle", { name })}>
-        <p className="text-[12.5px] leading-relaxed text-[#525252] break-words">{detail.promotersText ?? "—"}</p>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2">
-          {(
-            [
-              ["users", td("promPre"), detail.promoterPre],
-              ["pie", td("promPost"), detail.promoterPost],
-            ] as [string, string, string | undefined][]
-          ).map(([icon, label, value]) => (
-            <div key={label} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl border border-line bg-soft px-4 py-3">
-              <span className="flex min-w-0 flex-1 items-center gap-2 text-[11.5px] font-semibold text-muted">
-                <span className="text-brand">
-                  <Ico name={icon} className="h-3.5 w-3.5" />
-                </span>
-                <span className="min-w-0 break-words">{label}</span>
-              </span>
-              <span className="shrink-0 text-[14px] font-bold text-ink">
-                <Dash v={value} />
-              </span>
-            </div>
-          ))}
-        </div>
-      </Block>
-      <Block id="objectives" icon="target" title={td("objTitle", { name })}>
+    <Block id="objective" icon="target" title={td("objectiveTitle")} sub={td("objectiveNote")}>
+      <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr]">
         <ul className="space-y-2.5">
-          {objs.length === 0 ? (
-            <li className="text-[12.5px] text-muted">—</li>
-          ) : (
-            objs.map((o, i) => (
-              <li key={i} className="flex items-start gap-2 text-[12.5px] leading-relaxed text-[#525252]">
-                <span aria-hidden className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
-                <span className="min-w-0 break-words">{o}</span>
-              </li>
-            ))
-          )}
+          {objs.map((o, i) => (
+            <li key={i} className="flex items-start gap-2 text-[12.5px] leading-relaxed text-[#525252]">
+              <span aria-hidden className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
+              <span className="min-w-0 break-words">{o}</span>
+            </li>
+          ))}
         </ul>
-      </Block>
-    </div>
+        {facts && facts.length > 0 ? (
+          <div className="min-w-0">
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+              {facts.map((f) => (
+                <div key={f.label} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl border border-line bg-soft px-4 py-3">
+                  <span className="min-w-0 flex-1 break-words text-[11.5px] font-semibold text-muted">{f.label}</span>
+                  <span className="shrink-0 text-[14px] font-bold text-ink">{f.value}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : null}
+      </div>
+    </Block>
+  );
+}
+
+/* ---------------------------------------------------------------- promoters */
+
+export function PromoterCard({ detail, name, td }: { detail: IpoDetail; name: string; td: TFn }) {
+  if (!detail.promotersText && !detail.promoterPre && !detail.promoterPost) return null;
+  return (
+    <Block id="promoters" icon="users" title={td("promTitle", { name })}>
+      <p className="text-[12.5px] leading-relaxed text-[#525252] break-words">{detail.promotersText ?? "—"}</p>
+      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        {(
+          [
+            ["users", td("promPre"), detail.promoterPre],
+            ["pie", td("promPost"), detail.promoterPost],
+          ] as [string, string, string | undefined][]
+        ).map(([icon, label, value]) => (
+          <div key={label} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl border border-line bg-soft px-4 py-3">
+            <span className="flex min-w-0 flex-1 items-center gap-2 text-[11.5px] font-semibold text-muted">
+              <span className="text-brand">
+                <Ico name={icon} className="h-3.5 w-3.5" />
+              </span>
+              <span className="min-w-0 break-words">{label}</span>
+            </span>
+            <span className="shrink-0 text-[14px] font-bold text-ink">
+              <Dash v={value} />
+            </span>
+          </div>
+        ))}
+      </div>
+    </Block>
   );
 }
 
@@ -891,7 +921,8 @@ export function availableSections(detail: IpoDetail | null): string[] {
   if (detail.statusDays?.length) out.push("status");
   if (detail.valuations) out.push("valuations");
   if (detail.financials?.length) out.push("financials");
-  if (detail.promotersText || detail.objectives?.length) out.push("promoters");
+  if (detail.objectives?.length) out.push("objective");
+  if (detail.promotersText || detail.promoterPre || detail.promoterPost) out.push("promoters");
   if (detail.peers?.length) out.push("peers");
   if (detail.companyContact || detail.registrarContact) out.push("contacts");
   if (detail.faqs?.length) out.push("faqs");
