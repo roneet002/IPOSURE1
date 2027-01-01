@@ -18,6 +18,7 @@ change hua (changelog).
 | [08-ui-design.md](./08-ui-design.md) | Is project ka UI design system + section map |
 | [09-production-ready.md](./09-production-ready.md) | Production hardening + poora webapp master doc |
 | [10-local-run.md](./10-local-run.md) | **Local chalane ki saari commands** (DB + app + verify + tests + push) |
+| [11-uat-data-sync.md](./11-uat-data-sync.md) | **UAT par data nahi aa raha?** → `npm run uat:sql` + phpMyAdmin import (click path + verify) |
 
 ## Roz ka start (2 command — detail [10-local-run.md](./10-local-run.md) me)
 

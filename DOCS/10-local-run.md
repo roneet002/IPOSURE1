@@ -228,7 +228,8 @@ BACKUP_KEEP=15 npm run backup
 
 `scripts/` me jo helpers hain: `setup.mjs` (DB+schema+users), `seed.mjs` (demo content),
 `ipo-detail-data.mjs` / `deepdive-data.mjs` / `glossary-terms.mjs` (content data),
-`gen-*-sql.mjs` (migration .sql banane ke liye), `smoke.mjs`, `backup.mjs`.
+`gen-*-sql.mjs` (migration .sql banane ke liye), `smoke.mjs`, `backup.mjs`,
+`uat-export.mjs` (`npm run uat:sql` — Hostinger/UAT import file).
 `backups/` gitignored hai.
 
 ---
@@ -251,6 +252,17 @@ gh auth switch --user roneet002                          # wapas normal account 
 `gh auth login` sirf **device flow** se (`gh auth login` → browser code). Push ke baad
 Hostinger par **Redeploy** usi ke console se hota hai — uska build bhi webpack wala hi hai.
 
+### 8b. Data bhi sync karo (push se sirf code jata hai, data nahi)
+
+```bash
+npm run uat:sql     # backups/uat-import-latest.sql (local iposure1 ka pura content + structure)
+```
+
+Phir woh file Hostinger ke phpMyAdmin me import karo — poora click path + verify steps
+[11-uat-data-sync.md](./11-uat-data-sync.md) me hain. Sirf UI/code round ho to Redeploy
+kaafi hai; naya column ya naya content (FAQ/glossary/IPO detail) juda ho to yeh import bhi
+zaroori hai, warna UAT par section khali dikhega.
+
 ---
 
 ## 9. Troubleshooting (jahan sabse zyada atakta hai)
@@ -269,6 +281,8 @@ Hostinger par **Redeploy** usi ke console se hota hai — uska build bhi webpack
 | Hindi/Gujarati page 404 | locale prefix nahi | `/en`, `/hi`, `/gu`, `/hinglish` prefix zaroori |
 | Date galti se galat lag rahi | IST = Windows clock | `TZ='Asia/Kolkata' date` dhokha de sakta hai; local clock hi asli IST hai |
 | Push par `/dev/tty` password maang raha | galat gh account active | `gh auth switch --user moneynaamaipo` |
+| UAT site khulti hai, sab 200, par detail page/Deep-Dive/glossary khali | UAT DB purani (28-Dec dump) — naye columns/content wahan kabi chale hi nahi | `npm run uat:sql` + phpMyAdmin import → [11-uat-data-sync.md](./11-uat-data-sync.md) |
+| `/api/public/glossary` par `{"error":"Internal server error"}` | DB me `glossary.grp` column nahi (schema purani) | upar wala hi import |
 
 ---
 

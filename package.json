@@ -9,7 +9,8 @@
     "lint": "eslint",
     "test": "node --import tsx --test tests/unit.test.ts",
     "smoke": "node scripts/smoke.mjs",
-    "backup": "node scripts/backup.mjs"
+    "backup": "node scripts/backup.mjs",
+    "uat:sql": "node scripts/uat-export.mjs"
   },
   "dependencies": {
     "@tiptap/core": "^3.35.3",

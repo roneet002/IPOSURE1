@@ -770,6 +770,60 @@ se uat par push kar do".
   (in-app browser ka surface available nahi tha — DOM se verify kiya), aur Settings me naye
   label override karke site par test (override chain Round 11/12 me already proven).
 
+## 2027-01-01 — Round 15: UAT par data nahi aa raha tha — DB sync ka fix + `npm run uat:sql` (IPOSURE1)
+
+**Verdict**: code 100% sahi deploy hua tha (UAT home par "Objective of the IPO" tab render
+hota raha he), problem sirf **DB** ki thi — Hostinger ki `u638110600_moneynaama` 28-Dec ke
+purane dump (`backups/hostinger-import.sql`, 43 KB) par ruki hui he. Round 9–14 ka koi bhi
+DB change wahan kabi chala hi nahi tha, isliye pages 200 de rahe the par khali.
+
+- **Root cause (table-level diff, Dec-28 dump vs aaj ka local `iposure1`)**:
+  `ipos` 29 → 40 columns (`detail_json`, `promoter_pre`, `promoter_post`, `fresh_issue_cr`,
+  `ofs_cr`, `revenue_cr`, `profit_cr`, `pe_ratio`, `rating`, `strengths`, `risks` missing),
+  `glossary` me `grp` missing → `getGlossary()` = **HTTP 500**, `faqs` 5 rows (local 10),
+  `settings` purani copy. Baaki 6 tables same schema + same data.
+  200-kyun-milta: `IPO_SELECT` = `SELECT i.*` → missing column `undefined` → JSON `null`,
+  aur zyadatar routes `safe()` use karte hain → error nigal ke khali render.
+- **UAT se direct evidence (curl)**: `/api/public/ipos?status=open` me `detail` **0/16**,
+  deep-dive cols 0/16; `/api/public/glossary` = `{"error":"Internal server error"}`;
+  `/api/public/faqs` 5 rows; `home`/`news`/`podcasts`/`performance` local jaise (identical
+  byte size) → sirf Round-9+ ka content missing. Routes local vs UAT same (200/404 match),
+  `detail_json` wali detail page 200.
+- **Fix (naya)**: `scripts/uat-export.mjs` + npm script **`npm run uat:sql`** →
+  `backups/uat-import-latest.sql` (fixed name, 217 KB). Full local dump
+  (`--single-transaction --quick --no-tablespaces --add-drop-table --skip-dump-date
+  --default-character-set=utf8mb4`), `CREATE DATABASE`/`USE` nahi (phpMyAdmin me selected
+  DB me chala jata he), aur script khud guard karta he: wo 3 statements/content tables
+  (ipos/glossary/faqs/settings/performances) file me hein — aur `users` + `subscribers` +
+  `subscriptions` **jaan-boojh ke `--ignore-table`** (UAT ka admin password aur real
+  signup/submission rows safe rahen; teeno ka schema UAT par already same he). Script
+  `.env` khud parse karta he (plain terminal se chalega, dotenv dependency nahi),
+  password `MYSQL_PWD` se jata he.
+- **Naya doc** `DOCS/11-uat-data-sync.md`: 30-second diagnosis curl, root-cause table,
+  phpMyAdmin ka numbered click path ("left panel me DB pehle CLICK karo" wala step +
+  Import → Choose File → Format SQL → Import), import ke baad 30–60 s cache TTL + Ctrl+F5,
+  **Redeploy ki zaroorat nahi** wali baat, kya overwrite hota he / kya safe he (settings
+  override caveat + `skip` array me `"settings"` add karne ka option), aur section 5 ka
+  "aage se rule: code push ≠ data push".
+  `DOCS/README.md` index me row 11, `DOCS/10-local-run.md` me section **8b** + scripts list
+  + troubleshooting ki 2 nayi rows (UAT khali / glossary 500).
+- **Verified (local simulation, Hostinger DB chhue bina)**: 3307 par akeli scratch DB
+  bana ke bilkul wahi sequence chalaya jo UAT par chalega, aur app ka apna query layer
+  (`src/lib/queries.ts`, `node --import tsx`) uspar chalaya —
+  pehle `backups/hostinger-import.sql` (28-Dec = aaj ki UAT) → `ipos` OK 16 par `detail`
+  **0/16**, `glossary` = **ERROR Unknown column 'grp' in 'SELECT'**, `faqs` 5
+  (UAT ke symptoms exactly reproduce hue); phir usi DB par `backups/uat-import-latest.sql`
+  → `detail` **16/16** (25 detail blocks, `objectives`=4), `glossary` **OK 120**
+  (120/120 `grp`, 12 groups), `faqs` 10, `performances` 7. Dump ka schema bhi check:
+  brightpay `detail_json` me objectives 4 / peers 4 / financials 4 / documents 4 /
+  keyValues 16 / faqs 8. Scratch DB `DROP DATABASE` se hata di; local `iposure1`/`iposure`
+  ko chua nahi, port 3306 service aur MongoDB ko bhi nahi.
+  Gates: `npx tsc --noEmit` exit 0, `npm run lint` = 3 errors + 17 warnings (baseline),
+  `npm test` 7/7, `npm run smoke` 15/15, `npm run uat:sql` self-check pass.
+- **Untested**: actual Hostinger phpMyAdmin import (aapke panel se hoga — uske baad hi UAT
+  par data dikhega) aur import ke baad UAT browser render. phpMyAdmin ke button labels
+  panel version ke hisaab se "Import"/"Go" ho sakte hain (doc me dono likhe hain).
+
 ## Known deviations / notes
 
 - Dev me dono projects ka `JWT_SECRET` same hai → localhost cookie shared; production me alag karein
